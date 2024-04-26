@@ -188,7 +188,10 @@ public class TransformationActions{
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         FlipAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
         }
         
         /**
@@ -235,7 +238,10 @@ public class TransformationActions{
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         CropAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
         }
 
         public void actionPerformed(ActionEvent e){
