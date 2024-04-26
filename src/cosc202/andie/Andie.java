@@ -5,14 +5,9 @@ import java.awt.Image;
 import java.util.ResourceBundle;
 
 import javax.imageio.ImageIO;
-import javax.swing.JButton;
-import javax.swing.JDialog;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JMenuBar;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JPopupMenu;
 import javax.swing.JScrollPane;
 
 /**
@@ -37,7 +32,7 @@ import javax.swing.JScrollPane;
 public class Andie {
 
     /*I declare the Language class in this class, Which is public so all the classes can access it.*/
-    private static Language language = new Language();
+    public static Language language = new Language();
 
     /*Declare and intialise the ResourceBundle lan so the ResourceBundle can be accessible in other classes. */
     public static ResourceBundle lan = language.getLanBundle();

@@ -5,14 +5,13 @@ import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
-import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.ImageIcon;
 import javax.swing.JFileChooser;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
-import javax.swing.filechooser.FileNameExtensionFilter;
+import javax.swing.KeyStroke;
 
 /**
  * <p>
@@ -45,12 +44,14 @@ public class FileActions {
      * </p>
      */
     public FileActions() {
+
         actions = new ArrayList<Action>();
         actions.add(new FileOpenAction(lan.getString("open"), null, lan.getString("open_desc"), Integer.valueOf(KeyEvent.VK_O)));
         actions.add(new FileSaveAction(lan.getString("save"), null, lan.getString("save_desc"), Integer.valueOf(KeyEvent.VK_S)));
         actions.add(new FileSaveAsAction(lan.getString("save_as"), null, lan.getString("save_as_desc"), Integer.valueOf(KeyEvent.VK_A)));
         actions.add(new ExportImageAction(lan.getString("export"), null, lan.getString("export_desc"), null));
         actions.add(new FileExitAction(lan.getString("exit"), null, lan.getString("exit_desc"), Integer.valueOf(0)));
+
     }
 
     /**
@@ -91,6 +92,9 @@ public class FileActions {
          */
         FileOpenAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
+            // Look up accelerator 
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, 0));
+            
         }
 
         /**
@@ -347,6 +351,7 @@ public class FileActions {
                 System.exit(0);
 
             }
+
             /* If the image has had a change made when the exit button is pushed */
             else{
 
