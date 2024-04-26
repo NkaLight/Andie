@@ -1,17 +1,8 @@
 package cosc202.andie;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.KeyEvent;
-import java.util.ArrayList;
-import java.util.ResourceBundle;
-
-import javax.swing.Action;
-import javax.swing.ImageIcon;
-import javax.swing.JFileChooser;
-import javax.swing.JMenu;
-import javax.swing.JMenuItem;
-import javax.swing.JOptionPane;
-import javax.swing.KeyStroke;
+import java.awt.*;
+import java.util.*;
+import javax.swing.*;
 
 /**
  * <p>
