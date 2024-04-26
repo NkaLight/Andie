@@ -72,7 +72,7 @@ public class MacrosActions {
      * @return The File menu UI element.
      */
     public JMenu createMenu() {
-        JMenu fileMenu = new JMenu("Macros"/* lan.getString("macrps") */);
+        JMenu fileMenu = new JMenu("Macros"/* lan.getString("macros") */);
 
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));
@@ -119,6 +119,8 @@ public class MacrosActions {
         public void actionPerformed(ActionEvent e) {
 
             JFileChooser fileChooser = new JFileChooser();
+            FileNameExtensionFilter opsFilter = new FileNameExtensionFilter("OPS image operations files", "ops");
+            fileChooser.setFileFilter(opsFilter);
             fileChooser.setDialogTitle("Apply Macros"/* lan.getString("open") */); // found this method at
                                                                                    // https://docs.oracle.com/javase%2F7%2Fdocs%2Fapi%2F%2F/javax/swing/JFileChooser.html#showOpenDialog(java.awt.Component)
             int result = fileChooser.showOpenDialog(target);
@@ -126,9 +128,10 @@ public class MacrosActions {
             if (result == JFileChooser.APPROVE_OPTION) {
 
                 try {
-
-                    String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
-                    target.getImage().applyMacros(imageFilepath);
+                    
+                    String macrosFilepath = fileChooser.getSelectedFile().getCanonicalPath();
+                    //System.out.println("Yes hey");
+                    target.getImage().applyMacros(macrosFilepath);//Problem is here?
 
                 } catch (Exception ex) {
 

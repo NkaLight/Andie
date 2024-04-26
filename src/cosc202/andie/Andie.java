@@ -127,9 +127,12 @@ public class Andie {
         DrawActions drawActions = new DrawActions();
         menuBar.add(drawActions.createJMenu());
 
-         //Adds select JCheckBox to menubar
-         SelectionActions selectActions = new SelectionActions();
-         menuBar.add(selectActions.creatJCheckBox());
+        //Adds select JCheckBox to menubar
+        SelectionActions selectActions = new SelectionActions();
+        menuBar.add(selectActions.creatJCheckBox());
+
+        MacrosActions macrosActions = new MacrosActions();
+        menuBar.add(macrosActions.createMenu());
         
         frame.setJMenuBar(menuBar);
         frame.pack();
