@@ -34,8 +34,8 @@ public class TransformationActions{
      */
     public TransformationActions(){
         actions = new ArrayList<Action>();
-        actions.add(new ResizeAction(lan.getString("resize"), null, lan.getString("resize_desc"), Integer.valueOf(KeyEvent.VK_R)));
-        actions.add(new RotateAction(lan.getString("rotate"), null, lan.getString("rotate_desc"), Integer.valueOf(KeyEvent.VK_T)));
+        actions.add(new ResizeAction(lan.getString("resize"), null, lan.getString("resize_desc"), Integer.valueOf(KeyEvent.VK_T)));
+        actions.add(new RotateAction(lan.getString("rotate"), null, lan.getString("rotate_desc"), Integer.valueOf(KeyEvent.VK_R)));
         actions.add(new FlipAction(lan.getString("flip"), null, lan.getString("flip_desc"), Integer.valueOf(KeyEvent.VK_F)));
         actions.add(new CropAction("Crop to Selection", null, "Crops image to selected", null));
     }
@@ -135,7 +135,10 @@ public class TransformationActions{
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         RotateAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
         }
         
         /**
