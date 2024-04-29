@@ -45,7 +45,7 @@ public class MacrosActions {
      */
     private ResourceBundle lan = Andie.lan;
     Action startStop;
-    private boolean active;
+    private boolean active = false;
     /**
      * <p>
      * Create a set of Macros menu actions.
@@ -59,9 +59,9 @@ public class MacrosActions {
                 "Open External Macros", null));
         actions.add(new MacrosSaveAsAction("Save Macros", null,
                 "Save Recorded Macros", null));
-        actions.add(startStop);//Make it say Stop recording when already started
+        actions.add(startStop);
         actions.add(new MacrosClearAction("Clear Macros", null,
-                "Clear Macros Recording", null));
+                "Clear Existing Macros Recording", null, startStop));
     }
 
     /**
@@ -131,7 +131,7 @@ public class MacrosActions {
                     
                     String macrosFilepath = fileChooser.getSelectedFile().getCanonicalPath();
                     //System.out.println("Yes hey");
-                    target.getImage().applyMacros(macrosFilepath);//Problem is here?
+                    target.getImage().applyMacros(macrosFilepath);//Works now
 
                 } catch (Exception ex) {
 
@@ -221,10 +221,13 @@ public class MacrosActions {
 
         public void actionPerformed(ActionEvent e) {
             active = !active;
-            if (!active) {
-                //Figure out how to dynamically change name
+            if (active) {//If you want to, one can try and add play/pause icons to these things.
+                putValue(NAME, "Stop Recording");
+                //Figure out how to dynamically change name <- Done!
                 
-            } 
+            } else{
+                putValue(NAME, "Resume Recoding");
+            }
             target.getImage().startStopMacros();
         }
     }
@@ -240,11 +243,19 @@ public class MacrosActions {
          * @param desc     A brief description of the action (ignored if null).
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if null).
          */
-        MacrosClearAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+        private Action startStop = null;
+        MacrosClearAction(String name, ImageIcon icon, String desc, Integer mnemonic, Action startStop) {
             super(name, icon, desc, mnemonic);
+            this.startStop = startStop;//If there's a better way to do this please let Calan know
         }
 
         public void actionPerformed(ActionEvent e) {
+            if (!active) {
+                startStop.putValue(NAME, "Start Recording");
+                //If recording is stopped then cleared, no "Resuming", you're starting anew.
+            } else{
+                //If recording while clearing, bring up a warning
+            }
             target.getImage().clearMacros();
         }
     }
