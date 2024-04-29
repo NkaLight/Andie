@@ -240,7 +240,7 @@ public class TransformationActions{
         CropAction(String name, ImageIcon icon, String desc, Integer mnemonic){
 
             super(name, icon, desc, mnemonic);
-            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+            // putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
 
         }
 
