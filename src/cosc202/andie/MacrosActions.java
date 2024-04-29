@@ -233,6 +233,8 @@ public class MacrosActions {
     }
 
     public class MacrosClearAction extends ImageAction {
+        /**Access to the startStop action to enable dynamic lable changing to it from this action */
+        private Action startStop = null;
         /**
          * <p>
          * Create a new file-save-as action.
@@ -243,7 +245,6 @@ public class MacrosActions {
          * @param desc     A brief description of the action (ignored if null).
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if null).
          */
-        private Action startStop = null;
         MacrosClearAction(String name, ImageIcon icon, String desc, Integer mnemonic, Action startStop) {
             super(name, icon, desc, mnemonic);
             this.startStop = startStop;//If there's a better way to do this please let Calan know
