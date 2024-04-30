@@ -196,7 +196,7 @@ public class MacrosActions {
 
                 } catch (Exception ex) {
 
-                    ErrorHandling.badSaveError();
+                    ErrorHandling.badSaveTypeError();
 
                 }
             }

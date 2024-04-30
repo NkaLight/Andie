@@ -38,7 +38,9 @@ public class ViewActions {
      */
     public ViewActions() {
         actions = new ArrayList<Action>();
-        actions.add(new ZoomInAction(lan.getString("zoom_in"), null, lan.getString("zoom_in"), Integer.valueOf(KeyEvent.VK_PLUS)));
+        /** Key event for Zoom in would normally be CTRL and +, however, since you need to hold shift to acquire +, 
+         * the equals key is used instead **/
+        actions.add(new ZoomInAction(lan.getString("zoom_in"), null, lan.getString("zoom_in"), Integer.valueOf(KeyEvent.VK_EQUALS)));
         actions.add(new ZoomOutAction(lan.getString("zoom_out"), null, lan.getString("zoom_out"), Integer.valueOf(KeyEvent.VK_MINUS)));
         actions.add(new ZoomFullAction(lan.getString("zoom_full"), null, lan.getString("zoom_full"), Integer.valueOf(KeyEvent.VK_1)));
     }
@@ -82,7 +84,10 @@ public class ViewActions {
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         ZoomInAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
         }
 
         /**
@@ -127,7 +132,10 @@ public class ViewActions {
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         ZoomOutAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
         }
 
         /**
@@ -172,7 +180,10 @@ public class ViewActions {
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         ZoomFullAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
         }
 
         /**

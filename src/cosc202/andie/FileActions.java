@@ -3,6 +3,7 @@ package cosc202.andie;
 import java.awt.event.*;
 import java.util.*;
 import javax.swing.*;
+import java.io.*;
 
 /**
  * <p>
@@ -106,22 +107,109 @@ public class FileActions {
             fileChooser.setDialogTitle(lan.getString("open")); //found this method at https://docs.oracle.com/javase%2F7%2Fdocs%2Fapi%2F%2F/javax/swing/JFileChooser.html#showOpenDialog(java.awt.Component)
             int result = fileChooser.showOpenDialog(target);
 
-            if (result == JFileChooser.APPROVE_OPTION) {
+            /** If no changes have been made to the file, open another image file **/
+            if(!Andie.imagePanel.image.hasChanged()){
 
-                try {
+                if (result == JFileChooser.APPROVE_OPTION) {
 
-                    String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
-                    target.getImage().open(imageFilepath);
-
-                } catch (Exception ex) {
-
-                    ErrorHandling.wrongFileTypeError();
+                    try {
+    
+                        String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
+                        target.getImage().open(imageFilepath);
+    
+                    } 
+                    
+                    catch (Exception ex) {
+    
+                        ErrorHandling.wrongFileTypeError();
+    
+                    }
 
                 }
+    
+                target.repaint();
+                target.getParent().revalidate();
+
             }
 
-            target.repaint();
-            target.getParent().revalidate();
+            else{
+
+                /* Create a dialogue box with a yes no option to ask if the user
+                   wants to save the image */
+                Object[] options = {lan.getString("yes"), lan.getString("no")};
+                int okayOption = JOptionPane.showOptionDialog(null,
+                lan.getString("save_question"), 
+                lan.getString("save_title"), 
+                JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE,
+                null, 
+                options, 
+                null);
+                
+                /** If the user presses yes (wants to save) before opening the new file **/
+                if(okayOption == JOptionPane.YES_OPTION){
+                    
+                    /** Attempt to save the image **/
+                    if (result == JFileChooser.APPROVE_OPTION) {
+
+                        /** Save the image **/
+                        try {
+
+                            target.getImage().save();
+            
+                        } 
+                        
+                        /** If the image cannot save, ctach the exception, most likely won't save 
+                          * because it would be the wrong file type **/
+                        catch (Exception ex1) {
+            
+                            ErrorHandling.badSaveTypeError();
+
+                        }
+
+                        /** Once you have saved, open the file that was selected **/
+                        try {
+
+                            String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
+                            target.getImage().open(imageFilepath);
+            
+                        } 
+
+                        /** If the file type is bad, warn the user **/
+                        catch (IOException ex1) {
+            
+                            ErrorHandling.wrongFileTypeError();
+
+                        }
+        
+                    }
+        
+                }
+                
+                /* If the user presses no (doesn't want to save), open a new file */
+                else if(okayOption == JOptionPane.NO_OPTION){
+                    
+                    /** Open the file that was selected **/
+                    try {
+    
+                        String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
+                        target.getImage().open(imageFilepath);
+    
+                    } 
+                    
+                    /** If the file type is bad, warn the user **/
+                    catch (Exception ex) {
+    
+                        ErrorHandling.wrongFileTypeError();
+    
+                    }
+        
+                }
+
+                target.repaint();
+                target.getParent().revalidate();
+        
+            }
+
         }
 
     }
@@ -165,13 +253,15 @@ public class FileActions {
          * @param e The event triggering this callback.
          */
         public void actionPerformed(ActionEvent e) {
+
             try {
 
                 target.getImage().save();  
 
             } catch (Exception ex) {
 
-                ErrorHandling.badSaveError();
+                ErrorHandling.badSaveTypeError();
+
             }
 
         }
@@ -229,7 +319,7 @@ public class FileActions {
 
                 } catch (Exception ex) {
 
-                    ErrorHandling.badSaveError();
+                    ErrorHandling.badSaveTypeError();
 
                 }
             }
@@ -379,7 +469,7 @@ public class FileActions {
                     /* If invalid image type, show corresponding error */
                         } catch (Exception ex) {
         
-                            ErrorHandling.badSaveError();
+                            ErrorHandling.badSaveTypeError();
         
                         }
         
@@ -396,7 +486,6 @@ public class FileActions {
                 }
         
             }
-
 
         }
 

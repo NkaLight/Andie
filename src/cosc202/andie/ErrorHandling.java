@@ -7,7 +7,7 @@ import javax.swing.JOptionPane;
 public class ErrorHandling{
 
 /*********************************************************************/
-/**                        badSaveError method                      **/
+/**                        badSaveTypeError method                      **/
 /*********************************************************************/ 
     /**<p>
      * Method for catching runtime errors where a user attempts to save 
@@ -24,7 +24,7 @@ public class ErrorHandling{
     
     /*Initializing the resource bundle by getting the resource bundle from the Andie class */
     private static ResourceBundle lan = Andie.lan;
-    public static void badSaveError(){
+    public static void badSaveTypeError(){
 
         Object[] options = {lan.getString("ok")};
         int okayOption = JOptionPane.showOptionDialog(null, 
