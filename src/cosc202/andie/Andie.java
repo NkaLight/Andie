@@ -31,12 +31,11 @@ import javax.swing.JScrollPane;
  */
 public class Andie {
 
-    /*I declare the Language class in this class, Which is public so all the classes can access it.*/
+    /**The language the program is currently using.*/
     public static Language language = new Language();
 
-    /*Declare and intialise the ResourceBundle lan so the ResourceBundle can be accessible in other classes. */
+    /**Declare and intialise the ResourceBundle lan so it is accessible from other classes. */
     public static ResourceBundle lan = language.getLanBundle();
-
     /**
      * <p>
      * Made the JFrame frame accessible throught this class, for the functionality of the createPopupPanel so 
@@ -45,8 +44,8 @@ public class Andie {
      * */
     private static JFrame frame;
 
-    /*The image panel is declared and intialized, whilst also made public so its accesible by other classes. */
-    public static ImagePanel imagePanel = new ImagePanel();
+    /**The imagePanel where the image will be displayed while the user is editing it*/
+    public static ImagePanel imagePanel;
 
     /**
      * 

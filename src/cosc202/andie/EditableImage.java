@@ -276,6 +276,7 @@ class EditableImage {
         objOut.close();
         fileOut.close();
         macrosOps.clear();//Get rid of stored operations once they are saved.
+        macrosOpsFilename = null;
     }
 
     public void startStopMacros(){//Will start and stop macros recording. Clearing is done by another function
@@ -301,7 +302,7 @@ class EditableImage {
     }
 
     public void applyMacros(String macrosOpsFilename) throws Exception {
-        FileInputStream fileIn = new FileInputStream(this.opsFilename);
+        FileInputStream fileIn = new FileInputStream(macrosOpsFilename);
         ObjectInputStream objIn = new ObjectInputStream(fileIn);
 
         // Silence the Java compiler warning about type casting.
