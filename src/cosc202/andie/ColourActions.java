@@ -80,7 +80,10 @@ public class ColourActions {
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         ConvertToGreyAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+            
         }
 
         /**
@@ -124,7 +127,10 @@ public class ColourActions {
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         ImageInversionAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
         }
 
         /**
@@ -168,7 +174,10 @@ public class ColourActions {
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         ColorChannelCycleAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
         }
 
         /**

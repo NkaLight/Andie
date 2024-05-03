@@ -41,8 +41,8 @@ public class FileActions {
         actions.add(new FileOpenAction(lan.getString("open"), null, lan.getString("open_desc"), Integer.valueOf(KeyEvent.VK_O)));
         actions.add(new FileSaveAction(lan.getString("save"), null, lan.getString("save_desc"), Integer.valueOf(KeyEvent.VK_S)));
         actions.add(new FileSaveAsAction(lan.getString("save_as"), null, lan.getString("save_as_desc"), Integer.valueOf(KeyEvent.VK_A)));
-        actions.add(new ExportImageAction(lan.getString("export"), null, lan.getString("export_desc"), null));
-        actions.add(new FileExitAction(lan.getString("exit"), null, lan.getString("exit_desc"), Integer.valueOf(0)));
+        actions.add(new ExportImageAction(lan.getString("export"), null, lan.getString("export_desc"), Integer.valueOf(KeyEvent.VK_E)));
+        actions.add(new FileExitAction(lan.getString("exit"), null, lan.getString("exit_desc"), Integer.valueOf(KeyEvent.VK_W)));
 
     }
 
@@ -113,7 +113,7 @@ public class FileActions {
                 if (result == JFileChooser.APPROVE_OPTION) {
 
                     try {
-    
+                            
                         String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
                         target.getImage().open(imageFilepath);
     
@@ -197,20 +197,24 @@ public class FileActions {
                     int result = fileChooser.showOpenDialog(target);
                     
                     /** Open the file that was selected **/
-                    try {
-    
-                        String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
-                        target.getImage().open(imageFilepath);
-    
-                    } 
-                    
-                    /** If the file type is bad, warn the user **/
-                    catch (Exception ex) {
-    
-                        ErrorHandling.wrongFileTypeError();
-    
+                    if (result == JFileChooser.APPROVE_OPTION) {
+
+                        try {
+
+                            String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
+                            target.getImage().open(imageFilepath);
+
+                        } 
+                        
+                        /** If the file type is bad, warn the user **/
+                        catch (Exception ex) {
+
+                            ErrorHandling.wrongFileTypeError();
+
+                        }
+                        
                     }
-        
+
                 }
 
                 target.repaint();
@@ -358,7 +362,7 @@ public class FileActions {
          */
         ExportImageAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
-            // putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
         }
 
          /**
@@ -416,8 +420,10 @@ public class FileActions {
          */
         FileExitAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
-            putValue(SHORT_DESCRIPTION, desc);
-            putValue(MNEMONIC_KEY, mnemonic);
+            // putValue(SHORT_DESCRIPTION, desc);
+            // putValue(MNEMONIC_KEY, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
         }
          
         /**  

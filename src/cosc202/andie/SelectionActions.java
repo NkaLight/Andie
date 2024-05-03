@@ -37,7 +37,7 @@ public class SelectionActions{
      * @return The Select menu UI element.
      */
     public JCheckBox creatJCheckBox(){
-        JCheckBox selectBox = new JCheckBox(new SelectAction("Select", null, "Select_desc", Integer.valueOf(KeyEvent.VK_R)));
+        JCheckBox selectBox = new JCheckBox(new SelectAction("Select", null, "Select_desc", Integer.valueOf(KeyEvent.VK_W)));
         return selectBox;
     }
 
@@ -58,7 +58,9 @@ public class SelectionActions{
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         SelectAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
         }
         
         /**
