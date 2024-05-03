@@ -76,3 +76,7 @@ Errors were identified after manually testing each feature with actions normal o
 the buttons unclickable until the user has selected an image to edit.
 - Ask the user to save changes when exiting using the 'X' exit button as well as the 'File, Exit' button.
   
+- A colour picker to choose a colour from the image to draw with.
+- The ability to choose any possible colour to draw with.
+- A generic Draw tool, to draw with mouse.
+- Slider on Filters, that update the image constantly until canceled or confirmed (Ryan's opinion: this is gonna lag too much)
