@@ -31,6 +31,7 @@ public class SharpenFilter implements ImageOperation, java.io.Serializable{
      */
     private int radius;
     private boolean negOffSet;
+    private boolean negativeFilter = false;
 
     /**
      * <p>
@@ -64,7 +65,7 @@ public class SharpenFilter implements ImageOperation, java.io.Serializable{
 
         Kernel kernel = new Kernel(2*radius+1, 2*radius+1, array);
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
-        output = ConvOp.convOp(input, kernel, radius, negOffSet);
+        output = ConvOp.convOp(input, kernel, radius, negOffSet,negativeFilter);
 
         return output;
     }

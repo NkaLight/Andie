@@ -13,10 +13,10 @@ import cosc202.andie.ConvOp;
  * <p>
  * A Emboss filter enhances the differences between two values of opposite pixels.
  * There are 8 implemented ways this is done.
- * This can be implemented by a convolution.
+ * This can be implemented by a convolution and IGNORES alpha values as to see the image.)
  * </p>
  * 
- * <p> 
+ * <p> s
  * <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
  * </p>
  * 
@@ -33,6 +33,7 @@ public class EmbossFilter implements ImageOperation, java.io.Serializable{
     private int radius;
     private boolean negOffSet;
     private int arrayChoice;
+    private boolean negativeFilter = true;
 
      /**
      * <p>
@@ -98,7 +99,7 @@ public class EmbossFilter implements ImageOperation, java.io.Serializable{
                             1f, 0, 0}};
         Kernel kernel = new Kernel(2*radius+1, 2*radius+1, array[arrayChoice]);
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
-        output = ConvOp.convOp(input, kernel, radius, negOffSet);
+        output = ConvOp.convOp(input, kernel, radius, negOffSet, negativeFilter);
 
         return output;
     }

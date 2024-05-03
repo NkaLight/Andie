@@ -13,7 +13,7 @@ import cosc202.andie.ConvOp;
  * <p>
  * A Sobel filter enhances the differences between two values of opposite pixels and half of the pixels adjacent.
  * There are 2 implemented ways this is done.
- * This can be implemented by a convolution.
+ * This can be implemented by a convolution and IGNORES alpha values as to see the image.)
  * </p>
  * 
  * <p> 
@@ -33,6 +33,7 @@ public class SobelFilter implements ImageOperation, java.io.Serializable{
     private int radius;
     private boolean negOffSet;
     private int arrayChoice;
+    private boolean negativeFilter = true;
 
      /**
      * <p>
@@ -81,7 +82,7 @@ public class SobelFilter implements ImageOperation, java.io.Serializable{
                             };
         Kernel kernel = new Kernel(2*radius+1, 2*radius+1, array[arrayChoice]);
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
-        output = ConvOp.convOp(input, kernel, radius, negOffSet);
+        output = ConvOp.convOp(input, kernel, radius, negOffSet,negativeFilter);
 
         return output;
     }

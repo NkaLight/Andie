@@ -10,7 +10,20 @@ The main use of this program is to give you the ability to non-destructively edi
 ###  <br>2. Edit:
 ### <br>3. View:
 ### <br>4. Filter:
- - Please include buttons and high-level description of what each button does here.
+ - All filters apply to all pixels in the image.
+ - Mean Filter
+    - Takes the mean of pixel values in a square area defined by the radius which the user is asked for.
+ - Sharpen Filter
+    - For each pixel, this filter increaces the difference between it and it's directly adjacent neighbors.
+ - Gaussian Blur Filter
+    - Uses a Normalized Guassian Function to blur the image in a radius which the user is asker for.
+ - Median Blur Filter
+    - Takes the median of pixel values in a square area defined by the radius which the user is asked for.
+ - Emboss Filter
+    - A choice between 8 are given for the user to chose, the name is the location for where the filter takes the postive value, the direct opposite side is where the negative value it take. The output is the sum of these two pixel values. It is recomended to use the Negative adjustment to see the full difference.
+ - Sobel Filter
+    - A choice between 2 are given for the user to chose, vertical and horizontal. This finds the difference between oposing pixels and half of the pixels to either side. It is recomended to use the Negative adjustment to see the full difference.
+
 ### <br>4. Colour:
 -  Please include buttons and a high-level description of the Color buttons here.
 ### <br>5. Language:

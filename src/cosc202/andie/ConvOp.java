@@ -36,9 +36,10 @@ public class ConvOp {
      * @param kernel The Kernel for the convolution.
      * @param radius The radius of the kernel.
      * @param negOffSet Allows for negative values to have meaning in the convolution.
+     * @param negativeFilter Sees if the filter can use negative offset.
      * @return The BufferedImage with the convolution filter applied
      */
-    public static BufferedImage convOp(BufferedImage input, Kernel kernel, int radius, boolean negOffSet){
+    public static BufferedImage convOp(BufferedImage input, Kernel kernel, int radius, boolean negOffSet, boolean negativeFilter){
         float[] kerArray = new float[(2*radius + 1)*(2*radius + 1)];
         kernel.getKernelData(kerArray);
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
@@ -101,6 +102,9 @@ public class ConvOp {
                     rRounded += 127;
                     gRounded += 127;
                     bRounded += 127;
+                }
+                if (negativeFilter){
+                    aRounded = (input.getRGB(x, y) & 0xFF000000) >>> 24;;
                 }
                 if (aRounded > 255) aRounded = 255;
                 if (rRounded > 255) rRounded = 255;
