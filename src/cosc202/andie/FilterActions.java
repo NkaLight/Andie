@@ -42,6 +42,7 @@ public class FilterActions {
         actions.add(new MedianFilterAction(lan.getString("median_blur_filter"), null, lan.getString("median_blur_filter_desc"), Integer.valueOf(KeyEvent.VK_D)));
         actions.add(new EmbossFilterAction(lan.getString("emboss_filter"), null, lan.getString("emboss_filter_desc"), Integer.valueOf(KeyEvent.VK_E)));
         actions.add(new SobelFilterAction(lan.getString("sobel_filter"), null, lan.getString("sobel_filter_desc"), Integer.valueOf(KeyEvent.VK_B)));
+        
     }
 
     /**
@@ -385,4 +386,45 @@ public class FilterActions {
         }
 
     }
+
+    /**
+     * <p>
+     * Action to adjust image brightness
+     * </p>
+     * @see BrightnessAdjustment
+     */
+    public class BrightnessAdjustmentAction extends ImageAction{
+
+        /**
+         * <p>
+         * Create a new brightness adjustment filter
+         * </p>
+         * @ 
+         * @param name The name if the action
+         * @param icon An icon used to represent the action
+         * @param desc A brief description of the action
+         * @param mnemonic A mnemonic key to use as a shortcut 
+         * 
+         */
+        BrightnessAdjustmentAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+            super(name, icon, desc, mnemonic);
+        }
+        /**
+         * <p>
+         * Callback for when the brightness-adjustment action is triggered.
+         * </p>
+         * 
+         * <p>
+         * This method is called whenever the BrightnessAdjustmentAction is triggered.
+         * 
+         * </p>
+         * 
+         * @param e The event triggering this callback.
+         */
+        public void actionPerformed(ActionEvent e){
+            
+        }
+
+    }
+    
 }
