@@ -103,12 +103,12 @@ public class FileActions {
          */
         public void actionPerformed(ActionEvent e) {
 
-            JFileChooser fileChooser = new JFileChooser();
-            fileChooser.setDialogTitle(lan.getString("open")); //found this method at https://docs.oracle.com/javase%2F7%2Fdocs%2Fapi%2F%2F/javax/swing/JFileChooser.html#showOpenDialog(java.awt.Component)
-            int result = fileChooser.showOpenDialog(target);
-
             /** If no changes have been made to the file, open another image file **/
             if(!Andie.imagePanel.image.hasChanged()){
+
+                JFileChooser fileChooser = new JFileChooser();
+                fileChooser.setDialogTitle(lan.getString("open")); //found this method at https://docs.oracle.com/javase%2F7%2Fdocs%2Fapi%2F%2F/javax/swing/JFileChooser.html#showOpenDialog(java.awt.Component)
+                int result = fileChooser.showOpenDialog(target);
 
                 if (result == JFileChooser.APPROVE_OPTION) {
 
@@ -147,6 +147,10 @@ public class FileActions {
                 
                 /** If the user presses yes (wants to save) before opening the new file **/
                 if(okayOption == JOptionPane.YES_OPTION){
+
+                    JFileChooser fileChooser = new JFileChooser();
+                    fileChooser.setDialogTitle(lan.getString("open")); 
+                    int result = fileChooser.showOpenDialog(target);
                     
                     /** Attempt to save the image **/
                     if (result == JFileChooser.APPROVE_OPTION) {
@@ -187,6 +191,10 @@ public class FileActions {
                 
                 /* If the user presses no (doesn't want to save), open a new file */
                 else if(okayOption == JOptionPane.NO_OPTION){
+
+                    JFileChooser fileChooser = new JFileChooser();
+                    fileChooser.setDialogTitle(lan.getString("open")); 
+                    int result = fileChooser.showOpenDialog(target);
                     
                     /** Open the file that was selected **/
                     try {
