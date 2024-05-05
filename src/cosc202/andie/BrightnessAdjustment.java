@@ -29,7 +29,7 @@ public class BrightnessAdjustment implements ImageOperation, java.io.Serializabl
      * </p>
      */
     BrightnessAdjustment(double cB) {
-        this.cB = cB;
+        this.cB = cB;//brightness percentage change e.g. 50% represented as 50.
     }
 
     /**
