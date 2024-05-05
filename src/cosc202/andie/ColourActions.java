@@ -41,6 +41,7 @@ public class ColourActions {
         actions.add(new ConvertToGreyAction(lan.getString("greyscale"), null, lan.getString("greyscale_description"), Integer.valueOf(KeyEvent.VK_G)));
         actions.add(new ImageInversionAction(lan.getString("image_inversion"), null, lan.getString("image_inversion_desc"), Integer.valueOf(KeyEvent.VK_I)));
         actions.add(new ColorChannelCycleAction(lan.getString("color_chanel_cycle"), null, lan.getString("color_chanel_cycle_desc"), Integer.valueOf(KeyEvent.VK_C)));
+        actions.add(new BrightnessAdjustmentAction("Brightness Adjustment", null,"Adjust the brightness of an image.", Integer.valueOf(KeyEvent.VK_B)));
     }
 
     /**
@@ -204,6 +205,54 @@ public class ColourActions {
             target.getParent().revalidate();
         }
 
+    }
+
+    /**
+     * <p>
+     * Action to convert adjust image brightness
+     * </p>
+     * 
+     * @see BrightnessAdjustment
+     */
+
+     public class BrightnessAdjustmentAction extends ImageAction {
+
+        /**
+         * <p>
+         * Create a new color-channel-cycle action.
+         * </p>
+         * 
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action  (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
+         */
+        BrightnessAdjustmentAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
+            super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
+        }
+
+        /**
+         * <p>
+         * Callback for when the color-channel-cycle action is triggered.
+         * </p>
+         * 
+         * <p>
+         * This method is called whenever the ColorChannelCycleAction is triggered.
+         * It swaps the color channels of the image in a direction of user choice.
+         * </p>
+         * 
+         * @param e The event triggering this callback.
+         */
+        public void actionPerformed(ActionEvent e) {
+
+            double cb = -50; // percentage change currently hard-coded for debugging purposes, will add a slider later.
+            target.getImage().apply(new BrightnessAdjustment(cb));
+            target.repaint();
+            target.getParent().revalidate();
+        }
     }
 
 }
