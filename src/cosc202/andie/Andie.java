@@ -74,7 +74,7 @@ public class Andie {
     private static void createAndShowGUI() throws Exception {
         // Set up the main GUI frame
         frame = new JFrame("ANDIE");
-        frame.setMinimumSize(new Dimension(500, 600));
+        frame.setMinimumSize(new Dimension(550, 600));
 
         Image image = ImageIO.read(Andie.class.getClassLoader().getResource("icon.png"));
         frame.setIconImage(image);
