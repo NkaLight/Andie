@@ -41,6 +41,7 @@ public class ColourActions {
         actions.add(new ConvertToGreyAction(lan.getString("greyscale"), null, lan.getString("greyscale_description"), Integer.valueOf(KeyEvent.VK_G)));
         actions.add(new ImageInversionAction(lan.getString("image_inversion"), null, lan.getString("image_inversion_desc"), Integer.valueOf(KeyEvent.VK_I)));
         actions.add(new ColorChannelCycleAction(lan.getString("color_chanel_cycle"), null, lan.getString("color_chanel_cycle_desc"), Integer.valueOf(KeyEvent.VK_C)));
+        actions.add(new BlockAveragingAction("Block Average", null, "Block Average", null));
     }
 
     /**
@@ -191,6 +192,61 @@ public class ColourActions {
                 return;
             }
             target.getImage().apply(new ColorChannelCycle(option));
+            target.repaint();
+            target.getParent().revalidate();
+        }
+
+    }
+    /**
+     * <p>
+     * Action to convert an image to its inverse.
+     * </p>
+     * 
+     * @see BLockAveraging
+     */
+    public class BlockAveragingAction extends ImageAction {
+
+        /**
+         * <p>
+         * Create a new color-channel-cycle action.
+         * </p>
+         * 
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action  (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
+         */
+        BlockAveragingAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        /**
+         * <p>
+         * Callback for when the color-channel-cycle action is triggered.
+         * </p>
+         * 
+         * <p>
+         * This method is called whenever the ColorChannelCycleAction is triggered.
+         * It swaps the color channels of the image in a direction of user choice.
+         * </p>
+         * 
+         * @param e The event triggering this callback.
+         */
+        public void actionPerformed(ActionEvent e) {
+            SpinnerNumberModel height = new SpinnerNumberModel(1, 1, 10, 1);
+            SpinnerNumberModel width = new SpinnerNumberModel(1, 1, 10, 1);
+            JSpinner heightSpinner = new JSpinner(height);
+            JSpinner widthSpinner = new JSpinner(width);
+            Object[] choosers = {"Select Height",heightSpinner,"Select Width",widthSpinner};
+            Object[] options = {lan.getString("ok"), lan.getString("cancel")};
+            //String[] directions = {"r->g->b->r","r<-g<-b<-r","Swap green and blue","Swap red and green","Swap red and blue", lan.getString("cancel")};
+            int option = JOptionPane.showOptionDialog(null, choosers, "Choose height and width of blocks", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
+            if (option == 1) {
+                return;
+            }
+            int chosenHeight = height.getNumber().intValue();
+            int chosenWidth = width.getNumber().intValue();
+            target.getImage().apply(new BlockAveraging(chosenWidth,chosenHeight));
             target.repaint();
             target.getParent().revalidate();
         }
