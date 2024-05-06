@@ -5,14 +5,9 @@ import java.awt.Image;
 import java.util.ResourceBundle;
 
 import javax.imageio.ImageIO;
-import javax.swing.JButton;
-import javax.swing.JDialog;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JMenuBar;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JPopupMenu;
 import javax.swing.JScrollPane;
 
 /**
@@ -36,12 +31,11 @@ import javax.swing.JScrollPane;
  */
 public class Andie {
 
-    /*I declare the Language class in this class, Which is public so all the classes can access it.*/
-    private static Language language = new Language();
+    /**The language the program is currently using.*/
+    public static Language language = new Language();
 
-    /*Declare and intialise the ResourceBundle lan so the ResourceBundle can be accessible in other classes. */
+    /**Declare and intialise the ResourceBundle lan so it is accessible from other classes. */
     public static ResourceBundle lan = language.getLanBundle();
-
     /**
      * <p>
      * Made the JFrame frame accessible throught this class, for the functionality of the createPopupPanel so 
@@ -50,8 +44,8 @@ public class Andie {
      * */
     private static JFrame frame;
 
-    /*The image panel is declared and intialized, whilst also made public so its accesible by other classes. */
-    public static ImagePanel imagePanel = new ImagePanel();
+    /**The imagePanel where the image will be displayed while the user is editing it*/
+    public static ImagePanel imagePanel;
 
     /**
      * 
@@ -80,7 +74,7 @@ public class Andie {
     private static void createAndShowGUI() throws Exception {
         // Set up the main GUI frame
         frame = new JFrame("ANDIE");
-        frame.setMinimumSize(new Dimension(500, 600));
+        frame.setMinimumSize(new Dimension(550, 600));
 
         Image image = ImageIO.read(Andie.class.getClassLoader().getResource("icon.png"));
         frame.setIconImage(image);
@@ -127,9 +121,12 @@ public class Andie {
         DrawActions drawActions = new DrawActions();
         menuBar.add(drawActions.createJMenu());
 
-         //Adds select JCheckBox to menubar
-         SelectionActions selectActions = new SelectionActions();
-         menuBar.add(selectActions.creatJCheckBox());
+        //Adds select JCheckBox to menubar
+        SelectionActions selectActions = new SelectionActions();
+        menuBar.add(selectActions.creatJCheckBox());
+
+        MacrosActions macrosActions = new MacrosActions();
+        menuBar.add(macrosActions.createMenu());
         
         frame.setJMenuBar(menuBar);
         frame.pack();

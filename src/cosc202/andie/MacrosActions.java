@@ -44,22 +44,24 @@ public class MacrosActions {
      * Andie class
      */
     private ResourceBundle lan = Andie.lan;
-
+    Action startStop;
+    private boolean active = false;
     /**
      * <p>
-     * Create a set of File menu actions.
+     * Create a set of Macros menu actions.
      * </p>
      */
     public MacrosActions() {
         actions = new ArrayList<Action>();
+        startStop = new MacrosStartStopAction("Start Recoding", null,
+        "Start/Stop Macros Recording", null);
         actions.add(new MacrosOpenAction("Open Macros", null,
                 "Open External Macros", null));
         actions.add(new MacrosSaveAsAction("Save Macros", null,
                 "Save Recorded Macros", null));
-        actions.add(new MacrosStartAction("Start Macros", null,
-                "Start Macros Recording", null));
-        actions.add(new MacrosStopAction("Stop Macros", null,
-                "Stop Macros Recording", null));
+        actions.add(startStop);
+        actions.add(new MacrosClearAction("Clear Macros", null,
+                "Clear Existing Macros Recording", null, startStop));
     }
 
     /**
@@ -70,7 +72,7 @@ public class MacrosActions {
      * @return The File menu UI element.
      */
     public JMenu createMenu() {
-        JMenu fileMenu = new JMenu("Macros"/* lan.getString("macrps") */);
+        JMenu fileMenu = new JMenu("Macros"/* lan.getString("macros") */);
 
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));
@@ -117,6 +119,8 @@ public class MacrosActions {
         public void actionPerformed(ActionEvent e) {
 
             JFileChooser fileChooser = new JFileChooser();
+            FileNameExtensionFilter opsFilter = new FileNameExtensionFilter("OPS image operations files", "ops");
+            fileChooser.setFileFilter(opsFilter);
             fileChooser.setDialogTitle("Apply Macros"/* lan.getString("open") */); // found this method at
                                                                                    // https://docs.oracle.com/javase%2F7%2Fdocs%2Fapi%2F%2F/javax/swing/JFileChooser.html#showOpenDialog(java.awt.Component)
             int result = fileChooser.showOpenDialog(target);
@@ -124,9 +128,10 @@ public class MacrosActions {
             if (result == JFileChooser.APPROVE_OPTION) {
 
                 try {
-
-                    String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
-                    target.getImage().applyMacros(imageFilepath);
+                    
+                    String macrosFilepath = fileChooser.getSelectedFile().getCanonicalPath();
+                    //System.out.println("Yes hey");
+                    target.getImage().applyMacros(macrosFilepath);//Works now
 
                 } catch (Exception ex) {
 
@@ -177,7 +182,7 @@ public class MacrosActions {
          * @param e The event triggering this callback.
          */
         public void actionPerformed(ActionEvent e) {
-
+            //Ensure that user cannot save empty macros
             JFileChooser fileChooser = new JFileChooser();
             fileChooser.setDialogTitle(lan.getString("save"));// Save macros
             int result = fileChooser.showSaveDialog(target);
@@ -191,7 +196,7 @@ public class MacrosActions {
 
                 } catch (Exception ex) {
 
-                    ErrorHandling.badSaveError();
+                    ErrorHandling.badSaveTypeError();
 
                 }
             }
@@ -199,7 +204,7 @@ public class MacrosActions {
 
     }
 
-    public class MacrosStartAction extends ImageAction {
+    public class MacrosStartStopAction extends ImageAction {
         /**
          * <p>
          * Create a new file-save-as action.
@@ -210,16 +215,26 @@ public class MacrosActions {
          * @param desc     A brief description of the action (ignored if null).
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if null).
          */
-        MacrosStartAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+        MacrosStartStopAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
         }
 
         public void actionPerformed(ActionEvent e) {
-            target.getImage().startMacros();
+            active = !active;
+            if (active) {//If you want to, one can try and add play/pause icons to these things.
+                putValue(NAME, "Stop Recording");
+                //Figure out how to dynamically change name <- Done!
+                
+            } else{
+                putValue(NAME, "Resume Recoding");
+            }
+            target.getImage().startStopMacros();
         }
     }
 
-    public class MacrosStopAction extends ImageAction {
+    public class MacrosClearAction extends ImageAction {
+        /**Access to the startStop action to enable dynamic lable changing to it from this action */
+        private Action startStop = null;
         /**
          * <p>
          * Create a new file-save-as action.
@@ -230,12 +245,19 @@ public class MacrosActions {
          * @param desc     A brief description of the action (ignored if null).
          * @param mnemonic A mnemonic key to use as a shortcut (ignored if null).
          */
-        MacrosStopAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+        MacrosClearAction(String name, ImageIcon icon, String desc, Integer mnemonic, Action startStop) {
             super(name, icon, desc, mnemonic);
+            this.startStop = startStop;//If there's a better way to do this please let Calan know
         }
 
         public void actionPerformed(ActionEvent e) {
-            target.getImage().stopMacros();
+            if (!active) {
+                startStop.putValue(NAME, "Start Recording");
+                //If recording is stopped then cleared, no "Resuming", you're starting anew.
+            } else{
+                //If recording while clearing, bring up a warning
+            }
+            target.getImage().clearMacros();
         }
     }
 }

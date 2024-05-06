@@ -21,8 +21,9 @@ public class DrawActions {
     public JMenu createJMenu(){
         JMenu colours = new JMenu("Colours");
         ButtonGroup c = new ButtonGroup();
-        JRadioButtonMenuItem red = new JRadioButtonMenuItem(new DrawColourAction("Red", null, "red", null, Color.red));
-        JRadioButtonMenuItem green = new JRadioButtonMenuItem(new DrawColourAction("Green", null, "green", null, Color.green));
+        /** Check with group to see if a shorcut for this is even wanted/needed**/
+        JRadioButtonMenuItem red = new JRadioButtonMenuItem(new DrawColourAction("Red", null, "red", Integer.valueOf(KeyEvent.VK_R), Color.red));
+        JRadioButtonMenuItem green = new JRadioButtonMenuItem(new DrawColourAction("Green", null, "green", Integer.valueOf(KeyEvent.VK_G), Color.green));
         c.add(red);
         c.add(green);
         colours.add(red);
@@ -43,7 +44,7 @@ public class DrawActions {
         shapes.add(fill);
 
         JMenu drawMenu = new JMenu("Draw");
-        drawMenu.add(new JCheckBoxMenuItem(new DrawAction("Draw On",null,"Draw On",null)));
+        drawMenu.add(new JCheckBoxMenuItem(new DrawAction("Draw On",null,"Draw On", Integer.valueOf(KeyEvent.VK_D))));
         drawMenu.add(colours);
         drawMenu.add(shapes);
 
@@ -68,6 +69,7 @@ public class DrawActions {
          */
         DrawAction(String name, ImageIcon icon, String desc, Integer mnemonic){
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
         }
         
         /**
@@ -104,6 +106,7 @@ public class DrawActions {
         DrawColourAction(String name, ImageIcon icon, String desc, Integer mnemonic, Color colour){
             super(name, icon, desc, mnemonic);
             this.colour = colour;
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic,3));
         }
 
         /**
@@ -137,6 +140,7 @@ public class DrawActions {
         DrawShapeAction(String name, ImageIcon icon, String desc, Integer mnemonic, String shape){
             super(name, icon, desc, mnemonic);
             this.shape = shape;
+
         }
 
         /**

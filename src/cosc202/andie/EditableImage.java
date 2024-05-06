@@ -159,7 +159,7 @@ class EditableImage {
      * @param filePath The file to open the image from.
      * @throws Exception If something goes wrong.
      */
-    public void open(String filePath) throws Exception {
+    public void open(String filePath) throws IOException {
         imageFilename = filePath;
         opsFilename = imageFilename + ".ops";
         File imageFile = new File(imageFilename);
@@ -181,6 +181,8 @@ class EditableImage {
             Stack<ImageOperation> opsFromFile = (Stack<ImageOperation>) objIn.readObject();
             ops = opsFromFile;
             redoOps.clear();
+            macrosOps.clear();
+            macrosStore = false;
             objIn.close();
             fileIn.close();
         } catch (Exception ex) {
@@ -265,6 +267,7 @@ class EditableImage {
     public void saveMacrosAs(String filename) throws Exception {
         if(macrosOps.isEmpty()) 
             return;
+        
         this.macrosOpsFilename = filename + ".ops";
         // Write operations file
         FileOutputStream fileOut = new FileOutputStream(this.macrosOpsFilename);
@@ -272,15 +275,15 @@ class EditableImage {
         objOut.writeObject(this.macrosOps);
         objOut.close();
         fileOut.close();
+        macrosOps.clear();//Get rid of stored operations once they are saved.
+        macrosOpsFilename = null;
     }
 
-    public void startMacros(){
-        if(!macrosStore) macrosOps.clear();//Starting a new recording should clear any old macros
-        //"Starting" while already active shouldn't do anything
-        macrosStore = true;
+    public void startStopMacros(){//Will start and stop macros recording. Clearing is done by another function
+        macrosStore = !macrosStore;
     }
-    public void stopMacros(){
-        macrosStore = false;
+    public void clearMacros(){
+        macrosOps.clear();
     }
 
 
@@ -299,7 +302,7 @@ class EditableImage {
     }
 
     public void applyMacros(String macrosOpsFilename) throws Exception {
-        FileInputStream fileIn = new FileInputStream(this.opsFilename);
+        FileInputStream fileIn = new FileInputStream(macrosOpsFilename);
         ObjectInputStream objIn = new ObjectInputStream(fileIn);
 
         // Silence the Java compiler warning about type casting.
@@ -339,7 +342,6 @@ class EditableImage {
             if(macrosStore && macrosOps.size()>0) 
                 macrosOps.pop();
             refresh();
-
         }
 
     }
@@ -445,6 +447,10 @@ class EditableImage {
 
         return macrosOps.size();
 
+    }
+
+    public boolean storedMacrosOps(){
+        return !macrosOps.isEmpty();
     }
 
 }

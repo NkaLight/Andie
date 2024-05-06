@@ -1,18 +1,9 @@
 package cosc202.andie;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.KeyEvent;
-import java.util.ArrayList;
-import java.util.ResourceBundle;
-
-import javax.swing.AbstractAction;
-import javax.swing.Action;
-import javax.swing.ImageIcon;
-import javax.swing.JFileChooser;
-import javax.swing.JMenu;
-import javax.swing.JMenuItem;
-import javax.swing.JOptionPane;
-import javax.swing.filechooser.FileNameExtensionFilter;
+import java.awt.event.*;
+import java.util.*;
+import javax.swing.*;
+import java.io.*;
 
 /**
  * <p>
@@ -45,12 +36,14 @@ public class FileActions {
      * </p>
      */
     public FileActions() {
+
         actions = new ArrayList<Action>();
         actions.add(new FileOpenAction(lan.getString("open"), null, lan.getString("open_desc"), Integer.valueOf(KeyEvent.VK_O)));
         actions.add(new FileSaveAction(lan.getString("save"), null, lan.getString("save_desc"), Integer.valueOf(KeyEvent.VK_S)));
         actions.add(new FileSaveAsAction(lan.getString("save_as"), null, lan.getString("save_as_desc"), Integer.valueOf(KeyEvent.VK_A)));
-        actions.add(new ExportImageAction(lan.getString("export"), null, lan.getString("export_desc"), null));
-        actions.add(new FileExitAction(lan.getString("exit"), null, lan.getString("exit_desc"), Integer.valueOf(0)));
+        actions.add(new ExportImageAction(lan.getString("export"), null, lan.getString("export_desc"), Integer.valueOf(KeyEvent.VK_E)));
+        actions.add(new FileExitAction(lan.getString("exit"), null, lan.getString("exit_desc"), Integer.valueOf(KeyEvent.VK_W)));
+
     }
 
     /**
@@ -91,6 +84,9 @@ public class FileActions {
          */
         FileOpenAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
+            /** A working Short cut for when ctrl is held and O is pressed **/
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+            
         }
 
         /**
@@ -107,26 +103,125 @@ public class FileActions {
          */
         public void actionPerformed(ActionEvent e) {
 
-            JFileChooser fileChooser = new JFileChooser();
-            fileChooser.setDialogTitle(lan.getString("open")); //found this method at https://docs.oracle.com/javase%2F7%2Fdocs%2Fapi%2F%2F/javax/swing/JFileChooser.html#showOpenDialog(java.awt.Component)
-            int result = fileChooser.showOpenDialog(target);
+            /** If no changes have been made to the file, open another image file **/
+            if(!Andie.imagePanel.image.hasChanged()){
 
-            if (result == JFileChooser.APPROVE_OPTION) {
+                JFileChooser fileChooser = new JFileChooser();
+                fileChooser.setDialogTitle(lan.getString("open")); //found this method at https://docs.oracle.com/javase%2F7%2Fdocs%2Fapi%2F%2F/javax/swing/JFileChooser.html#showOpenDialog(java.awt.Component)
+                int result = fileChooser.showOpenDialog(target);
 
-                try {
+                if (result == JFileChooser.APPROVE_OPTION) {
 
-                    String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
-                    target.getImage().open(imageFilepath);
-
-                } catch (Exception ex) {
-
-                    ErrorHandling.wrongFileTypeError();
+                    try {
+                            
+                        String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
+                        target.getImage().open(imageFilepath);
+    
+                    } 
+                    
+                    catch (Exception ex) {
+    
+                        ErrorHandling.wrongFileTypeError();
+    
+                    }
 
                 }
+    
+                target.repaint();
+                target.getParent().revalidate();
+
             }
 
-            target.repaint();
-            target.getParent().revalidate();
+            else{
+
+                /* Create a dialogue box with a yes no option to ask if the user
+                   wants to save the image */
+                Object[] options = {lan.getString("yes"), lan.getString("no")};
+                int okayOption = JOptionPane.showOptionDialog(null,
+                lan.getString("save_question"), 
+                lan.getString("save_title"), 
+                JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE,
+                null, 
+                options, 
+                null);
+                
+                /** If the user presses yes (wants to save) before opening the new file **/
+                if(okayOption == JOptionPane.YES_OPTION){
+
+                    JFileChooser fileChooser = new JFileChooser();
+                    fileChooser.setDialogTitle(lan.getString("open")); 
+                    int result = fileChooser.showOpenDialog(target);
+                    
+                    /** Attempt to save the image **/
+                    if (result == JFileChooser.APPROVE_OPTION) {
+
+                        /** Save the image **/
+                        try {
+
+                            target.getImage().save();
+            
+                        } 
+                        
+                        /** If the image cannot save, ctach the exception, most likely won't save 
+                          * because it would be the wrong file type **/
+                        catch (Exception ex1) {
+            
+                            ErrorHandling.badSaveTypeError();
+
+                        }
+
+                        /** Once you have saved, open the file that was selected **/
+                        try {
+
+                            String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
+                            target.getImage().open(imageFilepath);
+            
+                        } 
+
+                        /** If the file type is bad, warn the user **/
+                        catch (IOException ex1) {
+            
+                            ErrorHandling.wrongFileTypeError();
+
+                        }
+        
+                    }
+        
+                }
+                
+                /* If the user presses no (doesn't want to save), open a new file */
+                else if(okayOption == JOptionPane.NO_OPTION){
+
+                    JFileChooser fileChooser = new JFileChooser();
+                    fileChooser.setDialogTitle(lan.getString("open")); 
+                    int result = fileChooser.showOpenDialog(target);
+                    
+                    /** Open the file that was selected **/
+                    if (result == JFileChooser.APPROVE_OPTION) {
+
+                        try {
+
+                            String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
+                            target.getImage().open(imageFilepath);
+
+                        } 
+                        
+                        /** If the file type is bad, warn the user **/
+                        catch (Exception ex) {
+
+                            ErrorHandling.wrongFileTypeError();
+
+                        }
+                        
+                    }
+
+                }
+
+                target.repaint();
+                target.getParent().revalidate();
+        
+            }
+
         }
 
     }
@@ -153,6 +248,7 @@ public class FileActions {
         FileSaveAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
 
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
 
         }
 
@@ -169,13 +265,15 @@ public class FileActions {
          * @param e The event triggering this callback.
          */
         public void actionPerformed(ActionEvent e) {
+
             try {
 
                 target.getImage().save();  
 
             } catch (Exception ex) {
 
-                ErrorHandling.badSaveError();
+                ErrorHandling.badSaveTypeError();
+
             }
 
         }
@@ -203,6 +301,7 @@ public class FileActions {
          */
         FileSaveAsAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
         }
 
          /**
@@ -232,7 +331,7 @@ public class FileActions {
 
                 } catch (Exception ex) {
 
-                    ErrorHandling.badSaveError();
+                    ErrorHandling.badSaveTypeError();
 
                 }
             }
@@ -263,6 +362,7 @@ public class FileActions {
          */
         ExportImageAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
         }
 
          /**
@@ -320,8 +420,10 @@ public class FileActions {
          */
         FileExitAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
-            putValue(SHORT_DESCRIPTION, desc);
-            putValue(MNEMONIC_KEY, mnemonic);
+            // putValue(SHORT_DESCRIPTION, desc);
+            // putValue(MNEMONIC_KEY, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
         }
          
         /**  
@@ -347,6 +449,7 @@ public class FileActions {
                 System.exit(0);
 
             }
+
             /* If the image has had a change made when the exit button is pushed */
             else{
 
@@ -380,7 +483,7 @@ public class FileActions {
                     /* If invalid image type, show corresponding error */
                         } catch (Exception ex) {
         
-                            ErrorHandling.badSaveError();
+                            ErrorHandling.badSaveTypeError();
         
                         }
         
@@ -397,7 +500,6 @@ public class FileActions {
                 }
         
             }
-
 
         }
 

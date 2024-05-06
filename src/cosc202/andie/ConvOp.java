@@ -28,23 +28,26 @@ public class ConvOp {
      * Note that values outside the image instead takes values from the nearest valid value.
      * This is what the Try-catch statement is for.
      * 
-     * Also Note that the Negative adjustment does not apply to alpha value of the image.
+     * Also note negative adjustment only can apply to Emboss and Sobel Filters as those are the 
+     * only filters which can have negative outputs and it doesn't make sense to include the others. 
+     * Doing the negative adjustment also ignores the alpha value on the image. 
      * </p>
      * @param input The BufferedImage
      * @param kernel The Kernel for the convolution.
      * @param radius The radius of the kernel.
      * @param negOffSet Allows for negative values to have meaning in the convolution.
+     * @param negativeFilter Sees if the filter can use negative offset.
      * @return The BufferedImage with the convolution filter applied
      */
-    public static BufferedImage convOp(BufferedImage input, Kernel kernel, int radius, boolean negOffSet){
+    public static BufferedImage convOp(BufferedImage input, Kernel kernel, int radius, boolean negOffSet, boolean negativeFilter){
         float[] kerArray = new float[(2*radius + 1)*(2*radius + 1)];
         kernel.getKernelData(kerArray);
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
-        for (int y = 0; y < input.getHeight(); ++y) {
-            for (int x = 0; x < input.getWidth(); ++x) {
+        for (int x = 0; x < input.getHeight(); ++x) {
+            for (int y = 0; y < input.getWidth(); ++y) {
                 ArrayList<Integer> array = new ArrayList<Integer>();
-                for (int i = -radius; i < radius + 1; i++){
-                    for (int j = -radius; j < radius + 1; j++){        
+                for (int j = -radius; j < radius + 1; j++){
+                    for (int i = -radius; i < radius + 1; i++){        
                         int argb;
                         try{
                             argb = input.getRGB(x+i, y+j);
@@ -67,7 +70,7 @@ public class ConvOp {
                 float[] g_array = new float[array.size()];
                 float[] b_array = new float[array.size()];
                 for (int i = 0; i < array.size(); i++){
-                    a_array[i] = (array.get(i) & 0xFF000000) >> 24;
+                    a_array[i] = (array.get(i) & 0xFF000000) >>> 24;
                     r_array[i] = (array.get(i) & 0x00FF0000) >> 16;
                     g_array[i] = (array.get(i) & 0x0000FF00) >> 8;
                     b_array[i] = (array.get(i) & 0x000000FF);
@@ -93,14 +96,21 @@ public class ConvOp {
                 int gRounded = Integer.parseInt(gString);
                 int bRounded = Integer.parseInt(bString);
                 if (negOffSet){
+                    float aOld = a_array[(2*radius+1)*(2*radius+1)/2 +1];
+                    String aOldString = fmt.format(aOld);
+                    aRounded = Integer.parseInt(aOldString);
                     rRounded += 127;
                     gRounded += 127;
                     bRounded += 127;
                 }
-
+                if (negativeFilter){
+                    aRounded = (input.getRGB(x, y) & 0xFF000000) >>> 24;;
+                }
+                if (aRounded > 255) aRounded = 255;
                 if (rRounded > 255) rRounded = 255;
                 if (gRounded > 255) gRounded = 255;
                 if (bRounded > 255) bRounded = 255;
+                if (aRounded < 0) aRounded = 0;
                 if (rRounded < 0) rRounded = 0;
                 if (gRounded < 0) gRounded = 0;
                 if (bRounded < 0) bRounded = 0;

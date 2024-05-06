@@ -10,7 +10,20 @@ The main use of this program is to give you the ability to non-destructively edi
 ###  <br>2. Edit:
 ### <br>3. View:
 ### <br>4. Filter:
- - Please include buttons and high-level description of what each button does here.
+ - All filters apply to all pixels in the image.
+ - Mean Filter
+    - Takes the mean of pixel values in a square area defined by the radius which the user is asked for.
+ - Sharpen Filter
+    - For each pixel, this filter increaces the difference between it and it's directly adjacent neighbors.
+ - Gaussian Blur Filter
+    - Uses a Normalized Guassian Function to blur the image in a radius which the user is asker for.
+ - Median Blur Filter
+    - Takes the median of pixel values in a square area defined by the radius which the user is asked for.
+ - Emboss Filter
+    - A choice between 8 are given for the user to chose, the name is the location for where the filter takes the postive value, the direct opposite side is where the negative value it take. The output is the sum of these two pixel values. It is recomended to use the Negative adjustment to see the full difference.
+ - Sobel Filter
+    - A choice between 2 are given for the user to chose, vertical and horizontal. This finds the difference between oposing pixels and half of the pixels to either side. It is recomended to use the Negative adjustment to see the full difference.
+
 ### <br>4. Colour:
 -  Please include buttons and a high-level description of the Color buttons here.
 ### <br>5. Language:
@@ -48,23 +61,23 @@ Errors were identified after manually testing each feature with actions normal o
 ## List of known bugs/issues
 1) Median Filter - On even array size, the 'median' is not the mean of the 2 centre values but the value on the left (Very Minor)
 
-2) Save/Save as - Currently causes the application to crash if attempting to save with no image in application(Major) -- FIXED
+2) Exit - Currently forces user to Save As if user presses exit button without saving changes, rather than saving the image normally (Minor)
 
-3) Open - Cannot open .ops files (ie, cannot open files that have been saved with save as, says incorrect file type) (Semi-major) -- FIXED
+3) Multilingual support - The program does not update the JMenuBar with updated preferences, but user has to restart the program to get the updated JMenuBar (minor).
 
-4) Exit - Currently forces user to Save As if user presses exit button without saving changes, rather than saving the image normally (Minor)
+4) Export image - Currently the program crashes when attempting to save in another directory other than the home directory.(Major)
 
-5) Multilingual support - The program does not update the JMenuBar with updated preferences, but user has to restart the program to get the updated JMenuBar (minor).
-
-6) Export image - Currently the program crashes when attempting to save in another directory other than the home directory.(Major)
-
-7) Open Image - When opening another image while currently editing an image, does not save any changes made to the image. (Minor)
+5) Open Image - When opening another image while currently editing an image, does not save any changes made to the image. (Minor)
 
 
 ## Future Change Ideas
-- Add a window that pops up upon exiting the program if an image has been edited during that run, but hasn't been saved -- ADDED
 - Create a custom __JFileChooser__ so it can support multilingual support since currently there are default values for the labels in English **Look in**, **File Name:**, **Files of Type:**, **Open** button, **Cancel** button and all other labels to have multilingual support. 
 - Make all menu buttons apart from 'File' and 'Language' either have an error message display when no image is in the ImagePanel, or make
 the buttons unclickable until the user has selected an image to edit.
 - Ask the user to save changes when exiting using the 'X' exit button as well as the 'File, Exit' button.
   
+- A colour picker to choose a colour from the image to draw with.
+- The ability to choose any possible colour to draw with.
+- A generic Draw tool, to draw with mouse.
+- Slider on Filters, that update the image constantly until canceled or confirmed (Ryan's opinion: this is gonna lag too much)
+- Undo ALL

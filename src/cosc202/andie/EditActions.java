@@ -1,7 +1,7 @@
 package cosc202.andie;
 
-import java.util.*;
 import java.awt.event.*;
+import java.util.*;
 import javax.swing.*;
 
  /**
@@ -78,7 +78,10 @@ public class EditActions {
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         UndoAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
         }
 
         /**
@@ -132,7 +135,10 @@ public class EditActions {
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         RedoAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
         }
 
         

@@ -13,10 +13,10 @@ import cosc202.andie.ConvOp;
  * <p>
  * A Emboss filter enhances the differences between two values of opposite pixels.
  * There are 8 implemented ways this is done.
- * This can be implemented by a convolution.
+ * This can be implemented by a convolution and IGNORES alpha values as to see the image.)
  * </p>
  * 
- * <p> 
+ * <p> s
  * <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
  * </p>
  * 
@@ -33,7 +33,7 @@ public class EmbossFilter implements ImageOperation, java.io.Serializable{
     private int radius;
     private boolean negOffSet;
     private int arrayChoice;
-    //left, up left, up, up right, right, down right, down, down left
+    private boolean negativeFilter = true;
 
      /**
      * <p>
@@ -49,7 +49,7 @@ public class EmbossFilter implements ImageOperation, java.io.Serializable{
     
     /**
      * <p>
-     * Construct a Sharpen filter with the size of 3 x 3.
+     * Construct a Emboss filter with the size of 3 x 3.
      * </p
      */
     EmbossFilter() {
@@ -75,32 +75,31 @@ public class EmbossFilter implements ImageOperation, java.io.Serializable{
     public BufferedImage apply(BufferedImage input) {
         float [][] array = {{0, 0, 0,
                             1f, 0, -1f,
-                            0, 0, 0},
+                            0, 0, 0}, /*LEFT*/
                             {1f, 0, 0,
                             0, 0, 0,
-                            0, 0, -1f},
+                            0, 0, -1f}, /*UP LEFT*/
                             {0, 1f, 0,
                             0, 0, 0,
-                            0, -1f, 0},
+                            0, -1f, 0}, /*UP*/
                             {0, 0, 1f,
                             0, 0, 0,
-                            -1f, 0, 0},
+                            -1f, 0, 0}, /*UP RIGHT*/
                             {0, 0, 0,
                             -1f, 0, 1f,
-                            0, 0, 0},
+                            0, 0, 0}, /*RIGHT*/
                             {-1f, 0, 0,
                             0, 0, 0,
-                            0, 0, 1f},
+                            0, 0, 1f}, /*DOWN RIGHT*/
                             {0, -1f, 0,
                             0, 0, 0,
-                            0, 1f, 0},
+                            0, 1f, 0}, /*DOWN*/
                             {0, 0, -1f,
                             0, 0, 0,
-                            1f, 0, 0}};
-        System.out.println(Arrays.toString(array[arrayChoice]));
+                            1f, 0, 0}}; /*DOWN LEFT*/
         Kernel kernel = new Kernel(2*radius+1, 2*radius+1, array[arrayChoice]);
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
-        output = ConvOp.convOp(input, kernel, radius, negOffSet);
+        output = ConvOp.convOp(input, kernel, radius, negOffSet, negativeFilter);
 
         return output;
     }

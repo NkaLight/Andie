@@ -41,6 +41,9 @@ public class ColourActions {
         actions.add(new ConvertToGreyAction(lan.getString("greyscale"), null, lan.getString("greyscale_description"), Integer.valueOf(KeyEvent.VK_G)));
         actions.add(new ImageInversionAction(lan.getString("image_inversion"), null, lan.getString("image_inversion_desc"), Integer.valueOf(KeyEvent.VK_I)));
         actions.add(new ColorChannelCycleAction(lan.getString("color_chanel_cycle"), null, lan.getString("color_chanel_cycle_desc"), Integer.valueOf(KeyEvent.VK_C)));
+        actions.add(new BlockAveragingAction("Block Average", null, "Block Average", null));
+        actions.add(new BrightnessAdjustmentAction("Brightness Adjustment", null,"Adjust the brightness of an image.", Integer.valueOf(KeyEvent.VK_B)));
+        actions.add(new ContrastAdjustmentAction("Contrast Adjustment", null,"Adjust the contrast of an image.",Integer.valueOf(KeyEvent.VK_R)));
     }
 
     /**
@@ -80,7 +83,10 @@ public class ColourActions {
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         ConvertToGreyAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+            
         }
 
         /**
@@ -124,7 +130,10 @@ public class ColourActions {
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         ImageInversionAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
         }
 
         /**
@@ -168,7 +177,10 @@ public class ColourActions {
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         ColorChannelCycleAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
         }
 
         /**
@@ -195,6 +207,156 @@ public class ColourActions {
             target.getParent().revalidate();
         }
 
+    }
+    /**
+     * <p>
+     * Action to convert an image to its inverse.
+     * </p>
+     * 
+     * @see BlockAveraging
+     */
+    public class BlockAveragingAction extends ImageAction {
+
+        /**
+         * <p>
+         * Create a new color-channel-cycle action.
+         * </p>
+         * 
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action  (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
+         */
+        BlockAveragingAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        /**
+         * <p>
+         * Callback for when the color-channel-cycle action is triggered.
+         * </p>
+         * 
+         * <p>
+         * This method is called whenever the ColorChannelCycleAction is triggered.
+         * It swaps the color channels of the image in a direction of user choice.
+         * </p>
+         * 
+         * @param e The event triggering this callback.
+         */
+        public void actionPerformed(ActionEvent e) {
+            SpinnerNumberModel height = new SpinnerNumberModel(1, 1, 10, 1);
+            SpinnerNumberModel width = new SpinnerNumberModel(1, 1, 10, 1);
+            JSpinner heightSpinner = new JSpinner(height);
+            JSpinner widthSpinner = new JSpinner(width);
+            Object[] choosers = {"Select Height",heightSpinner,"Select Width",widthSpinner};
+            Object[] options = {lan.getString("ok"), lan.getString("cancel")};
+            //String[] directions = {"r->g->b->r","r<-g<-b<-r","Swap green and blue","Swap red and green","Swap red and blue", lan.getString("cancel")};
+            int option = JOptionPane.showOptionDialog(null, choosers, "Choose height and width of blocks", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
+            if (option == 1) {
+                return;
+            }
+            int chosenHeight = height.getNumber().intValue();
+            int chosenWidth = width.getNumber().intValue();
+            target.getImage().apply(new BlockAveraging(chosenWidth,chosenHeight));
+            target.repaint();
+            target.getParent().revalidate();
+        }
+
+    }
+
+    /**
+     * <p>
+     * Action to convert adjust image brightness
+     * </p>
+     * 
+     * @see BrightnessAdjustment
+     */
+
+     public class BrightnessAdjustmentAction extends ImageAction {
+
+        /**
+         * <p>
+         * Create a new brightness-adjustment action.
+         * </p>
+         * 
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action  (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
+         */
+        BrightnessAdjustmentAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
+            super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
+        }
+
+        /**
+         * <p>
+         * Callback for when the brightness-adjustment action is triggered.
+         * </p>
+         * 
+         * <p>
+         * This method is called whenever the BrightnessAdjustmentAction is triggered.
+         * It adjusts the red, green, blue chanels to change the brightness of an image.
+         * </p>
+         * 
+         * @param e The event triggering this callback.
+         */
+        public void actionPerformed(ActionEvent e) {
+
+            double cb = -50; // percentage change currently hard-coded for debugging purposes, will add a slider later.
+            target.getImage().apply(new BrightnessAdjustment(cb));
+            target.repaint();
+            target.getParent().revalidate();
+        }
+    }
+    /**
+     * <p>
+     * Action to adjust image contrast
+     * </p>
+     * 
+     * @see ContrastAdjustment
+     */
+
+     public class ContrastAdjustmentAction extends ImageAction {
+
+        /**
+         * <p>
+         * Create a new contrast-adjustment action.
+         * </p>
+         * 
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action  (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
+         */
+        ContrastAdjustmentAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
+            super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
+        }
+
+        /**
+         * <p>
+         * Callback for when the constrast-adjustment action is triggered.
+         * </p>
+         * 
+         * <p>
+         * This method is called whenever the ContrastAdjustmentAction is triggered.
+         * It adjust the red, green, blue chanels to change the contrast of an image
+         * </p>
+         * 
+         * @param e The event triggering this callback.
+         */
+        public void actionPerformed(ActionEvent e) {
+
+            double c = -50; // percentage change currently hard-coded for debugging purposes, will add a slider later.
+            target.getImage().apply(new ContrastAdjustment(c));
+            target.repaint();
+            target.getParent().revalidate();
+        }
     }
 
 }
