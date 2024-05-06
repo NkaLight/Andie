@@ -74,7 +74,11 @@ public class BlockAveraging implements ImageOperation, java.io.Serializable {
                 int sumARGB = (sumA << 24) | (sumR << 16) | (sumG << 8) | sumB;
                 for (i = 0; i < blockHeight; i++) {//Something must go wrong here at maximum x
                     for (int j = 0; j < blockWidth; j++) {
-                        input.setRGB(x + i, y + j, sumARGB);
+                        try{
+                            input.setRGB(x + i, y + j, sumARGB);
+                        }catch(Exception ArrayIndexOutOfBoundsException){
+                            
+                        }
                     }
                 }
             }

@@ -213,7 +213,7 @@ public class ColourActions {
      * Action to convert an image to its inverse.
      * </p>
      * 
-     * @see BLockAveraging
+     * @see BlockAveraging
      */
     public class BlockAveragingAction extends ImageAction {
 
