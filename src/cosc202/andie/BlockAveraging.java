@@ -29,36 +29,40 @@ public class BlockAveraging implements ImageOperation, java.io.Serializable {
         // int numBlocksY = input.getHeight()/blockHeight + 1;
         // Increment x and y in block sized intevals
         for (int y = 0; y < input.getHeight(); y = y + BLOCKHEIGHT) {
-
+            System.out.println(y);
             for (int x = 0; x < input.getWidth(); x = x + BLOCKWIDTH) {
-                System.out.println(x + "  " + y);
+                
                 int i = 0;
                 int blockWidth = BLOCKWIDTH; // So it can be trimmed down later in edge cases
                 int blockHeight = BLOCKHEIGHT;
-                int sumA = 0;// Running sum of each channel
-                int sumR = 0;
-                int sumG = 0;
-                int sumB = 0;
+                double sumA = 0;// Running sum of each channel
+                double sumR = 0;
+                double sumG = 0;
+                double sumB = 0;
                 // Using while loops instead of for loops should prevent out of bounds errors
 
                 while (i < blockHeight) {
-
+                    
                     if ((y + i) > input.getHeight()) {
                         blockHeight = i;
                         break;
                     }
+                    
                     int j = 0;
                     while (j < blockWidth) {
+                        
                         if ((x + j) > input.getWidth()) {
                             blockWidth = j;// If edge cut off, resize block to edge distance
                             break;
                         }
-                        int argb = input.getRGB(x, y);
+                        
+                        int argb = input.getRGB(x+j, y+i);
                         int a = (argb & 0xFF000000) >>> 24;
                         int r = (argb & 0x00FF0000) >> 16;
                         int g = (argb & 0x0000FF00) >> 8;
                         int b = (argb & 0x000000FF);
                         sumA += a;
+                        
                         sumR += r;
                         sumG += g;
                         sumB += b;
@@ -66,18 +70,21 @@ public class BlockAveraging implements ImageOperation, java.io.Serializable {
                     }
                     i++;
                 }
-                sumA /= (blockHeight * blockWidth);
-                sumR /= (blockHeight * blockWidth);
-                sumG /= (blockHeight * blockWidth);
-                sumB /= (blockHeight * blockWidth);
-
-                int sumARGB = (sumA << 24) | (sumR << 16) | (sumG << 8) | sumB;
-                for (i = 0; i < blockHeight; i++) {//Something must go wrong here at maximum x
+                System.out.println(sumR + "  " + x+ "  " +y + "  " + (blockHeight * blockWidth) + "  " + (sumR/(blockHeight * blockWidth)));
+                System.out.println(sumG + "  " + x+ "  " +y + "  " + (blockHeight * blockWidth) + "  " + (sumG/(blockHeight * blockWidth)));
+                System.out.println(sumB + "  " + x+ "  " +y + "  " + (blockHeight * blockWidth) + "  " + (sumB/(blockHeight * blockWidth)));
+                sumA = sumA / (blockHeight * blockWidth);
+                sumR = sumR / (blockHeight * blockWidth);
+                sumG = sumG / (blockHeight * blockWidth);
+                sumB = sumB / (blockHeight * blockWidth);
+                
+                int sumARGB = ((int)sumA << 24) | ((int)sumR << 16) | ((int)sumG << 8) | (int)sumB;
+                for (i = 0; i < blockHeight; i++) {
                     for (int j = 0; j < blockWidth; j++) {
                         try{
                             input.setRGB(x + i, y + j, sumARGB);
                         }catch(Exception ArrayIndexOutOfBoundsException){
-                            
+                            break;
                         }
                     }
                 }

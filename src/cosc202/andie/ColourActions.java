@@ -244,8 +244,8 @@ public class ColourActions {
          * @param e The event triggering this callback.
          */
         public void actionPerformed(ActionEvent e) {
-            SpinnerNumberModel height = new SpinnerNumberModel(1, 1, 10, 1);
-            SpinnerNumberModel width = new SpinnerNumberModel(1, 1, 10, 1);
+            SpinnerNumberModel height = new SpinnerNumberModel(1, 1, 200, 1);
+            SpinnerNumberModel width = new SpinnerNumberModel(1, 1, 200, 1);
             JSpinner heightSpinner = new JSpinner(height);
             JSpinner widthSpinner = new JSpinner(width);
             Object[] choosers = {"Select Height",heightSpinner,"Select Width",widthSpinner};
