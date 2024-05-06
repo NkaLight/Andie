@@ -44,7 +44,6 @@ public class BrightnessAdjustment implements ImageOperation, java.io.Serializabl
      * </p>
      * 
      * @param input The image where its brightness will be adjusted
-     * @param cB The brightness change 
      * @return The resulting brightness adjusted image.
      */
     public BufferedImage apply(BufferedImage input) {
