@@ -42,7 +42,7 @@ public class ViewActions {
          * the equals key is used instead **/
         actions.add(new ZoomInAction(lan.getString("zoom_in"), null, lan.getString("zoom_in"), Integer.valueOf(KeyEvent.VK_EQUALS)));
         actions.add(new ZoomOutAction(lan.getString("zoom_out"), null, lan.getString("zoom_out"), Integer.valueOf(KeyEvent.VK_MINUS)));
-        actions.add(new ZoomFullAction(lan.getString("zoom_full"), null, lan.getString("zoom_full"), Integer.valueOf(KeyEvent.VK_1)));
+        actions.add(new ZoomFullAction(lan.getString("zoom_full"), null, lan.getString("zoom_full"), Integer.valueOf(KeyEvent.VK_0)));
     }
 
     /**

@@ -42,6 +42,8 @@ public class ColourActions {
         actions.add(new ImageInversionAction(lan.getString("image_inversion"), null, lan.getString("image_inversion_desc"), Integer.valueOf(KeyEvent.VK_I)));
         actions.add(new ColorChannelCycleAction(lan.getString("color_chanel_cycle"), null, lan.getString("color_chanel_cycle_desc"), Integer.valueOf(KeyEvent.VK_C)));
         actions.add(new BlockAveragingAction("Block Average", null, "Block Average", null));
+        actions.add(new BrightnessAdjustmentAction("Brightness Adjustment", null,"Adjust the brightness of an image.", Integer.valueOf(KeyEvent.VK_B)));
+        actions.add(new ContrastAdjustmentAction("Contrast Adjustment", null,"Adjust the contrast of an image.",Integer.valueOf(KeyEvent.VK_R)));
     }
 
     /**
@@ -81,7 +83,10 @@ public class ColourActions {
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         ConvertToGreyAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+            
         }
 
         /**
@@ -125,7 +130,10 @@ public class ColourActions {
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         ImageInversionAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
         }
 
         /**
@@ -169,7 +177,10 @@ public class ColourActions {
          * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
         ColorChannelCycleAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
         }
 
         /**
@@ -251,6 +262,101 @@ public class ColourActions {
             target.getParent().revalidate();
         }
 
+    }
+
+    /**
+     * <p>
+     * Action to convert adjust image brightness
+     * </p>
+     * 
+     * @see BrightnessAdjustment
+     */
+
+     public class BrightnessAdjustmentAction extends ImageAction {
+
+        /**
+         * <p>
+         * Create a new brightness-adjustment action.
+         * </p>
+         * 
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action  (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
+         */
+        BrightnessAdjustmentAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
+            super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
+        }
+
+        /**
+         * <p>
+         * Callback for when the brightness-adjustment action is triggered.
+         * </p>
+         * 
+         * <p>
+         * This method is called whenever the BrightnessAdjustmentAction is triggered.
+         * It adjusts the red, green, blue chanels to change the brightness of an image.
+         * </p>
+         * 
+         * @param e The event triggering this callback.
+         */
+        public void actionPerformed(ActionEvent e) {
+
+            double cb = -50; // percentage change currently hard-coded for debugging purposes, will add a slider later.
+            target.getImage().apply(new BrightnessAdjustment(cb));
+            target.repaint();
+            target.getParent().revalidate();
+        }
+    }
+    /**
+     * <p>
+     * Action to adjust image contrast
+     * </p>
+     * 
+     * @see ContrastAdjustment
+     */
+
+     public class ContrastAdjustmentAction extends ImageAction {
+
+        /**
+         * <p>
+         * Create a new contrast-adjustment action.
+         * </p>
+         * 
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action  (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
+         */
+        ContrastAdjustmentAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
+            super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
+        }
+
+        /**
+         * <p>
+         * Callback for when the constrast-adjustment action is triggered.
+         * </p>
+         * 
+         * <p>
+         * This method is called whenever the ContrastAdjustmentAction is triggered.
+         * It adjust the red, green, blue chanels to change the contrast of an image
+         * </p>
+         * 
+         * @param e The event triggering this callback.
+         */
+        public void actionPerformed(ActionEvent e) {
+
+            double c = -50; // percentage change currently hard-coded for debugging purposes, will add a slider later.
+            target.getImage().apply(new ContrastAdjustment(c));
+            target.repaint();
+            target.getParent().revalidate();
+        }
     }
 
 }
