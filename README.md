@@ -80,3 +80,4 @@ the buttons unclickable until the user has selected an image to edit.
 - The ability to choose any possible colour to draw with.
 - A generic Draw tool, to draw with mouse.
 - Slider on Filters, that update the image constantly until canceled or confirmed (Ryan's opinion: this is gonna lag too much)
+- Undo ALL

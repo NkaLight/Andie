@@ -45,7 +45,6 @@ public class ContrastAdjustment implements ImageOperation, java.io.Serializable 
      * </p>
      * 
      * @param input The image where its constrast will be adjusted
-     * @param cB The constrast change 
      * @return The resulting constrast adjusted image.
      */
     public BufferedImage apply(BufferedImage input) {

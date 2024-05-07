@@ -375,7 +375,7 @@ public class FilterActions {
         public void actionPerformed(ActionEvent e) {
             //Pop-up dialog boxes to ask for which filter to use and Negative Offset.
             boolean negOffSet = false;
-            Object[] options = {lan.getString("vertical"),lan.getString("horizontal")};
+            Object[] options = {lan.getString("horizontal"),lan.getString("vertical")};
             Object[] negOptions = {lan.getString("yes_recomended"),lan.getString("no")};
             int option = JOptionPane.showOptionDialog(null, lan.getString("filter_question"), lan.getString("sobel_filter"), JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, options[0]);
             int negOption = JOptionPane.showOptionDialog(null, lan.getString("negative_adjustment_desc"), lan.getString("negative_adjustment_title"), JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, negOptions, negOptions[1]);

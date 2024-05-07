@@ -75,28 +75,28 @@ public class EmbossFilter implements ImageOperation, java.io.Serializable{
     public BufferedImage apply(BufferedImage input) {
         float [][] array = {{0, 0, 0,
                             1f, 0, -1f,
-                            0, 0, 0},
+                            0, 0, 0}, /*LEFT*/
                             {1f, 0, 0,
                             0, 0, 0,
-                            0, 0, -1f},
+                            0, 0, -1f}, /*UP LEFT*/
                             {0, 1f, 0,
                             0, 0, 0,
-                            0, -1f, 0},
+                            0, -1f, 0}, /*UP*/
                             {0, 0, 1f,
                             0, 0, 0,
-                            -1f, 0, 0},
+                            -1f, 0, 0}, /*UP RIGHT*/
                             {0, 0, 0,
                             -1f, 0, 1f,
-                            0, 0, 0},
+                            0, 0, 0}, /*RIGHT*/
                             {-1f, 0, 0,
                             0, 0, 0,
-                            0, 0, 1f},
+                            0, 0, 1f}, /*DOWN RIGHT*/
                             {0, -1f, 0,
                             0, 0, 0,
-                            0, 1f, 0},
+                            0, 1f, 0}, /*DOWN*/
                             {0, 0, -1f,
                             0, 0, 0,
-                            1f, 0, 0}};
+                            1f, 0, 0}}; /*DOWN LEFT*/
         Kernel kernel = new Kernel(2*radius+1, 2*radius+1, array[arrayChoice]);
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
         output = ConvOp.convOp(input, kernel, radius, negOffSet, negativeFilter);
