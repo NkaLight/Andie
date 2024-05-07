@@ -423,8 +423,7 @@ public class FilterActions {
          * @param e The event triggering this callback.
          */
         public void actionPerformed(ActionEvent e) {
-            // Determine the radius - ask the user.
-            int r = 1;
+            int r = 0;
 
             //2 Pop-up dialog boxes to ask for the radius value.
             SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
@@ -442,11 +441,9 @@ public class FilterActions {
             }
 
             // Create and apply the filter
-            System.out.println("Attempting the radnom scattering filter.");
             target.getImage().apply(new RandomScattering(r));
             target.repaint();
             target.getParent().revalidate();
-            System.out.println("Operation done.");
         }
 
     }

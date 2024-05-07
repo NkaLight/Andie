@@ -1,7 +1,10 @@
 package cosc202.andie;
 import cosc202.andie.Andie;
 import java.util.*;
+import java.awt.Dimension;
 import java.awt.event.*;
+import javax.swing.event.ChangeListener;
+import javax.swing.event.ChangeEvent;
 import javax.swing.*;
 
 
@@ -305,7 +308,35 @@ public class ColourActions {
          */
         public void actionPerformed(ActionEvent e) {
 
-            double cb = -50; // percentage change currently hard-coded for debugging purposes, will add a slider later.
+            int  cb = -50; // input is an integer which will be converted to a percentage later.
+
+            JPanel panel = new JPanel();
+            panel.setSize(new Dimension(500, 500));
+            JSlider slider = new JSlider(-100, 100, 0);
+
+            JLabel sValue = new JLabel("Value: " + slider.getValue());// label the sliderValue
+            slider.addChangeListener(new ChangeListener() {
+                @Override
+                public void stateChanged(ChangeEvent e) {
+                    sValue.setText("Value: " + slider.getValue()); // Update label with current value
+            }
+            });
+            panel.add(sValue);
+            panel.add(slider);
+
+            Object[] options = {lan.getString("ok"), lan.getString("cancel")};
+
+            int option = JOptionPane.showOptionDialog(
+                null,
+                panel,
+                "Brightness:",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                options,
+                50);
+            if(option == 1) return;
+            cb = slider.getValue();
             target.getImage().apply(new BrightnessAdjustment(cb));
             target.repaint();
             target.getParent().revalidate();
@@ -352,11 +383,40 @@ public class ColourActions {
          */
         public void actionPerformed(ActionEvent e) {
 
-            double c = -50; // percentage change currently hard-coded for debugging purposes, will add a slider later.
+            int c = -50; // percentage change currently hard-coded for debugging purposes, will add a slider later.
+            JPanel panel = new JPanel();
+            panel.setSize(new Dimension(500, 500));
+            JSlider slider = new JSlider(-100, 100, 0);
+
+            JLabel sValue = new JLabel("Value: " + slider.getValue());// label the sliderValue
+            slider.addChangeListener(new ChangeListener() {
+                @Override
+                public void stateChanged(ChangeEvent e) {
+                    sValue.setText("Value: " + slider.getValue()); // Update label with current value
+            }
+            });
+            panel.add(sValue);
+            panel.add(slider);
+
+            Object[] options = {lan.getString("ok"), lan.getString("cancel")};
+
+            int option = JOptionPane.showOptionDialog(
+                null,
+                panel,
+                "Contrast:",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                options,
+                50);
+
+            if(option == 1) return;
+
+            c = slider.getValue();
+
             target.getImage().apply(new ContrastAdjustment(c));
             target.repaint();
             target.getParent().revalidate();
         }
     }
-
 }

@@ -80,16 +80,15 @@ public class RandomScattering implements ImageOperation, java.io.Serializable {
     
     public BufferedImage apply(BufferedImage input) {
         Random r = new Random();
-        System.out.println("Radius: " + radius);
         for (int y = 0; y < input.getHeight(); ++y) {
             for (int x = 0; x < input.getWidth(); ++x) {
 
-                //Get a RBG at a random location by radius at (x, y).
+                //Get the random location by radius at (x, y).
                 int rX = x + r.nextInt(2 * radius + 1) - radius;
                 int rY = y + r.nextInt(2 * radius + 1) - radius;
                 
 
-                // // Enusure the coordinate are in range
+                // Enusure the coordinate are in range
                 rX = Math.max(0, Math.min(input.getWidth() - 1, rX));
                 rY = Math.max(0, Math.min(input.getHeight() - 1, rY));
 
