@@ -42,6 +42,7 @@ public class FilterActions {
         actions.add(new MedianFilterAction(lan.getString("median_blur_filter"), null, lan.getString("median_blur_filter_desc"), Integer.valueOf(KeyEvent.VK_D)));
         actions.add(new EmbossFilterAction(lan.getString("emboss_filter"), null, lan.getString("emboss_filter_desc"), Integer.valueOf(KeyEvent.VK_E)));
         actions.add(new SobelFilterAction(lan.getString("sobel_filter"), null, lan.getString("sobel_filter_desc"), Integer.valueOf(KeyEvent.VK_B)));
+        actions.add(new RandomScatteringAction("Random Scattering", null,"Randomly scatters pixels",Integer.valueOf(KeyEvent.VK_X)));
         
     }
 
@@ -392,43 +393,60 @@ public class FilterActions {
         }
 
     }
-
-    /**
-     * <p>
-     * Action to adjust image brightness
-     * </p>
-     * @see BrightnessAdjustment
-     */
-    public class BrightnessAdjustmentAction extends ImageAction{
+    public class RandomScatteringAction extends ImageAction {
 
         /**
          * <p>
-         * Create a new brightness adjustment filter
+         * Create a new RandomScatteringAction action.
          * </p>
-         * @ 
-         * @param name The name if the action
-         * @param icon An icon used to represent the action
-         * @param desc A brief description of the action
-         * @param mnemonic A mnemonic key to use as a shortcut 
          * 
+         * @param name The name of the action (ignored if null).
+         * @param icon An icon to use to represent the action (ignored if null).
+         * @param desc A brief description of the action  (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
          */
-        BrightnessAdjustmentAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+        RandomScatteringAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, 3));
         }
+
         /**
          * <p>
-         * Callback for when the brightness-adjustment action is triggered.
+         * Callback for when the random-scattering action is triggered.
          * </p>
          * 
          * <p>
-         * This method is called whenever the BrightnessAdjustmentAction is triggered.
-         * 
+         * This method is called whenever the RandomScatteringAction is triggered.
+         * It prompts the user for a radius {@link RandomScattering}.
          * </p>
          * 
          * @param e The event triggering this callback.
          */
-        public void actionPerformed(ActionEvent e){
-            
+        public void actionPerformed(ActionEvent e) {
+            // Determine the radius - ask the user.
+            int r = 1;
+
+            //2 Pop-up dialog boxes to ask for the radius value.
+            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
+            JSpinner radiusSpinner = new JSpinner(radiusModel);
+            Object[] options = {lan.getString("ok"), lan.getString("cancel")};
+            int option = JOptionPane.showOptionDialog(null, radiusSpinner, "Random Scattering", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
+            // Check the return value from the dialog boxes.
+            if (option == JOptionPane.CANCEL_OPTION) {
+                return;
+                
+            } else if (option == JOptionPane.OK_OPTION) {
+
+                r = radiusModel.getNumber().intValue();
+
+            }
+
+            // Create and apply the filter
+            System.out.println("Attempting the radnom scattering filter.");
+            target.getImage().apply(new RandomScattering(r));
+            target.repaint();
+            target.getParent().revalidate();
+            System.out.println("Operation done.");
         }
 
     }

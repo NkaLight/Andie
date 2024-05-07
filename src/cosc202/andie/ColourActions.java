@@ -44,6 +44,7 @@ public class ColourActions {
         actions.add(new BlockAveragingAction("Block Average", null, "Block Average", null));
         actions.add(new BrightnessAdjustmentAction("Brightness Adjustment", null,"Adjust the brightness of an image.", Integer.valueOf(KeyEvent.VK_B)));
         actions.add(new ContrastAdjustmentAction("Contrast Adjustment", null,"Adjust the contrast of an image.",Integer.valueOf(KeyEvent.VK_R)));
+        actions.add(new RandomScatteringAction("Random Scattering", null, "Randomly scatters pixels at a radius",Integer.valueOf(KeyEvent.VK_L) ));
     }
 
     /**
@@ -357,6 +358,20 @@ public class ColourActions {
             target.repaint();
             target.getParent().revalidate();
         }
+    }
+    public class RandomScatteringAction extends ImageAction {
+
+        RandomScatteringAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+            super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+        }
+        public void actionPerformed(ActionEvent e){
+            int r = 5;
+            target.getImage().apply(new RandomScattering(r));
+            target.repaint();
+            target.getParent().revalidate();
+        }
+        
     }
 
 }
