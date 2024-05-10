@@ -170,7 +170,6 @@ public class Andie {
      * <p>
      * The method creates and returns a slider panel
      * </p>
-     * <br\>
      * @author Nkanyiso Owethu Ndlovu
      * @version 1.0
      * 
