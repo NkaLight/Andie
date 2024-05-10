@@ -312,9 +312,9 @@ public class ColourActions {
 
             JPanel panel = new JPanel();
             panel.setSize(new Dimension(500, 500));
-            JSlider slider = new JSlider(-100, 100, 0);
-
-            JLabel sValue = new JLabel("Value: " + slider.getValue());// label the sliderValue
+            JSlider slider = new JSlider();
+            slider.setValue(0);
+            JLabel sValue = new JLabel("Value: " + 0);// label the sliderValue
             slider.addChangeListener(new ChangeListener() {
                 @Override
                 public void stateChanged(ChangeEvent e) {
@@ -383,16 +383,16 @@ public class ColourActions {
          */
         public void actionPerformed(ActionEvent e) {
 
-            int c = -50; // percentage change currently hard-coded for debugging purposes, will add a slider later.
+            int c = 0;
             JPanel panel = new JPanel();
             panel.setSize(new Dimension(500, 500));
-            JSlider slider = new JSlider(-100, 100, 0);
+            JSlider slider = new JSlider(-50, 50, -50);
 
-            JLabel sValue = new JLabel("Value: " + slider.getValue());// label the sliderValue
+            JLabel sValue = new JLabel("Contrast: " + slider.getValue() + "%");// label the sliderValue
             slider.addChangeListener(new ChangeListener() {
                 @Override
                 public void stateChanged(ChangeEvent e) {
-                    sValue.setText("Value: " + slider.getValue()); // Update label with current value
+                    sValue.setText("Contrast: " + slider.getValue() + "%"); // Update label with current value
             }
             });
             panel.add(sValue);
