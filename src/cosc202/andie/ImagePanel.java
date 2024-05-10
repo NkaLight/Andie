@@ -61,7 +61,7 @@ public class ImagePanel extends JPanel {
         scale = 1.0;
         try{
             //Default image when the app initially loads.
-            image.open("src\\assets\\UOA_Default_Image.jpg");
+            image.open("src\\assets\\Default_Image.png");
 
         }catch(Exception e){
             System.out.println("default image does not exists");
@@ -159,10 +159,11 @@ public class ImagePanel extends JPanel {
                 g2.drawRect(selected.x, selected.y, selected.width, selected.height);
             }
             if(draw.getRectangle()!=null&&draw.getColour()!=null&&draw.getShape()!=null&&selected==null){
-                int x = (int)draw.getRectangle().getX();
-                int y = (int)draw.getRectangle().getY();
-                int width = (int)draw.getRectangle().getWidth();
-                int height = (int)draw.getRectangle().getHeight();
+                int x = (int)(draw.getRectangle().getX());
+                int y = (int)(draw.getRectangle().getY());
+                int width = (int)(draw.getRectangle().getWidth());
+                int height = (int)(draw.getRectangle().getHeight());
+                //System.out.println(x + " " + y + "\t" +  x + width + " " + y + height);
                 g2.setColor(draw.getColour());
                 if(draw.getShape().equals("Rectangle")){
                     if(draw.getFill()) g2.fillRect(x,y,width,height);
