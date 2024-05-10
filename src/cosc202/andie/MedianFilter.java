@@ -75,8 +75,8 @@ public class MedianFilter implements ImageOperation, java.io.Serializable{
      */
     public BufferedImage apply(BufferedImage input) {
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
-        for (int y = 0; y < input.getHeight(); ++y) {
-            for (int x = 0; x < input.getWidth(); ++x) {
+        for (int x = 0; x < input.getWidth(); ++x) {
+            for (int y = 0; y < input.getHeight(); ++y) {
                 ArrayList<Integer> array = new ArrayList<Integer>();
                 for (int i = -radius; i < radius + 1; i++){
                     for (int j = -radius; j < radius + 1; j++){

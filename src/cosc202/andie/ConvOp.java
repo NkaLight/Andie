@@ -43,8 +43,8 @@ public class ConvOp {
         float[] kerArray = new float[(2*radius + 1)*(2*radius + 1)];
         kernel.getKernelData(kerArray);
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
-        for (int x = 0; x < input.getHeight(); ++x) {
-            for (int y = 0; y < input.getWidth(); ++y) {
+        for (int x = 0; x < input.getWidth(); ++x) {
+            for (int y = 0; y < input.getHeight(); ++y) {
                 ArrayList<Integer> array = new ArrayList<Integer>();
                 for (int j = -radius; j < radius + 1; j++){
                     for (int i = -radius; i < radius + 1; i++){        
