@@ -1,5 +1,5 @@
 package cosc202.andie;
-
+import java.awt.Rectangle;
 import java.awt.image.*;
 
 public class BlockAveraging implements ImageOperation, java.io.Serializable {
@@ -7,7 +7,8 @@ public class BlockAveraging implements ImageOperation, java.io.Serializable {
     private final int BLOCKWIDTH;
     /** The specified height of the averaged block */
     private final int BLOCKHEIGHT;
-
+    /**The rectangle the action will be applied to if select is active. If not, is the entire image*/
+    Rectangle rect;
     /**
      * <p>
      * Create a new BlockAveraging operation with a width of {@link blockWidth} and
@@ -18,20 +19,26 @@ public class BlockAveraging implements ImageOperation, java.io.Serializable {
      * @param blockHeight The specified height of the averaged block
      *                    </p>
      */
-    BlockAveraging(int blockWidth, int blockHeight) {
+    BlockAveraging(int blockWidth, int blockHeight,Rectangle rect) {
         this.BLOCKHEIGHT = blockHeight;
         this.BLOCKWIDTH = blockWidth;
+        this.rect = rect;
     }
 
     // Put a thing here
     public BufferedImage apply(BufferedImage input) {
+        if(rect == null) rect = new Rectangle(input.getWidth(),input.getHeight());//If no selected rectangle apply to whole image
+        int l = rect.x;
+        int o = rect.width + l;
+        int m = rect.y;
+        int n = rect.height + m;
         // int numBlocksX = input.getWidth()/blockWidth + 1;
         // int numBlocksY = input.getHeight()/blockHeight + 1;
         // Increment x and y in block sized intevals
         // Pairs: y and i, x and j
-        for (int y = 0; y < input.getHeight(); y = y + BLOCKHEIGHT) {
+        for (int y = m; y < n; y = y + BLOCKHEIGHT) {
             //System.out.println(y);
-            for (int x = 0; x < input.getWidth(); x = x + BLOCKWIDTH) {
+            for (int x = l; x < o; x = x + BLOCKWIDTH) {
 
                 int i = 0;
                 int blockWidth = BLOCKWIDTH; // So it can be trimmed down later in edge cases

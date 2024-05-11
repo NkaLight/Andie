@@ -105,7 +105,7 @@ public class ColourActions {
          * @param e The event triggering this callback.
          */
         public void actionPerformed(ActionEvent e) {
-            target.getImage().apply(new ConvertToGrey());
+            target.getImage().apply(new ConvertToGrey(target.selected));
             target.repaint();
             target.getParent().revalidate();
             //System.out.println(e.getActionCommand());
@@ -152,7 +152,7 @@ public class ColourActions {
          * @param e The event triggering this callback.
          */
         public void actionPerformed(ActionEvent e) {
-            target.getImage().apply(new ImageInversion());
+            target.getImage().apply(new ImageInversion(target.selected));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -205,7 +205,7 @@ public class ColourActions {
             if (option == 5) {
                 return;
             }
-            target.getImage().apply(new ColorChannelCycle(option));
+            target.getImage().apply(new ColorChannelCycle(option,target.selected));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -213,7 +213,7 @@ public class ColourActions {
     }
     /**
      * <p>
-     * Action to convert an image to its inverse.
+     * Action to convert an image to Rectangular blocks.
      * </p>
      * 
      * @see BlockAveraging
@@ -222,7 +222,7 @@ public class ColourActions {
 
         /**
          * <p>
-         * Create a new color-channel-cycle action.
+         * Create a new BlockAveraging action.
          * </p>
          * 
          * @param name The name of the action (ignored if null).
@@ -236,12 +236,12 @@ public class ColourActions {
 
         /**
          * <p>
-         * Callback for when the color-channel-cycle action is triggered.
+         * Callback for when the BlockAveraging action is triggered.
          * </p>
          * 
          * <p>
-         * This method is called whenever the ColorChannelCycleAction is triggered.
-         * It swaps the color channels of the image in a direction of user choice.
+         * This method is called whenever the BlockAveragingAction is triggered.
+         * It converts the image to blocks of size specified by the input
          * </p>
          * 
          * @param e The event triggering this callback.
@@ -260,7 +260,7 @@ public class ColourActions {
             }
             int chosenHeight = height.getNumber().intValue();
             int chosenWidth = width.getNumber().intValue();
-            target.getImage().apply(new BlockAveraging(chosenWidth,chosenHeight));
+            target.getImage().apply(new BlockAveraging(chosenWidth,chosenHeight,target.selected));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -335,7 +335,7 @@ public class ColourActions {
                 50);
             if(option == 1) return;
             cb = slider.getValue();
-            target.getImage().apply(new BrightnessAdjustment(cb));
+            target.getImage().apply(new BrightnessAdjustment(cb,target.selected));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -411,7 +411,7 @@ public class ColourActions {
 
             c = slider.getValue();
 
-            target.getImage().apply(new ContrastAdjustment(c));
+            target.getImage().apply(new ContrastAdjustment(c,target.selected));
             target.repaint();
             target.getParent().revalidate();
         }
