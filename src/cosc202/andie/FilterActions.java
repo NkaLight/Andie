@@ -123,7 +123,7 @@ public class FilterActions {
 
             }
             // Create and apply the filter
-            target.getImage().apply(new MeanFilter(radius));
+            target.getImage().apply(new MeanFilter(radius, target.selected));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -167,7 +167,7 @@ public class FilterActions {
          */
         public void actionPerformed(ActionEvent e) {
             // Create and apply the filter
-            target.getImage().apply(new SharpenFilter());
+            target.getImage().apply(new SharpenFilter(target.selected));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -222,7 +222,7 @@ public class FilterActions {
 
             }
             // Create and apply the filter
-            target.getImage().apply(new GaussianBlurFilter(radius));
+            target.getImage().apply(new GaussianBlurFilter(radius, target.selected));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -278,7 +278,7 @@ public class FilterActions {
             }
 
             // Create and apply the filter
-            target.getImage().apply(new MedianFilter(radius));
+            target.getImage().apply(new MedianFilter(radius, target.selected));
             target.repaint();
             target.getParent().revalidate();
         }

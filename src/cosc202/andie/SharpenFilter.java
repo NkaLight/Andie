@@ -4,6 +4,7 @@ import java.awt.image.*;
 import java.util.*;
 import java.text.*;
 import cosc202.andie.ConvOp;
+import java.awt.Rectangle;
 
 /**
  * <p>
@@ -32,15 +33,17 @@ public class SharpenFilter implements ImageOperation, java.io.Serializable{
     private int radius;
     private boolean negOffSet;
     private boolean negativeFilter = false;
+    private Rectangle selected = null;
 
     /**
      * <p>
      * Construct a Sharpen filter with the size of 3 x 3.
      * </p
      */
-    SharpenFilter() {
+    SharpenFilter(Rectangle selected) {
         this.radius = 1;
         this.negOffSet = false;
+        this.selected = selected;
     }
 
 
@@ -64,9 +67,24 @@ public class SharpenFilter implements ImageOperation, java.io.Serializable{
                         0 , -1/2.0f, 0 };
 
         Kernel kernel = new Kernel(2*radius+1, 2*radius+1, array);
-        BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
-        output = ConvOp.convOp(input, kernel, radius, negOffSet,negativeFilter);
 
-        return output;
+        if(selected==null) selected = new Rectangle(input.getWidth(), input.getHeight());
+        int w = selected.width;
+        int h = selected.height;
+        
+        BufferedImage rectangle = new BufferedImage(w,h,BufferedImage.TYPE_INT_ARGB);
+        for(int x = 0; x < w; x++){
+            for(int y = 0; y < h; y++){
+                rectangle.setRGB(x,y,input.getRGB(x+selected.x,y+selected.y));
+            }
+        }
+        rectangle = ConvOp.convOp(rectangle,kernel,radius,negOffSet,negativeFilter);
+
+        for(int x = 0; x < w; x++){
+            for(int y = 0; y < h; y++){
+                input.setRGB(x+selected.x,y+selected.y,rectangle.getRGB(x,y));
+            }
+        }
+        return input;
     }
 }
