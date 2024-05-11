@@ -96,9 +96,11 @@ public class SelectionActions{
     private class SelectionArea extends ImagePanel{
         private ImagePanel panel;
         private boolean hasImage;
+        private double scale;
 
         SelectionArea(ImagePanel panel){
             this.panel=panel;
+            this.scale = panel.getZoom()/100;
             hasImage = panel.image.hasImage();
 
             MyListener myListener = new MyListener();
@@ -120,8 +122,9 @@ public class SelectionActions{
 
             public void mousePressed(MouseEvent e){
                 if(listening&&hasImage){
-                    x0 = e.getX();
-                    y0 = e.getY();
+                    scale=panel.getZoom()/100;
+                    x0 = (int)(e.getX()/scale);
+                    y0 = (int)(e.getY()/scale);
                     panel.selected = null;
                     panel.draw.setRectangle(null);
                     panel.repaint();
@@ -133,9 +136,8 @@ public class SelectionActions{
 
             public void mouseDragged(MouseEvent e) {
                 if(listening&&hasImage){
-                    int x1 = e.getX();
-                    int y1 = e.getY();
-
+                    int x1 = (int)(e.getX()/scale);
+                    int y1 = (int)(e.getY()/scale);
                     if(x1>width) x1=width;
                     if(y1>height) y1=height;
                     if(x1<0) x1=0;

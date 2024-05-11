@@ -191,9 +191,11 @@ public class DrawActions {
     private class DrawingArea extends ImagePanel{
         private ImagePanel panel;
         private boolean hasImage;
+        private double scale;
 
         DrawingArea(ImagePanel panel){
             this.panel=panel;
+            this.scale = panel.getZoom()/100;
             hasImage = panel.image.hasImage();
 
             MyListener myListener = new MyListener();
@@ -212,16 +214,17 @@ public class DrawActions {
 
             public void mousePressed(MouseEvent e){
                 if(drawing&&hasImage){
-                    x0 = e.getX();
-                    y0 = e.getY();
+                    scale=panel.getZoom()/100;
+                    x0 = (int)(e.getX()/scale);
+                    y0 = (int)(e.getY()/scale);
                 }
             }
 
             public void mouseDragged(MouseEvent e) {
                 if(drawing&&hasImage){
                     Rectangle r;
-                    int x1 = e.getX();
-                    int y1 = e.getY();
+                    int x1 = (int)(e.getX()/scale);
+                    int y1 = (int)(e.getY()/scale);
                     
                     if(x0<x1&&y0<y1){
                         r = new Rectangle(x0,y0,x1-x0,y1-y0);
@@ -236,6 +239,7 @@ public class DrawActions {
                         r = new Rectangle(x1,y0,x0-x1,y1-y0);
                         panel.draw.setLine(false);
                     }
+                    System.out.println(x0 + " " + y0 + "\t" + x1 + " " + y1);
                     panel.draw.setRectangle(r);
                     panel.repaint();
                     panel.getParent().revalidate();   

@@ -1,8 +1,11 @@
 package cosc202.andie;
 
 import java.util.*;
+import java.awt.Dimension;
 import java.awt.event.*;
 import javax.swing.*;
+import javax.swing.event.ChangeListener;
+import javax.swing.event.ChangeEvent;
 
 /**
  * <p>
@@ -423,20 +426,47 @@ public class FilterActions {
          * @param e The event triggering this callback.
          */
         public void actionPerformed(ActionEvent e) {
-            int r = 0;
+            int r = 0; //intial radius value is 0. 
 
-            //2 Pop-up dialog boxes to ask for the radius value.
-            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
-            JSpinner radiusSpinner = new JSpinner(radiusModel);
+            // //2 Pop-up dialog boxes to ask for the radius value.
+            // SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
+            // JSpinner radiusSpinner = new JSpinner(radiusModel);
+
+
+            JPanel panel = new JPanel();
+            panel.setSize(new Dimension(900, 900));
+            JSlider slider = new JSlider(0, 10, 0);
+            JLabel sValue = new JLabel("Radius:" + slider.getValue());// label the sliderValue
+            slider.addChangeListener(new ChangeListener() {
+                @Override
+                public void stateChanged(ChangeEvent e) {
+                    sValue.setText("Radius:" + slider.getValue()); // Update label with current value
+            }
+            });
+            panel.add(sValue);
+            panel.add(slider);
+
+
+
             Object[] options = {lan.getString("ok"), lan.getString("cancel")};
-            int option = JOptionPane.showOptionDialog(null, radiusSpinner, "Random Scattering", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
+            int option = JOptionPane.showOptionDialog(
+                null, 
+                panel,
+                "Random Scattering", 
+                JOptionPane.OK_CANCEL_OPTION, 
+                JOptionPane.QUESTION_MESSAGE, 
+                null, 
+                options, 
+                null
+            );
+
             // Check the return value from the dialog boxes.
             if (option == JOptionPane.CANCEL_OPTION) {
                 return;
                 
             } else if (option == JOptionPane.OK_OPTION) {
 
-                r = radiusModel.getNumber().intValue();
+                r = slider.getValue();
 
             }
 
