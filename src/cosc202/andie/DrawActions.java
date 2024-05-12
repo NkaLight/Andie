@@ -36,6 +36,7 @@ public class DrawActions {
         JRadioButtonMenuItem orange = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("orange"), null, lan.getString("orange"), Integer.valueOf(KeyEvent.VK_O), Color.orange));
         JRadioButtonMenuItem black = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("black"), null, lan.getString("black"), Integer.valueOf(KeyEvent.VK_L), Color.black));
         JRadioButtonMenuItem white = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("white"), null, lan.getString("white"), Integer.valueOf(KeyEvent.VK_W), Color.white));
+        JRadioButtonMenuItem custom = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("custom"), null, lan.getString("custom_desc"), Integer.valueOf(KeyEvent.VK_C), null));
         c.add(red);
         c.add(green);
         c.add(blue);
@@ -44,6 +45,7 @@ public class DrawActions {
         c.add(orange);
         c.add(black);
         c.add(white);
+        c.add(custom);
         colours.add(red);
         colours.add(green);
         colours.add(blue);
@@ -52,6 +54,7 @@ public class DrawActions {
         colours.add(orange);
         colours.add(black);
         colours.add(white);
+        colours.add(custom);
 
         JMenu shapes = new JMenu(lan.getString("shapes"));
         ButtonGroup s = new ButtonGroup();
@@ -119,6 +122,7 @@ public class DrawActions {
      */
     public class DrawColourAction extends ImageAction{
         private Color colour;
+        private String name;
         /**
          * <p>
          * Create a new DrawColourAction of a specified colour.
@@ -133,6 +137,7 @@ public class DrawActions {
         DrawColourAction(String name, ImageIcon icon, String desc, Integer mnemonic, Color colour){
             super(name, icon, desc, mnemonic);
             this.colour = colour;
+            this.name = name;
             putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic,3));
         }
 
@@ -142,6 +147,42 @@ public class DrawActions {
          * </p>
          */
         public void actionPerformed(ActionEvent e){
+            if (name.equals(lan.getString("custom"))){
+                int a = 255;
+                int r = 255;
+                int g = 255;
+                int b = 255;
+                SpinnerNumberModel aColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+                SpinnerNumberModel rColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+                SpinnerNumberModel gColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+                SpinnerNumberModel bColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+                JSpinner aSpinner = new JSpinner(aColourModel);
+                JSpinner rSpinner = new JSpinner(rColourModel);
+                JSpinner gSpinner = new JSpinner(gColourModel);
+                JSpinner bSpinner = new JSpinner(bColourModel);
+                JLabel aLabel = new JLabel("Choose a:");
+                JLabel rLabel = new JLabel("Choose r:");
+                JLabel gLabel = new JLabel("Choose g:");
+                JLabel bLabel = new JLabel("Choose b:");
+                Object[] options = {lan.getString("ok"), lan.getString("cancel")};
+                Object[] spinnersAndLabels ={aLabel, aSpinner, rLabel, rSpinner, gLabel, gSpinner, bLabel, bSpinner};
+                int option = JOptionPane.showOptionDialog(null, spinnersAndLabels, "Choose a custom Colour!", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
+                // Check the return value from the dialog boxes.
+                if (option == JOptionPane.CANCEL_OPTION) {
+
+                return;
+                
+                } else if (option == JOptionPane.OK_OPTION) {
+
+                a = aColourModel.getNumber().intValue();
+                r = rColourModel.getNumber().intValue();
+                g = gColourModel.getNumber().intValue();
+                b = bColourModel.getNumber().intValue();
+
+                }
+
+                colour = new Color(r,g,b,a);
+            }
             target.draw.setColour(colour);
         }
     }
