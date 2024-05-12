@@ -8,9 +8,11 @@ import javax.swing.event.MouseInputAdapter;
 public class DrawActions {
 
     private boolean drawing;
+    private boolean created;
 
     public DrawActions(){
         this.drawing = false;
+        this.created = false;
     }
 
     /**
@@ -57,6 +59,7 @@ public class DrawActions {
      * </p>
      */
     public class DrawAction extends ImageAction{
+        private DrawingArea d = null;
         /**
          * <p>
          * Create a new DrawAction.
@@ -70,6 +73,7 @@ public class DrawActions {
         DrawAction(String name, ImageIcon icon, String desc, Integer mnemonic){
             super(name, icon, desc, mnemonic);
             putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+            this.d = null;
         }
         
         /**
@@ -78,10 +82,11 @@ public class DrawActions {
          * </p>
          */
         public void actionPerformed(ActionEvent e){
-            drawing = !drawing;
-            if(drawing){
+            if(!created){
                 DrawingArea d = new DrawingArea(target);
+                created=true;
             }
+            drawing = !drawing;
         }
     }
 
@@ -239,7 +244,6 @@ public class DrawActions {
                         r = new Rectangle(x1,y0,x0-x1,y1-y0);
                         panel.draw.setLine(false);
                     }
-                    System.out.println(x0 + " " + y0 + "\t" + x1 + " " + y1);
                     panel.draw.setRectangle(r);
                     panel.repaint();
                     panel.getParent().revalidate();   
