@@ -35,21 +35,41 @@ public class GaussianBlurFilter implements ImageOperation, java.io.Serializable{
 
     /**
      * <p>
-     * Construct a Guassian filter with the given size.
+     * Construct a Guassian filter with the given size of radius and area.
      * </p>
      * 
      * <p>
      * The size of the filter is the 'radius' of the convolution kernel used.
      * A size of 1 is a 3x3 filter, 2 is 5x5, and so on.
      * Larger filters give a stronger blurring effect.
+     * 
      * </p>
      * 
      * @param radius The radius of the newly constructed GaussianFilter
+     * @param selected The selected area to apply the filter
      */
     public GaussianBlurFilter(int radius, Rectangle selected) {
         this.radius = radius;
         this.negOffSet = false;    
         this.selected = selected;
+    }
+    /**
+     * <p>
+     * Construct a Guassian filter with the given radius.
+     * </p>
+     * 
+     * <p>
+     * The size of the filter is the 'radius' of the convolution kernel used.
+     * A size of 1 is a 3x3 filter, 2 is 5x5, and so on.
+     * Larger filters give a stronger blurring effect.
+     * 
+     * </p>
+     * 
+     * @param radius The radius of the newly constructed GaussianFilter
+     */
+    public GaussianBlurFilter(int radius) {
+        this.radius = radius;
+        this.negOffSet = false;
     }
     /**
      * <p>
