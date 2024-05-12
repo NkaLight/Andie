@@ -1,11 +1,15 @@
 package cosc202.andie;
 
 import java.awt.event.*;
+import java.util.ResourceBundle;
+
 import javax.swing.*;
 import java.awt.*;
 import javax.swing.event.MouseInputAdapter;
 
 public class DrawActions {
+
+    private ResourceBundle lan = Andie.lan;
 
     private boolean drawing;
     private boolean created;
@@ -21,32 +25,50 @@ public class DrawActions {
      * </p>
      */
     public JMenu createJMenu(){
-        JMenu colours = new JMenu("Colours");
+        JMenu colours = new JMenu(lan.getString("colours"));
         ButtonGroup c = new ButtonGroup();
         /** Check with group to see if a shorcut for this is even wanted/needed**/
-        JRadioButtonMenuItem red = new JRadioButtonMenuItem(new DrawColourAction("Red", null, "red", Integer.valueOf(KeyEvent.VK_R), Color.red));
-        JRadioButtonMenuItem green = new JRadioButtonMenuItem(new DrawColourAction("Green", null, "green", Integer.valueOf(KeyEvent.VK_G), Color.green));
+        JRadioButtonMenuItem red = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("red"), null, lan.getString("red"), Integer.valueOf(KeyEvent.VK_R), Color.red));
+        JRadioButtonMenuItem green = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("green"), null, lan.getString("green"), Integer.valueOf(KeyEvent.VK_G), Color.green));
+        JRadioButtonMenuItem blue = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("blue"), null, lan.getString("blue"), Integer.valueOf(KeyEvent.VK_B), Color.blue));
+        JRadioButtonMenuItem yellow = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("yellow"), null, lan.getString("yellow"), Integer.valueOf(KeyEvent.VK_Y), Color.yellow));
+        JRadioButtonMenuItem magenta = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("magenta"), null, lan.getString("magenta"), Integer.valueOf(KeyEvent.VK_M), Color.magenta));
+        JRadioButtonMenuItem orange = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("orange"), null, lan.getString("orange"), Integer.valueOf(KeyEvent.VK_O), Color.orange));
+        JRadioButtonMenuItem black = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("black"), null, lan.getString("black"), Integer.valueOf(KeyEvent.VK_L), Color.black));
+        JRadioButtonMenuItem white = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("white"), null, lan.getString("white"), Integer.valueOf(KeyEvent.VK_W), Color.white));
         c.add(red);
         c.add(green);
+        c.add(blue);
+        c.add(yellow);
+        c.add(magenta);
+        c.add(orange);
+        c.add(black);
+        c.add(white);
         colours.add(red);
         colours.add(green);
+        colours.add(blue);
+        colours.add(yellow);
+        colours.add(magenta);
+        colours.add(orange);
+        colours.add(black);
+        colours.add(white);
 
-        JMenu shapes = new JMenu("Shapes");
+        JMenu shapes = new JMenu(lan.getString("shapes"));
         ButtonGroup s = new ButtonGroup();
-        JRadioButtonMenuItem rect = new JRadioButtonMenuItem(new DrawShapeAction("Rectangle", null, "Rectangle", null, "Rectangle"));
-        JRadioButtonMenuItem oval = new JRadioButtonMenuItem(new DrawShapeAction("Oval", null, "Oval", null, "Oval"));
-        JRadioButtonMenuItem line = new JRadioButtonMenuItem(new DrawShapeAction("Line", null, "Line", null, "Line"));
+        JRadioButtonMenuItem rect = new JRadioButtonMenuItem(new DrawShapeAction(lan.getString("rectangle"), null, lan.getString("rectangle"), null, "Rectangle"));
+        JRadioButtonMenuItem oval = new JRadioButtonMenuItem(new DrawShapeAction(lan.getString("oval"), null, lan.getString("oval"), null, "Oval"));
+        JRadioButtonMenuItem line = new JRadioButtonMenuItem(new DrawShapeAction(lan.getString("line"), null, lan.getString("line"), null, "Line"));
         s.add(rect);
         s.add(oval);
         s.add(line);
         shapes.add(rect);
         shapes.add(oval);
         shapes.add(line);
-        JCheckBoxMenuItem fill = new JCheckBoxMenuItem(new DrawFillAction("Fill",null,"Fill",null));
+        JCheckBoxMenuItem fill = new JCheckBoxMenuItem(new DrawFillAction(lan.getString("fill"),null,lan.getString("fill"),null));
         shapes.add(fill);
 
-        JMenu drawMenu = new JMenu("Draw");
-        drawMenu.add(new JCheckBoxMenuItem(new DrawAction("Draw On",null,"Draw On", Integer.valueOf(KeyEvent.VK_D))));
+        JMenu drawMenu = new JMenu(lan.getString("draw"));
+        drawMenu.add(new JCheckBoxMenuItem(new DrawAction(lan.getString("draw_on"),null,lan.getString("draw_on"), Integer.valueOf(KeyEvent.VK_D))));
         drawMenu.add(colours);
         drawMenu.add(shapes);
 
