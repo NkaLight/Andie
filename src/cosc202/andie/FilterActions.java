@@ -334,7 +334,7 @@ public class FilterActions {
                 
             }
             // Create and apply the filter
-            target.getImage().apply(new EmbossFilter(negOffSet, option));
+            target.getImage().apply(new EmbossFilter(negOffSet, option, target.selected));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -390,7 +390,7 @@ public class FilterActions {
                 
             }
             // Create and apply the filter
-            target.getImage().apply(new SobelFilter(negOffSet, option));
+            target.getImage().apply(new SobelFilter(negOffSet, option, target.selected));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -471,7 +471,7 @@ public class FilterActions {
             }
 
             // Create and apply the filter
-            target.getImage().apply(new RandomScattering(r));
+            target.getImage().apply(new RandomScattering(r, target.selected));
             target.repaint();
             target.getParent().revalidate();
         }
