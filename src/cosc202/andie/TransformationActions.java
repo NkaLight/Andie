@@ -39,7 +39,7 @@ public class TransformationActions{
         actions.add(new RotateAction(lan.getString("rotate"), null, lan.getString("rotate_desc"), Integer.valueOf(KeyEvent.VK_R)));
         actions.add(new FlipAction(lan.getString("flip"), null, lan.getString("flip_desc"), Integer.valueOf(KeyEvent.VK_F)));
         /** Needs language update **/
-        actions.add(new CropAction("Crop to Selection", null, "Crops image to selected", Integer.valueOf(KeyEvent.VK_C)));
+        actions.add(new CropAction(lan.getString("crop_to_selection"), null, lan.getString("crop_to_selection_desc"), Integer.valueOf(KeyEvent.VK_C)));
     }
 
     /**
