@@ -1,16 +1,22 @@
 package cosc202.andie;
 
 import java.awt.event.*;
+import java.util.ResourceBundle;
+
 import javax.swing.*;
 import java.awt.*;
 import javax.swing.event.MouseInputAdapter;
 
 public class DrawActions {
 
+    private ResourceBundle lan = Andie.lan;
+
     private boolean drawing;
+    private boolean created;
 
     public DrawActions(){
         this.drawing = false;
+        this.created = false;
     }
 
     /**
@@ -19,32 +25,53 @@ public class DrawActions {
      * </p>
      */
     public JMenu createJMenu(){
-        JMenu colours = new JMenu("Colours");
+        JMenu colours = new JMenu(lan.getString("colours"));
         ButtonGroup c = new ButtonGroup();
         /** Check with group to see if a shorcut for this is even wanted/needed**/
-        JRadioButtonMenuItem red = new JRadioButtonMenuItem(new DrawColourAction("Red", null, "red", Integer.valueOf(KeyEvent.VK_R), Color.red));
-        JRadioButtonMenuItem green = new JRadioButtonMenuItem(new DrawColourAction("Green", null, "green", Integer.valueOf(KeyEvent.VK_G), Color.green));
+        JRadioButtonMenuItem red = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("red"), null, lan.getString("red"), Integer.valueOf(KeyEvent.VK_R), Color.red));
+        JRadioButtonMenuItem green = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("green"), null, lan.getString("green"), Integer.valueOf(KeyEvent.VK_G), Color.green));
+        JRadioButtonMenuItem blue = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("blue"), null, lan.getString("blue"), Integer.valueOf(KeyEvent.VK_B), Color.blue));
+        JRadioButtonMenuItem yellow = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("yellow"), null, lan.getString("yellow"), Integer.valueOf(KeyEvent.VK_Y), Color.yellow));
+        JRadioButtonMenuItem magenta = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("magenta"), null, lan.getString("magenta"), Integer.valueOf(KeyEvent.VK_M), Color.magenta));
+        JRadioButtonMenuItem orange = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("orange"), null, lan.getString("orange"), Integer.valueOf(KeyEvent.VK_O), Color.orange));
+        JRadioButtonMenuItem black = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("black"), null, lan.getString("black"), Integer.valueOf(KeyEvent.VK_L), Color.black));
+        JRadioButtonMenuItem white = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("white"), null, lan.getString("white"), Integer.valueOf(KeyEvent.VK_W), Color.white));
+        JRadioButtonMenuItem custom = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("custom"), null, lan.getString("custom_desc"), Integer.valueOf(KeyEvent.VK_C), null));
         c.add(red);
         c.add(green);
+        c.add(blue);
+        c.add(yellow);
+        c.add(magenta);
+        c.add(orange);
+        c.add(black);
+        c.add(white);
+        c.add(custom);
         colours.add(red);
         colours.add(green);
+        colours.add(blue);
+        colours.add(yellow);
+        colours.add(magenta);
+        colours.add(orange);
+        colours.add(black);
+        colours.add(white);
+        colours.add(custom);
 
-        JMenu shapes = new JMenu("Shapes");
+        JMenu shapes = new JMenu(lan.getString("shapes"));
         ButtonGroup s = new ButtonGroup();
-        JRadioButtonMenuItem rect = new JRadioButtonMenuItem(new DrawShapeAction("Rectangle", null, "Rectangle", null, "Rectangle"));
-        JRadioButtonMenuItem oval = new JRadioButtonMenuItem(new DrawShapeAction("Oval", null, "Oval", null, "Oval"));
-        JRadioButtonMenuItem line = new JRadioButtonMenuItem(new DrawShapeAction("Line", null, "Line", null, "Line"));
+        JRadioButtonMenuItem rect = new JRadioButtonMenuItem(new DrawShapeAction(lan.getString("rectangle"), null, lan.getString("rectangle"), null, "Rectangle"));
+        JRadioButtonMenuItem oval = new JRadioButtonMenuItem(new DrawShapeAction(lan.getString("oval"), null, lan.getString("oval"), null, "Oval"));
+        JRadioButtonMenuItem line = new JRadioButtonMenuItem(new DrawShapeAction(lan.getString("line"), null, lan.getString("line"), null, "Line"));
         s.add(rect);
         s.add(oval);
         s.add(line);
         shapes.add(rect);
         shapes.add(oval);
         shapes.add(line);
-        JCheckBoxMenuItem fill = new JCheckBoxMenuItem(new DrawFillAction("Fill",null,"Fill",null));
+        JCheckBoxMenuItem fill = new JCheckBoxMenuItem(new DrawFillAction(lan.getString("fill"),null,lan.getString("fill"),null));
         shapes.add(fill);
 
-        JMenu drawMenu = new JMenu("Draw");
-        drawMenu.add(new JCheckBoxMenuItem(new DrawAction("Draw On",null,"Draw On", Integer.valueOf(KeyEvent.VK_D))));
+        JMenu drawMenu = new JMenu(lan.getString("draw"));
+        drawMenu.add(new JCheckBoxMenuItem(new DrawAction(lan.getString("draw_on"),null,lan.getString("draw_on"), Integer.valueOf(KeyEvent.VK_D))));
         drawMenu.add(colours);
         drawMenu.add(shapes);
 
@@ -57,6 +84,7 @@ public class DrawActions {
      * </p>
      */
     public class DrawAction extends ImageAction{
+        private DrawingArea d = null;
         /**
          * <p>
          * Create a new DrawAction.
@@ -70,6 +98,7 @@ public class DrawActions {
         DrawAction(String name, ImageIcon icon, String desc, Integer mnemonic){
             super(name, icon, desc, mnemonic);
             putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+            this.d = null;
         }
         
         /**
@@ -78,10 +107,11 @@ public class DrawActions {
          * </p>
          */
         public void actionPerformed(ActionEvent e){
-            drawing = !drawing;
-            if(drawing){
+            if(!created){
                 DrawingArea d = new DrawingArea(target);
+                created=true;
             }
+            drawing = !drawing;
         }
     }
 
@@ -92,6 +122,7 @@ public class DrawActions {
      */
     public class DrawColourAction extends ImageAction{
         private Color colour;
+        private String name;
         /**
          * <p>
          * Create a new DrawColourAction of a specified colour.
@@ -106,6 +137,7 @@ public class DrawActions {
         DrawColourAction(String name, ImageIcon icon, String desc, Integer mnemonic, Color colour){
             super(name, icon, desc, mnemonic);
             this.colour = colour;
+            this.name = name;
             putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic,3));
         }
 
@@ -115,6 +147,42 @@ public class DrawActions {
          * </p>
          */
         public void actionPerformed(ActionEvent e){
+            if (name.equals(lan.getString("custom"))){
+                int a = 255;
+                int r = 255;
+                int g = 255;
+                int b = 255;
+                SpinnerNumberModel aColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+                SpinnerNumberModel rColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+                SpinnerNumberModel gColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+                SpinnerNumberModel bColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+                JSpinner aSpinner = new JSpinner(aColourModel);
+                JSpinner rSpinner = new JSpinner(rColourModel);
+                JSpinner gSpinner = new JSpinner(gColourModel);
+                JSpinner bSpinner = new JSpinner(bColourModel);
+                JLabel aLabel = new JLabel("Choose a:");
+                JLabel rLabel = new JLabel("Choose r:");
+                JLabel gLabel = new JLabel("Choose g:");
+                JLabel bLabel = new JLabel("Choose b:");
+                Object[] options = {lan.getString("ok"), lan.getString("cancel")};
+                Object[] spinnersAndLabels ={aLabel, aSpinner, rLabel, rSpinner, gLabel, gSpinner, bLabel, bSpinner};
+                int option = JOptionPane.showOptionDialog(null, spinnersAndLabels, "Choose a custom Colour!", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
+                // Check the return value from the dialog boxes.
+                if (option == JOptionPane.CANCEL_OPTION) {
+
+                return;
+                
+                } else if (option == JOptionPane.OK_OPTION) {
+
+                a = aColourModel.getNumber().intValue();
+                r = rColourModel.getNumber().intValue();
+                g = gColourModel.getNumber().intValue();
+                b = bColourModel.getNumber().intValue();
+
+                }
+
+                colour = new Color(r,g,b,a);
+            }
             target.draw.setColour(colour);
         }
     }
@@ -239,7 +307,6 @@ public class DrawActions {
                         r = new Rectangle(x1,y0,x0-x1,y1-y0);
                         panel.draw.setLine(false);
                     }
-                    System.out.println(x0 + " " + y0 + "\t" + x1 + " " + y1);
                     panel.draw.setRectangle(r);
                     panel.repaint();
                     panel.getParent().revalidate();   

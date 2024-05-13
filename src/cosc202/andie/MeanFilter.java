@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import java.awt.Rectangle;
 import java.awt.image.*;
 import java.util.*;
 import java.text.*;
@@ -30,6 +31,7 @@ public class MeanFilter implements ImageOperation, java.io.Serializable {
     private int radius;
     private boolean negOffSet;
     private boolean negativeFilter = false;
+    private Rectangle selected;
 
     /**
      * <p>
@@ -44,9 +46,10 @@ public class MeanFilter implements ImageOperation, java.io.Serializable {
      * 
      * @param radius The radius of the newly constructed MeanFilter
      */
-    MeanFilter(int radius) {
+    MeanFilter(int radius, Rectangle selected) {
         this.radius = radius;
         this.negOffSet = false;    
+        this.selected = selected;
     }
 
     /**
@@ -61,7 +64,7 @@ public class MeanFilter implements ImageOperation, java.io.Serializable {
      * @see MeanFilter(int)
      */
     MeanFilter() {
-        this(1);
+        this(1,null);
         this.negOffSet = false;
     }
 
@@ -81,15 +84,30 @@ public class MeanFilter implements ImageOperation, java.io.Serializable {
      =*/
 
     
-    public BufferedImage apply(BufferedImage input) {
+    public BufferedImage apply(BufferedImage input){
         int size = (2*radius+1) * (2*radius+1);
         float [] array = new float[size];
         Arrays.fill(array, 1.0f/size);
         Kernel kernel = new Kernel(2*radius+1, 2*radius+1, array);
-        BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
-        output = ConvOp.convOp(input,kernel,radius,negOffSet,negativeFilter);
 
-        return output;
+        if(selected==null) selected = new Rectangle(input.getWidth(), input.getHeight());
+        int w = selected.width;
+        int h = selected.height;
+        
+        BufferedImage rectangle = new BufferedImage(w,h,BufferedImage.TYPE_INT_ARGB);
+        for(int x = 0; x < w; x++){
+            for(int y = 0; y < h; y++){
+                rectangle.setRGB(x,y,input.getRGB(x+selected.x,y+selected.y));
+            }
+        }
+        rectangle = ConvOp.convOp(rectangle,kernel,radius,negOffSet,negativeFilter);
+
+        for(int x = 0; x < w; x++){
+            for(int y = 0; y < h; y++){
+                input.setRGB(x+selected.x,y+selected.y,rectangle.getRGB(x,y));
+            }
+        }
+        return input;
     }
 
 

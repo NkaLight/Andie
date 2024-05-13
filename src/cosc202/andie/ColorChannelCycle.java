@@ -1,5 +1,5 @@
 package cosc202.andie;
-
+import java.awt.Rectangle;
 import java.awt.image.*;
 
 /**
@@ -27,14 +27,17 @@ public class ColorChannelCycle implements ImageOperation, java.io.Serializable {
      * green moves to blue and blue moves to red, while false indicates the opposite.
      */
     private int rTogTob = 0;
+    /**The rectangle the action will be applied to if select is active. If not, is the entire image*/
+    Rectangle rect;
     /**
      * <p>
      * Create a new ColorChannelCycle operation with the given direction.
      * @param rTogTob Boolean indicating direction of color channel swapping.
      * </p>
      */
-    ColorChannelCycle(int rTogTob) {
+    ColorChannelCycle(int rTogTob, Rectangle rect) {
         this.rTogTob = rTogTob;
+        this.rect = rect;
     }
 
     /**
@@ -51,9 +54,15 @@ public class ColorChannelCycle implements ImageOperation, java.io.Serializable {
      * @return The resulting inverted image.
      */
     public BufferedImage apply(BufferedImage input) {
+        if(rect == null) rect = new Rectangle(input.getWidth(),input.getHeight());//If no selected rectangle apply to whole image
+        int l = rect.x;
+        int o = rect.width + l;
+        int m = rect.y;
+        int n = rect.height + m;
+        
         if (rTogTob==1) {
-            for (int y = 0; y < input.getHeight(); ++y) {
-                for (int x = 0; x < input.getWidth(); ++x) {
+            for (int y = m; y < n; ++y) {
+                for (int x = l; x < o; ++x) {
                     int argb = input.getRGB(x, y);
                     int a = (argb & 0xFF000000) >>> 24;
                     int r = (argb & 0x00FF0000) >> 16;
@@ -65,8 +74,8 @@ public class ColorChannelCycle implements ImageOperation, java.io.Serializable {
                 }
             }
         } else if (rTogTob==0) {
-            for (int y = 0; y < input.getHeight(); ++y) {
-                for (int x = 0; x < input.getWidth(); ++x) {
+            for (int y = m; y < n; ++y) {
+                for (int x = l; x < o; ++x) {
                     int argb = input.getRGB(x, y);
                     int a = (argb & 0xFF000000) >>> 24;
                     int r = (argb & 0x00FF0000) >> 16;
@@ -78,8 +87,8 @@ public class ColorChannelCycle implements ImageOperation, java.io.Serializable {
                 }
             }
         } else if (rTogTob==2) {
-            for (int y = 0; y < input.getHeight(); ++y) {
-                for (int x = 0; x < input.getWidth(); ++x) {
+            for (int y = m; y < n; ++y) {
+                for (int x = l; x < o; ++x) {
                     int argb = input.getRGB(x, y);
                     int a = (argb & 0xFF000000) >>> 24;
                     int r = (argb & 0x00FF0000) >> 16;
@@ -91,8 +100,8 @@ public class ColorChannelCycle implements ImageOperation, java.io.Serializable {
                 }
             }
         } else if (rTogTob==3) {
-            for (int y = 0; y < input.getHeight(); ++y) {
-                for (int x = 0; x < input.getWidth(); ++x) {
+            for (int y = m; y < n; ++y) {
+                for (int x = l; x < o; ++x) {
                     int argb = input.getRGB(x, y);
                     int a = (argb & 0xFF000000) >>> 24;
                     int r = (argb & 0x00FF0000) >> 16;
@@ -104,8 +113,8 @@ public class ColorChannelCycle implements ImageOperation, java.io.Serializable {
                 }
             }
         } else{
-            for (int y = 0; y < input.getHeight(); ++y) {
-                for (int x = 0; x < input.getWidth(); ++x) {
+            for (int y = m; y < n; ++y) {
+                for (int x = l; x < o; ++x) {
                     int argb = input.getRGB(x, y);
                     int a = (argb & 0xFF000000) >>> 24;
                     int r = (argb & 0x00FF0000) >> 16;
