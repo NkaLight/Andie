@@ -160,13 +160,13 @@ public class DrawActions {
                 JSpinner rSpinner = new JSpinner(rColourModel);
                 JSpinner gSpinner = new JSpinner(gColourModel);
                 JSpinner bSpinner = new JSpinner(bColourModel);
-                JLabel aLabel = new JLabel("Choose a:");
-                JLabel rLabel = new JLabel("Choose r:");
-                JLabel gLabel = new JLabel("Choose g:");
-                JLabel bLabel = new JLabel("Choose b:");
+                JLabel aLabel = new JLabel(lan.getString("choose") + " Alpha:");
+                JLabel rLabel = new JLabel(lan.getString("choose") + " " + lan.getString("red") + ":");
+                JLabel gLabel = new JLabel(lan.getString("choose") + " " + lan.getString("green") + ":");
+                JLabel bLabel = new JLabel(lan.getString("choose") + " " + lan.getString("blue") + ":");
                 Object[] options = {lan.getString("ok"), lan.getString("cancel")};
                 Object[] spinnersAndLabels ={aLabel, aSpinner, rLabel, rSpinner, gLabel, gSpinner, bLabel, bSpinner};
-                int option = JOptionPane.showOptionDialog(null, spinnersAndLabels, "Choose a custom Colour!", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
+                int option = JOptionPane.showOptionDialog(null, spinnersAndLabels, lan.getString("custom_title"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
                 // Check the return value from the dialog boxes.
                 if (option == JOptionPane.CANCEL_OPTION) {
 
