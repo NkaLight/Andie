@@ -147,6 +147,9 @@ public class DrawActions {
          * </p>
          */
         public void actionPerformed(ActionEvent e){
+            JColorChooser colorPicker = new JColorChooser();
+            colour = JColorChooser.showDialog(colorPicker, "Pick Custom Color", Color.white);
+            /*
             if (name.equals(lan.getString("custom"))){
                 int a = 255;
                 int r = 255;
@@ -167,6 +170,7 @@ public class DrawActions {
                 Object[] options = {lan.getString("ok"), lan.getString("cancel")};
                 Object[] spinnersAndLabels ={aLabel, aSpinner, rLabel, rSpinner, gLabel, gSpinner, bLabel, bSpinner};
                 int option = JOptionPane.showOptionDialog(null, spinnersAndLabels, lan.getString("custom_title"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
+                
                 // Check the return value from the dialog boxes.
                 if (option == JOptionPane.CANCEL_OPTION) {
 
@@ -183,6 +187,8 @@ public class DrawActions {
 
                 colour = new Color(r,g,b,a);
             }
+            */
+            //colour = colorPicker.getColor();
             target.draw.setColour(colour);
         }
     }
