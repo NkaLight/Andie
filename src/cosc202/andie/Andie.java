@@ -2,6 +2,8 @@ package cosc202.andie;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Image;
+import java.awt.*;
+import javax.swing.*;
 import java.util.ResourceBundle;
 
 import javax.imageio.ImageIO;
@@ -74,7 +76,7 @@ public class Andie {
     private static void createAndShowGUI() throws Exception {
         // Set up the main GUI frame
         frame = new JFrame("ANDIE");
-        frame.setMinimumSize(new Dimension(550, 600));
+        frame.setMinimumSize(new Dimension(500, 600));
 
         Image image = ImageIO.read(Andie.class.getClassLoader().getResource("icon.png"));
         frame.setIconImage(image);
@@ -117,6 +119,10 @@ public class Andie {
         TransformationActions transActions = new TransformationActions();
         menuBar.add(transActions.createJMenu());
 
+        //Toolbar Actions: any of the listed actions that are frequently used.
+        ToolbarActions toolbarActions = new ToolbarActions();
+        frame.add(toolbarActions.createJToolBar());
+
         //Adds drawing panel to menubar
         DrawActions drawActions = new DrawActions();
         menuBar.add(drawActions.createJMenu());
@@ -127,7 +133,7 @@ public class Andie {
 
         MacrosActions macrosActions = new MacrosActions();
         menuBar.add(macrosActions.createMenu());
-        
+
         frame.setJMenuBar(menuBar);
         frame.pack();
         frame.setSize(new Dimension(500, 600));

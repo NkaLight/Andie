@@ -2,6 +2,7 @@ package cosc202.andie;
 
 //NEED TO GO AND CHANGE ALL THE COMMENTS - Calan
 import java.awt.event.ActionEvent;
+// import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
@@ -13,6 +14,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
+import javax.swing.KeyStroke;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
@@ -54,7 +56,7 @@ public class MacrosActions {
     public MacrosActions() {
         actions = new ArrayList<Action>();
         startStop = new MacrosStartStopAction("Start Recoding", null,
-        "Start/Stop Macros Recording", null);
+        "Start/Stop Macros Recording", Integer.valueOf(KeyEvent.VK_SPACE));
         actions.add(new MacrosOpenAction("Open Macros", null,
                 "Open External Macros", null));
         actions.add(new MacrosSaveAsAction("Save Macros", null,
@@ -217,6 +219,7 @@ public class MacrosActions {
          */
         MacrosStartStopAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
         }
 
         public void actionPerformed(ActionEvent e) {
