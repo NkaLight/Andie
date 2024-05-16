@@ -2,6 +2,7 @@ package cosc202.andie;
 
 //NEED TO GO AND CHANGE ALL THE COMMENTS - Calan
 import java.awt.event.ActionEvent;
+// import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
@@ -13,6 +14,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
+import javax.swing.KeyStroke;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
@@ -53,15 +55,15 @@ public class MacrosActions {
      */
     public MacrosActions() {
         actions = new ArrayList<Action>();
-        startStop = new MacrosStartStopAction("Start Recoding", null,
-        "Start/Stop Macros Recording", null);
-        actions.add(new MacrosOpenAction("Open Macros", null,
-                "Open External Macros", null));
-        actions.add(new MacrosSaveAsAction("Save Macros", null,
-                "Save Recorded Macros", null));
+        startStop = new MacrosStartStopAction(lan.getString("start_recording"), null,
+                lan.getString("start_recording_desc"), null);
+        actions.add(new MacrosOpenAction(lan.getString("open_macros"), null,
+                lan.getString("open_macros_desc"), null));
+        actions.add(new MacrosSaveAsAction(lan.getString("save_macros"), null,
+                lan.getString("save_macros_desc"), null));
         actions.add(startStop);
-        actions.add(new MacrosClearAction("Clear Macros", null,
-                "Clear Existing Macros Recording", null, startStop));
+        actions.add(new MacrosClearAction(lan.getString("clear_macros"), null,
+                lan.getString("clear_macros_desc"), null, startStop));
     }
 
     /**
@@ -72,7 +74,7 @@ public class MacrosActions {
      * @return The File menu UI element.
      */
     public JMenu createMenu() {
-        JMenu fileMenu = new JMenu("Macros"/* lan.getString("macros") */);
+        JMenu fileMenu = new JMenu(lan.getString("macros"));
 
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));
@@ -121,7 +123,7 @@ public class MacrosActions {
             JFileChooser fileChooser = new JFileChooser();
             FileNameExtensionFilter opsFilter = new FileNameExtensionFilter("OPS image operations files", "ops");
             fileChooser.setFileFilter(opsFilter);
-            fileChooser.setDialogTitle("Apply Macros"/* lan.getString("open") */); // found this method at
+            fileChooser.setDialogTitle(lan.getString("apply_marcos")); // found this method at
                                                                                    // https://docs.oracle.com/javase%2F7%2Fdocs%2Fapi%2F%2F/javax/swing/JFileChooser.html#showOpenDialog(java.awt.Component)
             int result = fileChooser.showOpenDialog(target);
             // See if you can make it say Apply Macros on the button
@@ -217,16 +219,17 @@ public class MacrosActions {
          */
         MacrosStartStopAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
         }
 
         public void actionPerformed(ActionEvent e) {
             active = !active;
             if (active) {//If you want to, one can try and add play/pause icons to these things.
-                putValue(NAME, "Stop Recording");
+                putValue(NAME, lan.getString("stop_recording"));
                 //Figure out how to dynamically change name <- Done!
                 
             } else{
-                putValue(NAME, "Resume Recoding");
+                putValue(NAME, lan.getString("resume_recording"));
             }
             target.getImage().startStopMacros();
         }
@@ -252,7 +255,7 @@ public class MacrosActions {
 
         public void actionPerformed(ActionEvent e) {
             if (!active) {
-                startStop.putValue(NAME, "Start Recording");
+                startStop.putValue(NAME, lan.getString("start_recording"));
                 //If recording is stopped then cleared, no "Resuming", you're starting anew.
             } else{
                 //If recording while clearing, bring up a warning
