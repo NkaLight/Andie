@@ -56,14 +56,14 @@ public class MacrosActions {
     public MacrosActions() {
         actions = new ArrayList<Action>();
         startStop = new MacrosStartStopAction(lan.getString("start_recording"), null,
-                lan.getString("start_recording_desc"), null);
+                lan.getString("start_recording_desc"), Integer.valueOf(KeyEvent.VK_T));
         actions.add(new MacrosOpenAction(lan.getString("open_macros"), null,
-                lan.getString("open_macros_desc"), null));
+                lan.getString("open_macros_desc"), Integer.valueOf(KeyEvent.VK_O)));
         actions.add(new MacrosSaveAsAction(lan.getString("save_macros"), null,
-                lan.getString("save_macros_desc"), null));
+                lan.getString("save_macros_desc"), Integer.valueOf(KeyEvent.VK_S)));
         actions.add(startStop);
         actions.add(new MacrosClearAction(lan.getString("clear_macros"), null,
-                lan.getString("clear_macros_desc"), null, startStop));
+                lan.getString("clear_macros_desc"), Integer.valueOf(KeyEvent.VK_C), startStop));
     }
 
     /**
