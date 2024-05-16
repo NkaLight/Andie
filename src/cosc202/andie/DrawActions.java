@@ -210,6 +210,7 @@ public class DrawActions {
                 colourPanel.setBorder(BorderFactory.createBevelBorder(BevelBorder.RAISED,Color.gray,Color.black));
                 colourPanel.add(panel1);
 
+                //note the background colour by default is (238,238,238,255)
                 aSpinner.addChangeListener(new ChangeListener() {
                     @Override
                     public void stateChanged(ChangeEvent e) {
@@ -217,7 +218,7 @@ public class DrawActions {
                         int r = rColourModel.getNumber().intValue();
                         int g = gColourModel.getNumber().intValue();
                         int b = bColourModel.getNumber().intValue();
-                        colourPanel.setBackground(new Color(r,g,b,a)); // Update colour with current values
+                        colourPanel.setBackground(new Color(a*r/255 + (255-a)*238/255,a*g/255 + (255-a)*238/255,a*b/255 + (255-a)*238/255,255)); // Update colour with current values
                 }
                 });
                 rSpinner.addChangeListener(new ChangeListener() {
@@ -227,7 +228,7 @@ public class DrawActions {
                         int r = rColourModel.getNumber().intValue();
                         int g = gColourModel.getNumber().intValue();
                         int b = bColourModel.getNumber().intValue();
-                        colourPanel.setBackground(new Color(r,g,b,a)); // Update colour with current values
+                        colourPanel.setBackground(new Color(a*r/255 + (255-a)*238/255,a*g/255 + (255-a)*238/255,a*b/255 + (255-a)*238/255,255)); // Update colour with current values
                 }
                 });
                 gSpinner.addChangeListener(new ChangeListener() {
@@ -237,7 +238,7 @@ public class DrawActions {
                         int r = rColourModel.getNumber().intValue();
                         int g = gColourModel.getNumber().intValue();
                         int b = bColourModel.getNumber().intValue();
-                        colourPanel.setBackground(new Color(r,g,b,a)); // Update colour with current values
+                        colourPanel.setBackground(new Color(a*r/255 + (255-a)*238/255,a*g/255 + (255-a)*238/255,a*b/255 + (255-a)*238/255,255)); // Update colour with current values
                 }
                 });
                 bSpinner.addChangeListener(new ChangeListener() {
@@ -247,7 +248,7 @@ public class DrawActions {
                         int r = rColourModel.getNumber().intValue();
                         int g = gColourModel.getNumber().intValue();
                         int b = bColourModel.getNumber().intValue();
-                        colourPanel.setBackground(new Color(r,g,b,a)); // Update colour with current values
+                        colourPanel.setBackground(new Color(a*r/255 + (255-a)*238/255,a*g/255 + (255-a)*238/255,a*b/255 + (255-a)*238/255,255)); // Update colour with current values
                 }
                 });
 
