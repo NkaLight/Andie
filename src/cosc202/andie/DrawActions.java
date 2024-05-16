@@ -4,6 +4,7 @@ import java.awt.event.*;
 import java.util.ResourceBundle;
 
 import javax.swing.*;
+import javax.swing.border.BevelBorder;
 import javax.swing.colorchooser.ColorChooserComponentFactory;
 import javax.swing.colorchooser.ColorSelectionModel;
 
@@ -202,7 +203,11 @@ public class DrawActions {
                 JLabel bLabel = new JLabel(lan.getString("choose") + " " +
                 lan.getString("blue") + ":");
                 JPanel colourPanel = new JPanel();
+                JPanel panel1 = new JPanel();
                 colourPanel.setBackground(new Color(r,g,b,a));
+                panel1.setBackground(new Color(0,0,0,0));
+                colourPanel.setBorder(BorderFactory.createBevelBorder(BevelBorder.RAISED,Color.gray,Color.black));
+                colourPanel.add(panel1);
 
                 aSpinner.addChangeListener(new ChangeListener() {
                     @Override
