@@ -447,7 +447,6 @@ public class FilterActions {
             panel.add(slider);
 
 
-
             Object[] options = {lan.getString("ok"), lan.getString("cancel")};
             int option = JOptionPane.showOptionDialog(
                 null, 
@@ -458,7 +457,7 @@ public class FilterActions {
                 null, 
                 options, 
                 null
-            )
+            );
             // Check the return value from the dialog boxes.
             if (option == JOptionPane.CANCEL_OPTION) {
                 return;
