@@ -202,6 +202,7 @@ public class DrawActions {
                 lan.getString("green") + ":");
                 JLabel bLabel = new JLabel(lan.getString("choose") + " " +
                 lan.getString("blue") + ":");
+                JLabel colourLabel = new JLabel(lan.getString("colour") + ":");
                 JPanel colourPanel = new JPanel();
                 JPanel panel1 = new JPanel();
                 colourPanel.setBackground(new Color(r,g,b,a));
@@ -251,7 +252,7 @@ public class DrawActions {
                 });
 
                 Object[] options = {lan.getString("ok"), lan.getString("cancel")};
-                Object[] spinnersAndLabels ={colourPanel, aLabel, aSpinner, rLabel, rSpinner, gLabel,
+                Object[] spinnersAndLabels ={colourLabel,colourPanel, aLabel, aSpinner, rLabel, rSpinner, gLabel,
                 gSpinner, bLabel, bSpinner};
                 int option = JOptionPane.showOptionDialog(null, spinnersAndLabels,
                 lan.getString("custom_title"), JOptionPane.OK_CANCEL_OPTION,
