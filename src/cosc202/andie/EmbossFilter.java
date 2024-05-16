@@ -4,7 +4,6 @@ import java.awt.image.*;
 import java.util.*;
 import java.text.*;
 import cosc202.andie.ConvOp;
-import java.awt.Rectangle;
 
 /**
  * <p>
@@ -35,7 +34,6 @@ public class EmbossFilter implements ImageOperation, java.io.Serializable{
     private boolean negOffSet;
     private int arrayChoice;
     private boolean negativeFilter = true;
-    private Rectangle selected = null;
 
      /**
      * <p>
@@ -43,11 +41,10 @@ public class EmbossFilter implements ImageOperation, java.io.Serializable{
      * </p
      * @param negOffSet If a negative offset is to be added to the output.
      */
-    EmbossFilter(boolean negOffSet, int arrayChoice, Rectangle selected) {
+    EmbossFilter(boolean negOffSet, int arrayChoice) {
         this.radius = 1;
         this.negOffSet = negOffSet;
         this.arrayChoice = arrayChoice;
-        this.selected=selected;
     }
     
     /**
@@ -101,24 +98,9 @@ public class EmbossFilter implements ImageOperation, java.io.Serializable{
                             0, 0, 0,
                             1f, 0, 0}}; /*DOWN LEFT*/
         Kernel kernel = new Kernel(2*radius+1, 2*radius+1, array[arrayChoice]);
+        BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
+        output = ConvOp.convOp(input, kernel, radius, negOffSet, negativeFilter);
 
-        if(selected==null) selected = new Rectangle(input.getWidth(), input.getHeight());
-        int w = selected.width;
-        int h = selected.height;
-        BufferedImage rectangle = new BufferedImage(w,h,BufferedImage.TYPE_INT_ARGB);
-        for(int x = 0; x < w; x++){
-            for(int y = 0; y < h; y++){
-                rectangle.setRGB(x,y,input.getRGB(x+selected.x,y+selected.y));
-            }
-        }
-
-        rectangle = ConvOp.convOp(rectangle, kernel, radius, negOffSet, negativeFilter);
-
-        for(int x = 0; x < w; x++){
-            for(int y = 0; y < h; y++){
-                input.setRGB(x+selected.x,y+selected.y,rectangle.getRGB(x,y));
-            }
-        }
-        return input;
+        return output;
     }
 }

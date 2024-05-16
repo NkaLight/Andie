@@ -49,7 +49,6 @@ public class EditActions {
      * @return The edit menu UI element.
      */
     public JMenu createMenu() {
-        
         JMenu editMenu = new JMenu(lan.getString("edit"));
 
         for (Action action: actions) {

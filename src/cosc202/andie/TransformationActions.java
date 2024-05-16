@@ -3,7 +3,6 @@ package cosc202.andie;
 import java.awt.event.*;
 import javax.swing.*;
 import java.util.*;
-import java.awt.Rectangle;
 
 /**
  * <p>
@@ -39,7 +38,7 @@ public class TransformationActions{
         actions.add(new RotateAction(lan.getString("rotate"), null, lan.getString("rotate_desc"), Integer.valueOf(KeyEvent.VK_R)));
         actions.add(new FlipAction(lan.getString("flip"), null, lan.getString("flip_desc"), Integer.valueOf(KeyEvent.VK_F)));
         /** Needs language update **/
-        actions.add(new CropAction(lan.getString("crop_to_selection"), null, lan.getString("crop_to_selection_desc"), Integer.valueOf(KeyEvent.VK_C)));
+        actions.add(new CropAction("Crop to Selection", null, "Crops image to selected", Integer.valueOf(KeyEvent.VK_C)));
     }
 
     /**
@@ -115,17 +114,6 @@ public class TransformationActions{
 
             // Create and apply the filter, also changes new preferred size.
             target.getImage().apply(new Resize(scaleFactor, target.selected));
-
-            //Rescales selected area
-            Rectangle s = target.selected;
-            int w = (int)(s.width*scaleFactor);
-            int h = (int)(s.height*scaleFactor);
-            int W = target.image.getCurrentImage().getWidth();
-            int H = target.image.getCurrentImage().getHeight();
-            if(s.x+w>W) w = W-s.x;
-            if(s.y+h>H) h = H-s.y;
-            target.selected = new Rectangle(s.x,s.y,w,h);
-
             target.draw.setRectangle(null);
             target.repaint();
             target.getParent().revalidate();
@@ -178,29 +166,7 @@ public class TransformationActions{
             }
 
             target.getImage().apply(new Rotate(n, target.selected));
-
-            if(n==0||n==1){
-                Rectangle s = target.selected;
-                int d = (s.width-s.height)/2;
-                int x0=s.x+d;
-                int y0=s.y-d;
-
-                int W = target.image.getCurrentImage().getWidth();
-                int H = target.image.getCurrentImage().getHeight();
-
-                int w = s.height;
-                int h = s.width;
-
-                if(x0<0) x0=0;
-                if(y0<0) y0=0;
-                if(x0+s.height>W) w = W - x0;
-                if(y0+s.width>H) H = H - y0;
-                
-                target.selected = new Rectangle(x0,y0,w,h);
-
-            }
-
-
+            target.selected=null;
             target.draw.setRectangle(null);
             target.repaint();
             target.getParent().revalidate();
