@@ -204,6 +204,7 @@ public class DrawActions {
                 lan.getString("blue") + ":");
                 JLabel colourLabel = new JLabel(lan.getString("colour") + ":");
                 JPanel colourPanel = new JPanel();
+                colourPanel.setOpaque(false);
                 JPanel panel1 = new JPanel();
                 colourPanel.setBackground(new Color(r,g,b,a));
                 panel1.setBackground(new Color(0,0,0,0));
