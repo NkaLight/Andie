@@ -458,14 +458,12 @@ public class FilterActions {
                 null, 
                 options, 
                 null
-            );
-
+            )
             // Check the return value from the dialog boxes.
             if (option == JOptionPane.CANCEL_OPTION) {
                 return;
                 
-            } else if (option == JOptionPane.OK_OPTION) {
-
+            } else if (option == JOptionPane.OK_OPTION || option == Integer.valueOf(KeyEvent.VK_ENTER) /*currently not working, keyboard shortucts for this here. */) {
                 r = slider.getValue();
 
             }
