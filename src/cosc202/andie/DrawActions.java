@@ -201,9 +201,8 @@ public class DrawActions {
                 lan.getString("green") + ":");
                 JLabel bLabel = new JLabel(lan.getString("choose") + " " +
                 lan.getString("blue") + ":");
-
-                JPanel panel = new JPanel();
-                panel.setBackground(new Color(r,g,b,a));
+                JPanel colourPanel = new JPanel();
+                colourPanel.setBackground(new Color(r,g,b,a));
 
                 aSpinner.addChangeListener(new ChangeListener() {
                     @Override
@@ -212,7 +211,7 @@ public class DrawActions {
                         int r = rColourModel.getNumber().intValue();
                         int g = gColourModel.getNumber().intValue();
                         int b = bColourModel.getNumber().intValue();
-                        panel.setBackground(new Color(r,g,b,a)); // Update colour with current values
+                        colourPanel.setBackground(new Color(r,g,b,a)); // Update colour with current values
                 }
                 });
                 rSpinner.addChangeListener(new ChangeListener() {
@@ -222,7 +221,7 @@ public class DrawActions {
                         int r = rColourModel.getNumber().intValue();
                         int g = gColourModel.getNumber().intValue();
                         int b = bColourModel.getNumber().intValue();
-                        panel.setBackground(new Color(r,g,b,a)); // Update colour with current values
+                        colourPanel.setBackground(new Color(r,g,b,a)); // Update colour with current values
                 }
                 });
                 gSpinner.addChangeListener(new ChangeListener() {
@@ -232,7 +231,7 @@ public class DrawActions {
                         int r = rColourModel.getNumber().intValue();
                         int g = gColourModel.getNumber().intValue();
                         int b = bColourModel.getNumber().intValue();
-                        panel.setBackground(new Color(r,g,b,a)); // Update colour with current values
+                        colourPanel.setBackground(new Color(r,g,b,a)); // Update colour with current values
                 }
                 });
                 bSpinner.addChangeListener(new ChangeListener() {
@@ -242,12 +241,12 @@ public class DrawActions {
                         int r = rColourModel.getNumber().intValue();
                         int g = gColourModel.getNumber().intValue();
                         int b = bColourModel.getNumber().intValue();
-                        panel.setBackground(new Color(r,g,b,a)); // Update colour with current values
+                        colourPanel.setBackground(new Color(r,g,b,a)); // Update colour with current values
                 }
                 });
 
                 Object[] options = {lan.getString("ok"), lan.getString("cancel")};
-                Object[] spinnersAndLabels ={panel, aLabel, aSpinner, rLabel, rSpinner, gLabel,
+                Object[] spinnersAndLabels ={colourPanel, aLabel, aSpinner, rLabel, rSpinner, gLabel,
                 gSpinner, bLabel, bSpinner};
                 int option = JOptionPane.showOptionDialog(null, spinnersAndLabels,
                 lan.getString("custom_title"), JOptionPane.OK_CANCEL_OPTION,
