@@ -7,10 +7,9 @@ import javax.swing.*;
 import java.util.ResourceBundle;
 
 import javax.imageio.ImageIO;
-import javax.swing.JFrame;
-import javax.swing.JMenuBar;
-import javax.swing.JOptionPane;
-import javax.swing.JScrollPane;
+import javax.swing.event.ChangeListener;
+import javax.swing.*;
+import javax.swing.event.ChangeEvent;
 
 /**
  * <p>
@@ -76,7 +75,7 @@ public class Andie {
     private static void createAndShowGUI() throws Exception {
         // Set up the main GUI frame
         frame = new JFrame("ANDIE");
-        frame.setMinimumSize(new Dimension(500, 600));
+        frame.setMinimumSize(new Dimension(600, 600));
 
         Image image = ImageIO.read(Andie.class.getClassLoader().getResource("icon.png"));
         frame.setIconImage(image);
@@ -172,6 +171,40 @@ public class Andie {
             default:
                 break;
         }
+    }
+    /**
+     * <p>
+     * The method creates and returns a slider panel
+     * </p>
+     * @author Nkanyiso Owethu Ndlovu
+     * @version 1.0
+     * 
+     * <p>
+     * Documentation link for changeListener class https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/javax/swing/event/ChangeListener.html#stateChanged(javax.swing.event.ChangeEvent)
+     * </p>
+     * 
+     * @param min Minimum value of the slider
+     * @param max Maxmimum value of the slider.
+     * @param initVal Initial value of the slider.
+     * @param sliderLabel The Text label of the slider.
+     * @return
+     */
+    public static JPanel createSliderPanel(int min, int max, int initVal, String sliderLabel){
+        JSlider slider = new JSlider(min, max, initVal);
+        String label = sliderLabel + ": ";
+        JLabel valLabel = new JLabel(label +  slider.getValue());
+        slider.addChangeListener(new ChangeListener() {
+            @Override
+            public void stateChanged(ChangeEvent e){
+                valLabel.setText(label + slider.getValue() );
+            }
+        });
+
+        JPanel panel = new JPanel();
+        panel.add(valLabel);
+        panel.add(slider);
+        return panel;
+
     }
 
     /**

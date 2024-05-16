@@ -1,7 +1,10 @@
 package cosc202.andie;
 import cosc202.andie.Andie;
 import java.util.*;
+import java.awt.Dimension;
 import java.awt.event.*;
+import javax.swing.event.ChangeListener;
+import javax.swing.event.ChangeEvent;
 import javax.swing.*;
 
 
@@ -41,9 +44,9 @@ public class ColourActions {
         actions.add(new ConvertToGreyAction(lan.getString("greyscale"), null, lan.getString("greyscale_description"), Integer.valueOf(KeyEvent.VK_G)));
         actions.add(new ImageInversionAction(lan.getString("image_inversion"), null, lan.getString("image_inversion_desc"), Integer.valueOf(KeyEvent.VK_I)));
         actions.add(new ColorChannelCycleAction(lan.getString("color_chanel_cycle"), null, lan.getString("color_chanel_cycle_desc"), Integer.valueOf(KeyEvent.VK_C)));
-        actions.add(new BlockAveragingAction("Block Average", null, "Block Average", null));
-        actions.add(new BrightnessAdjustmentAction("Brightness Adjustment", null,"Adjust the brightness of an image.", Integer.valueOf(KeyEvent.VK_B)));
-        actions.add(new ContrastAdjustmentAction("Contrast Adjustment", null,"Adjust the contrast of an image.",Integer.valueOf(KeyEvent.VK_R)));
+        actions.add(new BlockAveragingAction(lan.getString("block_average"), null, lan.getString("block_average_desc"), null));
+        actions.add(new BrightnessAdjustmentAction(lan.getString("brightness_adjustment"), null,lan.getString("brightness_adjustment_desc"), Integer.valueOf(KeyEvent.VK_B)));
+        actions.add(new ContrastAdjustmentAction(lan.getString("contrast_adjustment"), null,lan.getString("contrast_adjustment_desc"),Integer.valueOf(KeyEvent.VK_R)));
     }
 
     /**
@@ -102,7 +105,7 @@ public class ColourActions {
          * @param e The event triggering this callback.
          */
         public void actionPerformed(ActionEvent e) {
-            target.getImage().apply(new ConvertToGrey());
+            target.getImage().apply(new ConvertToGrey(target.selected));
             target.repaint();
             target.getParent().revalidate();
             //System.out.println(e.getActionCommand());
@@ -149,7 +152,7 @@ public class ColourActions {
          * @param e The event triggering this callback.
          */
         public void actionPerformed(ActionEvent e) {
-            target.getImage().apply(new ImageInversion());
+            target.getImage().apply(new ImageInversion(target.selected));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -196,13 +199,13 @@ public class ColourActions {
          * @param e The event triggering this callback.
          */
         public void actionPerformed(ActionEvent e) {
-            String[] directions = {"r->g->b->r","r<-g<-b<-r","Swap green and blue","Swap red and green","Swap red and blue", lan.getString("cancel")};
+            String[] directions = {"r->g->b->r","r<-g<-b<-r",lan.getString("swap") + " " + lan.getString("green") + " " + lan.getString("and") + " " + lan.getString("blue"),lan.getString("swap") + " " + lan.getString("red") + " " + lan.getString("and") + " " + lan.getString("green"),lan.getString("swap") + " " + lan.getString("red") + " " + lan.getString("and") + " " + lan.getString("blue"), lan.getString("cancel")};
             int option = JOptionPane.showOptionDialog(null, lan.getString("color_chanel_cycle_message"), lan.getString("color_chanel_cycle_title"), JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, directions, null);
             System.out.println(option);
             if (option == 5) {
                 return;
             }
-            target.getImage().apply(new ColorChannelCycle(option));
+            target.getImage().apply(new ColorChannelCycle(option,target.selected));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -210,7 +213,7 @@ public class ColourActions {
     }
     /**
      * <p>
-     * Action to convert an image to its inverse.
+     * Action to convert an image to Rectangular blocks.
      * </p>
      * 
      * @see BlockAveraging
@@ -219,7 +222,7 @@ public class ColourActions {
 
         /**
          * <p>
-         * Create a new color-channel-cycle action.
+         * Create a new BlockAveraging action.
          * </p>
          * 
          * @param name The name of the action (ignored if null).
@@ -233,12 +236,12 @@ public class ColourActions {
 
         /**
          * <p>
-         * Callback for when the color-channel-cycle action is triggered.
+         * Callback for when the BlockAveraging action is triggered.
          * </p>
          * 
          * <p>
-         * This method is called whenever the ColorChannelCycleAction is triggered.
-         * It swaps the color channels of the image in a direction of user choice.
+         * This method is called whenever the BlockAveragingAction is triggered.
+         * It converts the image to blocks of size specified by the input
          * </p>
          * 
          * @param e The event triggering this callback.
@@ -248,16 +251,16 @@ public class ColourActions {
             SpinnerNumberModel width = new SpinnerNumberModel(1, 1, 200, 1);
             JSpinner heightSpinner = new JSpinner(height);
             JSpinner widthSpinner = new JSpinner(width);
-            Object[] choosers = {"Select Height",heightSpinner,"Select Width",widthSpinner};
+            Object[] choosers = {lan.getString("select_height"),heightSpinner,lan.getString("select_width"),widthSpinner};
             Object[] options = {lan.getString("ok"), lan.getString("cancel")};
             //String[] directions = {"r->g->b->r","r<-g<-b<-r","Swap green and blue","Swap red and green","Swap red and blue", lan.getString("cancel")};
-            int option = JOptionPane.showOptionDialog(null, choosers, "Choose height and width of blocks", JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
+            int option = JOptionPane.showOptionDialog(null, choosers, lan.getString("height_and_width_title"), JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
             if (option == 1) {
                 return;
             }
             int chosenHeight = height.getNumber().intValue();
             int chosenWidth = width.getNumber().intValue();
-            target.getImage().apply(new BlockAveraging(chosenWidth,chosenHeight));
+            target.getImage().apply(new BlockAveraging(chosenWidth,chosenHeight,target.selected));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -305,8 +308,34 @@ public class ColourActions {
          */
         public void actionPerformed(ActionEvent e) {
 
-            double cb = -50; // percentage change currently hard-coded for debugging purposes, will add a slider later.
-            target.getImage().apply(new BrightnessAdjustment(cb));
+            int  cb = 0; // change in brightness is set to zero initially.
+
+            JPanel panel = new JPanel();
+            JSlider slider = new JSlider(-50, 50, -50);
+            JLabel sValue = new JLabel(lan.getString("brightness") + ": " + slider.getValue() + "%");// label the sliderValue
+            slider.addChangeListener(new ChangeListener() {
+                @Override
+                public void stateChanged(ChangeEvent e) {
+                    sValue.setText(lan.getString("brightness") + ": " + slider.getValue() + "%"); // Update label with current value
+            }
+            });
+            panel.add(sValue);
+            panel.add(slider);
+
+            Object[] options = {lan.getString("ok"), lan.getString("cancel")};
+
+            int option = JOptionPane.showOptionDialog(
+                null,
+                panel,
+                lan.getString("brightness") + ":",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                options,
+                50);
+            if(option == 1) return;
+            cb = slider.getValue();
+            target.getImage().apply(new BrightnessAdjustment(cb,target.selected));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -352,11 +381,39 @@ public class ColourActions {
          */
         public void actionPerformed(ActionEvent e) {
 
-            double c = -50; // percentage change currently hard-coded for debugging purposes, will add a slider later.
-            target.getImage().apply(new ContrastAdjustment(c));
+            int c = 0;
+            JPanel panel = new JPanel();
+            JSlider slider = new JSlider(-50, 50, -50);
+
+            JLabel sValue = new JLabel(lan.getString("contrast") + ": " + slider.getValue() + "%");// label the sliderValue
+            slider.addChangeListener(new ChangeListener() {
+                @Override
+                public void stateChanged(ChangeEvent e) {
+                    sValue.setText(lan.getString("contrast") + ": " + slider.getValue() + "%"); // Update label with current value
+            }
+            });
+            panel.add(sValue);
+            panel.add(slider);
+
+            Object[] options = {lan.getString("ok"), lan.getString("cancel")};
+
+            int option = JOptionPane.showOptionDialog(
+                null,
+                panel,
+                lan.getString("contrast") + ":",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                options,
+                50);
+
+            if(option == 1) return;
+
+            c = slider.getValue();
+
+            target.getImage().apply(new ContrastAdjustment(c,target.selected));
             target.repaint();
             target.getParent().revalidate();
         }
     }
-
 }

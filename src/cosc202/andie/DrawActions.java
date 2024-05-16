@@ -1,16 +1,32 @@
 package cosc202.andie;
 
 import java.awt.event.*;
+import java.util.ResourceBundle;
+
 import javax.swing.*;
+import javax.swing.border.BevelBorder;
+import javax.swing.colorchooser.ColorChooserComponentFactory;
+import javax.swing.colorchooser.ColorSelectionModel;
+
 import java.awt.*;
+
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 import javax.swing.event.MouseInputAdapter;
+
+import cosc202.andie.DrawActions.DrawFillAction;
+import cosc202.andie.DrawActions.DrawShapeAction;
 
 public class DrawActions {
 
-    private boolean drawing;
+    private ResourceBundle lan = Andie.lan;
 
-    public DrawActions(){
+    private boolean drawing;
+    private boolean created;
+
+    public DrawActions() {
         this.drawing = false;
+        this.created = false;
     }
 
     /**
@@ -18,33 +34,68 @@ public class DrawActions {
      * Generates the Draw menu for the UI
      * </p>
      */
-    public JMenu createJMenu(){
-        JMenu colours = new JMenu("Colours");
+    public JMenu createJMenu() {
+        JMenu colours = new JMenu(lan.getString("colours"));
         ButtonGroup c = new ButtonGroup();
-        /** Check with group to see if a shorcut for this is even wanted/needed**/
-        JRadioButtonMenuItem red = new JRadioButtonMenuItem(new DrawColourAction("Red", null, "red", Integer.valueOf(KeyEvent.VK_R), Color.red));
-        JRadioButtonMenuItem green = new JRadioButtonMenuItem(new DrawColourAction("Green", null, "green", Integer.valueOf(KeyEvent.VK_G), Color.green));
+        /** Check with group to see if a shorcut for this is even wanted/needed **/
+        JRadioButtonMenuItem red = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("red"), null,
+                lan.getString("red"), Integer.valueOf(KeyEvent.VK_R), Color.red));
+        JRadioButtonMenuItem green = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("green"), null,
+                lan.getString("green"), Integer.valueOf(KeyEvent.VK_G), Color.green));
+        JRadioButtonMenuItem blue = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("blue"), null,
+                lan.getString("blue"), Integer.valueOf(KeyEvent.VK_B), Color.blue));
+        JRadioButtonMenuItem yellow = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("yellow"), null,
+                lan.getString("yellow"), Integer.valueOf(KeyEvent.VK_Y), Color.yellow));
+        JRadioButtonMenuItem magenta = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("magenta"), null,
+                lan.getString("magenta"), Integer.valueOf(KeyEvent.VK_M), Color.magenta));
+        JRadioButtonMenuItem orange = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("orange"), null,
+                lan.getString("orange"), Integer.valueOf(KeyEvent.VK_O), Color.orange));
+        JRadioButtonMenuItem black = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("black"), null,
+                lan.getString("black"), Integer.valueOf(KeyEvent.VK_L), Color.black));
+        JRadioButtonMenuItem white = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("white"), null,
+                lan.getString("white"), Integer.valueOf(KeyEvent.VK_W), Color.white));
+        JRadioButtonMenuItem custom = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("custom"), null,
+                lan.getString("custom_desc"), Integer.valueOf(KeyEvent.VK_C), null));
         c.add(red);
         c.add(green);
+        c.add(blue);
+        c.add(yellow);
+        c.add(magenta);
+        c.add(orange);
+        c.add(black);
+        c.add(white);
+        c.add(custom);
         colours.add(red);
         colours.add(green);
+        colours.add(blue);
+        colours.add(yellow);
+        colours.add(magenta);
+        colours.add(orange);
+        colours.add(black);
+        colours.add(white);
+        colours.add(custom);
 
-        JMenu shapes = new JMenu("Shapes");
+        JMenu shapes = new JMenu(lan.getString("shapes"));
         ButtonGroup s = new ButtonGroup();
-        JRadioButtonMenuItem rect = new JRadioButtonMenuItem(new DrawShapeAction("Rectangle", null, "Rectangle", null, "Rectangle"));
-        JRadioButtonMenuItem oval = new JRadioButtonMenuItem(new DrawShapeAction("Oval", null, "Oval", null, "Oval"));
-        JRadioButtonMenuItem line = new JRadioButtonMenuItem(new DrawShapeAction("Line", null, "Line", null, "Line"));
+        JRadioButtonMenuItem rect = new JRadioButtonMenuItem(
+                new DrawShapeAction(lan.getString("rectangle"), null, lan.getString("rectangle"), null, "Rectangle"));
+        JRadioButtonMenuItem oval = new JRadioButtonMenuItem(
+                new DrawShapeAction(lan.getString("oval"), null, lan.getString("oval"), null, "Oval"));
+        JRadioButtonMenuItem line = new JRadioButtonMenuItem(
+                new DrawShapeAction(lan.getString("line"), null, lan.getString("line"), null, "Line"));
         s.add(rect);
         s.add(oval);
         s.add(line);
         shapes.add(rect);
         shapes.add(oval);
         shapes.add(line);
-        JCheckBoxMenuItem fill = new JCheckBoxMenuItem(new DrawFillAction("Fill",null,"Fill",null));
+        JCheckBoxMenuItem fill = new JCheckBoxMenuItem(
+                new DrawFillAction(lan.getString("fill"), null, lan.getString("fill"), null));
         shapes.add(fill);
 
-        JMenu drawMenu = new JMenu("Draw");
-        drawMenu.add(new JCheckBoxMenuItem(new DrawAction("Draw On",null,"Draw On", Integer.valueOf(KeyEvent.VK_D))));
+        JMenu drawMenu = new JMenu(lan.getString("draw"));
+        drawMenu.add(new JCheckBoxMenuItem(new DrawAction(lan.getString("draw_on"), null, lan.getString("draw_on"),
+                Integer.valueOf(KeyEvent.VK_D))));
         drawMenu.add(colours);
         drawMenu.add(shapes);
 
@@ -56,32 +107,36 @@ public class DrawActions {
      * Action when click Draw checkbox
      * </p>
      */
-    public class DrawAction extends ImageAction{
+    public class DrawAction extends ImageAction {
+        private DrawingArea d = null;
+
         /**
          * <p>
          * Create a new DrawAction.
          * </p>
          * 
-         * @param name The name of the action (ignored if null).
-         * @param icon An icon to use to represent the action (ignored if null).
-         * @param desc A brief description of the action  (ignored if null).
-         * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
+         * @param name     The name of the action (ignored if null).
+         * @param icon     An icon to use to represent the action (ignored if null).
+         * @param desc     A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if null).
          */
-        DrawAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+        DrawAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
             putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+            this.d = null;
         }
-        
+
         /**
          * <p>
          * Switches the drawing datafield on/off
          * </p>
          */
-        public void actionPerformed(ActionEvent e){
-            drawing = !drawing;
-            if(drawing){
+        public void actionPerformed(ActionEvent e) {
+            if (!created) {
                 DrawingArea d = new DrawingArea(target);
+                created = true;
             }
+            drawing = !drawing;
         }
     }
 
@@ -90,31 +145,137 @@ public class DrawActions {
      * Action when click a Colour option
      * </p>
      */
-    public class DrawColourAction extends ImageAction{
+    public class DrawColourAction extends ImageAction {
         private Color colour;
+        private String name;
+
         /**
          * <p>
          * Create a new DrawColourAction of a specified colour.
          * </p>
          * 
-         * @param name The name of the action (ignored if null).
-         * @param icon An icon to use to represent the action (ignored if null).
-         * @param desc A brief description of the action  (ignored if null).
-         * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
-         * @param colour what colour will be drawn in
+         * @param name     The name of the action (ignored if null).
+         * @param icon     An icon to use to represent the action (ignored if null).
+         * @param desc     A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if null).
+         * @param colour   what colour will be drawn in
          */
-        DrawColourAction(String name, ImageIcon icon, String desc, Integer mnemonic, Color colour){
+        DrawColourAction(String name, ImageIcon icon, String desc, Integer mnemonic, Color colour) {
             super(name, icon, desc, mnemonic);
             this.colour = colour;
-            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic,3));
+            this.name = name;
+            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, 3));
         }
 
         /**
          * <p>
-         * Action when click a Colour option, sets the Colour datafield in the imagepanels draw class
+         * Action when click a Colour option, sets the Colour datafield in the
+         * imagepanels draw class
          * </p>
          */
-        public void actionPerformed(ActionEvent e){
+        public void actionPerformed(ActionEvent e) {
+
+            if (name.equals(lan.getString("custom"))) {
+                // This wasn't used for lack of Maori Support.
+                /*JColorChooser colorPicker = new JColorChooser();
+                colour = JColorChooser.showDialog(colorPicker, "Pick Custom Color", Color.white);
+                if (colour == null)
+                    return;
+                */
+                int a = 255;
+                int r = 255;
+                int g = 255;
+                int b = 255;
+                
+                SpinnerNumberModel aColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+                SpinnerNumberModel rColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+                SpinnerNumberModel gColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+                SpinnerNumberModel bColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+                JSpinner aSpinner = new JSpinner(aColourModel);
+                JSpinner rSpinner = new JSpinner(rColourModel);
+                JSpinner gSpinner = new JSpinner(gColourModel);
+                JSpinner bSpinner = new JSpinner(bColourModel);
+                JLabel aLabel = new JLabel(lan.getString("choose") + " Alpha:");
+                JLabel rLabel = new JLabel(lan.getString("choose") + " " +
+                lan.getString("red") + ":");
+                JLabel gLabel = new JLabel(lan.getString("choose") + " " +
+                lan.getString("green") + ":");
+                JLabel bLabel = new JLabel(lan.getString("choose") + " " +
+                lan.getString("blue") + ":");
+                JLabel colourLabel = new JLabel(lan.getString("colour") + ":");
+                JPanel colourPanel = new JPanel();
+                JPanel panel1 = new JPanel();
+                colourPanel.setBackground(new Color(r,g,b,a));
+                panel1.setBackground(new Color(0,0,0,0));
+                colourPanel.setBorder(BorderFactory.createBevelBorder(BevelBorder.RAISED,Color.gray,Color.black));
+                colourPanel.add(panel1);
+
+                aSpinner.addChangeListener(new ChangeListener() {
+                    @Override
+                    public void stateChanged(ChangeEvent e) {
+                        int a = aColourModel.getNumber().intValue();
+                        int r = rColourModel.getNumber().intValue();
+                        int g = gColourModel.getNumber().intValue();
+                        int b = bColourModel.getNumber().intValue();
+                        colourPanel.setBackground(new Color(r,g,b,a)); // Update colour with current values
+                }
+                });
+                rSpinner.addChangeListener(new ChangeListener() {
+                    @Override
+                    public void stateChanged(ChangeEvent e) {
+                        int a = aColourModel.getNumber().intValue();
+                        int r = rColourModel.getNumber().intValue();
+                        int g = gColourModel.getNumber().intValue();
+                        int b = bColourModel.getNumber().intValue();
+                        colourPanel.setBackground(new Color(r,g,b,a)); // Update colour with current values
+                }
+                });
+                gSpinner.addChangeListener(new ChangeListener() {
+                    @Override
+                    public void stateChanged(ChangeEvent e) {
+                        int a = aColourModel.getNumber().intValue();
+                        int r = rColourModel.getNumber().intValue();
+                        int g = gColourModel.getNumber().intValue();
+                        int b = bColourModel.getNumber().intValue();
+                        colourPanel.setBackground(new Color(r,g,b,a)); // Update colour with current values
+                }
+                });
+                bSpinner.addChangeListener(new ChangeListener() {
+                    @Override
+                    public void stateChanged(ChangeEvent e) {
+                        int a = aColourModel.getNumber().intValue();
+                        int r = rColourModel.getNumber().intValue();
+                        int g = gColourModel.getNumber().intValue();
+                        int b = bColourModel.getNumber().intValue();
+                        colourPanel.setBackground(new Color(r,g,b,a)); // Update colour with current values
+                }
+                });
+
+                Object[] options = {lan.getString("ok"), lan.getString("cancel")};
+                Object[] spinnersAndLabels ={colourLabel,colourPanel, aLabel, aSpinner, rLabel, rSpinner, gLabel,
+                gSpinner, bLabel, bSpinner};
+                int option = JOptionPane.showOptionDialog(null, spinnersAndLabels,
+                lan.getString("custom_title"), JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.QUESTION_MESSAGE, null, options, null);
+                
+                
+                if (option == JOptionPane.CANCEL_OPTION) {
+                
+                    return;
+                    
+                    } else if (option == JOptionPane.OK_OPTION) {
+                    
+                    a = aColourModel.getNumber().intValue();
+                    r = rColourModel.getNumber().intValue();
+                    g = gColourModel.getNumber().intValue();
+                    b = bColourModel.getNumber().intValue();
+                    
+                    }
+
+                colour = new Color(r,g,b,a);
+            }
+
+            // colour = colorPicker.getColor();
             target.draw.setColour(colour);
         }
     }
@@ -124,20 +285,21 @@ public class DrawActions {
      * Action when click a Shape option
      * </p>
      */
-    public class DrawShapeAction extends ImageAction{
+    public class DrawShapeAction extends ImageAction {
         private String shape;
+
         /**
          * <p>
          * Create a new DrawShapeAction of a specified shape.
          * </p>
          * 
-         * @param name The name of the action (ignored if null).
-         * @param icon An icon to use to represent the action (ignored if null).
-         * @param desc A brief description of the action  (ignored if null).
-         * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
-         * @param Shape what shape to be drawn
+         * @param name     The name of the action (ignored if null).
+         * @param icon     An icon to use to represent the action (ignored if null).
+         * @param desc     A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if null).
+         * @param Shape    what shape to be drawn
          */
-        DrawShapeAction(String name, ImageIcon icon, String desc, Integer mnemonic, String shape){
+        DrawShapeAction(String name, ImageIcon icon, String desc, Integer mnemonic, String shape) {
             super(name, icon, desc, mnemonic);
             this.shape = shape;
 
@@ -148,7 +310,7 @@ public class DrawActions {
          * Sets the Shape datafield in the Imagepanels Draw class
          * </p>
          */
-        public void actionPerformed(ActionEvent e){
+        public void actionPerformed(ActionEvent e) {
             target.draw.setShape(shape);
         }
     }
@@ -158,42 +320,45 @@ public class DrawActions {
      * Action when click Fill checkbox
      * </p>
      */
-    public class DrawFillAction extends ImageAction{
+    public class DrawFillAction extends ImageAction {
         /**
          * <p>
          * Create a new DrawFillAction.
          * </p>
          * 
-         * @param name The name of the action (ignored if null).
-         * @param icon An icon to use to represent the action (ignored if null).
-         * @param desc A brief description of the action  (ignored if null).
-         * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
+         * @param name     The name of the action (ignored if null).
+         * @param icon     An icon to use to represent the action (ignored if null).
+         * @param desc     A brief description of the action (ignored if null).
+         * @param mnemonic A mnemonic key to use as a shortcut (ignored if null).
          */
-        DrawFillAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+        DrawFillAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
         }
-        
+
         /**
          * <p>
          * Switches the fill datafield on/off in the Imagepanels Draw class
          * </p>
          */
-        public void actionPerformed(ActionEvent e){
+        public void actionPerformed(ActionEvent e) {
             target.draw.setFill();
         }
     }
 
     /**
      * <p>
-     * Drawing is a class that allows for the selection of an ImagePanels regions to then draw
+     * Drawing is a class that allows for the selection of an ImagePanels regions to
+     * then draw
      * </p>
      */
-    private class DrawingArea extends ImagePanel{
+    private class DrawingArea extends ImagePanel {
         private ImagePanel panel;
         private boolean hasImage;
+        private double scale;
 
-        DrawingArea(ImagePanel panel){
-            this.panel=panel;
+        DrawingArea(ImagePanel panel) {
+            this.panel = panel;
+            this.scale = panel.getZoom() / 100;
             hasImage = panel.image.hasImage();
 
             MyListener myListener = new MyListener();
@@ -206,48 +371,50 @@ public class DrawActions {
          * MyListener class allows for mouseinputs on the imagepanel to draw on it
          * </p>
          */
-        private class MyListener extends MouseInputAdapter{
+        private class MyListener extends MouseInputAdapter {
             private int x0;
             private int y0;
 
-            public void mousePressed(MouseEvent e){
-                if(drawing&&hasImage){
-                    x0 = e.getX();
-                    y0 = e.getY();
+            public void mousePressed(MouseEvent e) {
+                if (drawing && hasImage) {
+                    scale = panel.getZoom() / 100;
+                    x0 = (int) (e.getX() / scale);
+                    y0 = (int) (e.getY() / scale);
                 }
             }
 
             public void mouseDragged(MouseEvent e) {
-                if(drawing&&hasImage){
+                if (drawing && hasImage) {
                     Rectangle r;
-                    int x1 = e.getX();
-                    int y1 = e.getY();
-                    
-                    if(x0<x1&&y0<y1){
-                        r = new Rectangle(x0,y0,x1-x0,y1-y0);
+                    int x1 = (int) (e.getX() / scale);
+                    int y1 = (int) (e.getY() / scale);
+
+                    if (x0 < x1 && y0 < y1) {
+                        r = new Rectangle(x0, y0, x1 - x0, y1 - y0);
                         panel.draw.setLine(true);
-                    }else if(x0<x1){
-                        r = new Rectangle(x0,y1,x1-x0,y0-y1);
+                    } else if (x0 < x1) {
+                        r = new Rectangle(x0, y1, x1 - x0, y0 - y1);
                         panel.draw.setLine(false);
-                    }else if(x0>=x1&&y0>=y1){
-                        r = new Rectangle(x1,y1,x0-x1,y0-y1);
+                    } else if (x0 >= x1 && y0 >= y1) {
+                        r = new Rectangle(x1, y1, x0 - x1, y0 - y1);
                         panel.draw.setLine(true);
-                    }else{
-                        r = new Rectangle(x1,y0,x0-x1,y1-y0);
+                    } else {
+                        r = new Rectangle(x1, y0, x0 - x1, y1 - y0);
                         panel.draw.setLine(false);
                     }
                     panel.draw.setRectangle(r);
                     panel.repaint();
-                    panel.getParent().revalidate();   
+                    panel.getParent().revalidate();
                 }
             }
 
             public void mouseReleased(MouseEvent e) {
-                if(drawing&&hasImage&&panel.selected==null){
-                    panel.getImage().apply(new Draw2(panel.draw.getRectangle(),panel.draw.getColour(),panel.draw.getShape(), panel.draw.getFill(), panel.draw.getLine()));
+                if (drawing && hasImage && panel.selected == null) {
+                    panel.getImage().apply(new Draw2(panel.draw.getRectangle(), panel.draw.getColour(),
+                            panel.draw.getShape(), panel.draw.getFill(), panel.draw.getLine()));
                     panel.draw.setRectangle(null);
                     panel.repaint();
-                    panel.getParent().revalidate();        
+                    panel.getParent().revalidate();
                 }
             }
         }

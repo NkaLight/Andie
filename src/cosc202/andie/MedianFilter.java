@@ -1,6 +1,7 @@
 package cosc202.andie;
 import java.awt.image.*;
 import java.util.*;
+import java.awt.Rectangle;
 /**
  * <p>
  * ImageOperation to apply a Median Blur filter.
@@ -23,6 +24,7 @@ public class MedianFilter implements ImageOperation, java.io.Serializable{
      * this is also used to find a value of the filter (know as sigma)
      */
     private int radius;
+    private Rectangle selected = null;
     /**
      * <p>
      * Construct a Median filter with the given size.
@@ -36,8 +38,9 @@ public class MedianFilter implements ImageOperation, java.io.Serializable{
      * 
      * @param radius The radius of the newly constructed MedianFilter
      */
-    public MedianFilter(int radius) {
+    public MedianFilter(int radius, Rectangle selected) {
         this.radius = radius;   
+        this.selected=selected;
     }
     /**
      * <p>
@@ -51,7 +54,7 @@ public class MedianFilter implements ImageOperation, java.io.Serializable{
      * @see MedianFilter(int)
      */
     MedianFilter() {
-        this(1);
+        this(1,null);
     }
     
     /**
@@ -74,15 +77,25 @@ public class MedianFilter implements ImageOperation, java.io.Serializable{
      * @return The resulting blurred image.
      */
     public BufferedImage apply(BufferedImage input) {
+        if(selected==null) selected = new Rectangle(input.getWidth(), input.getHeight());
+        int w = selected.width;
+        int h = selected.height;
+        BufferedImage rectangle = new BufferedImage(w,h,BufferedImage.TYPE_INT_ARGB);
+        for(int x = 0; x < w; x++){
+            for(int y = 0; y < h; y++){
+                rectangle.setRGB(x,y,input.getRGB(x+selected.x,y+selected.y));
+            }
+        }
+
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
-        for (int y = 0; y < input.getHeight(); ++y) {
-            for (int x = 0; x < input.getWidth(); ++x) {
+        for (int x = 0; x < w; ++x) {
+            for (int y = 0; y < h; ++y) {
                 ArrayList<Integer> array = new ArrayList<Integer>();
                 for (int i = -radius; i < radius + 1; i++){
                     for (int j = -radius; j < radius + 1; j++){
                         int argb;
                         try{
-                            argb = input.getRGB(x+i, y+j);
+                            argb = rectangle.getRGB(x+i, y+j);
                             array.add(argb);
                         }catch(Exception ArrayIndexOutOfBoundsException){
 
@@ -119,11 +132,16 @@ public class MedianFilter implements ImageOperation, java.io.Serializable{
                 int b_median = b_array[medianPos];
 
                 int argb = (a_median << 24) | (r_median << 16) | (g_median << 8) | b_median;
-                output.setRGB(x, y, argb);
+                rectangle.setRGB(x, y, argb);
 
             }
         }
+        for(int x = 0; x < w; x++){
+            for(int y = 0; y < h; y++){
+                input.setRGB(x+selected.x,y+selected.y,rectangle.getRGB(x,y));
+            }
+        }
+        return input;
 
-        return output;
     }
 }

@@ -1,4 +1,5 @@
 package cosc202.andie;
+import java.awt.Rectangle;
 
 import java.awt.image.*;
 
@@ -21,15 +22,19 @@ import java.awt.image.*;
  * @version 1.0
  */
 public class BrightnessAdjustment implements ImageOperation, java.io.Serializable {
-
+    /**The rectangle the action will be applied to if select is active. If not, is the entire image*/
+    Rectangle rect;
     private double cB;
     /**
      * <p>
      * Create a new BrightnessAdjustment operation.
      * </p>
+     * 
+     * 
      */
-    BrightnessAdjustment(double cB) {
+    BrightnessAdjustment(double cB,Rectangle rect) {
         this.cB = cB;//brightness percentage change e.g. 50% represented as 50.
+        this.rect = rect;
     }
 
     /**
@@ -47,8 +52,14 @@ public class BrightnessAdjustment implements ImageOperation, java.io.Serializabl
      * @return The resulting brightness adjusted image.
      */
     public BufferedImage apply(BufferedImage input) {
-        for (int y = 0; y < input.getHeight(); ++y) {
-            for (int x = 0; x < input.getWidth(); ++x) {
+        if(rect == null) rect = new Rectangle(input.getWidth(),input.getHeight());//If no selected rectangle apply to whole image
+        int l = rect.x;
+        int o = rect.width + l;
+        int m = rect.y;
+        int n = rect.height + m;
+        
+        for (int y = m; y < n; ++y) {
+            for (int x = l; x < o; ++x) {
                 int argb = input.getRGB(x, y);
                 int a = (argb & 0xFF000000) >> 24;
                 int r = (argb & 0x00FF0000) >> 16;

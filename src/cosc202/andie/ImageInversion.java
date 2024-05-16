@@ -1,5 +1,5 @@
 package cosc202.andie;
-
+import java.awt.Rectangle;
 import java.awt.image.*;
 
 /**
@@ -20,14 +20,15 @@ import java.awt.image.*;
  * @version 1.0
  */
 public class ImageInversion implements ImageOperation, java.io.Serializable {
-
+        /**The rectangle the action will be applied to if select is active. If not, is the entire image*/
+        Rectangle rect;
     /**
      * <p>
      * Create a new ImageInversion operation.
      * </p>
      */
-    ImageInversion() {
-
+    ImageInversion(Rectangle rect) {
+        this.rect = rect;
     }
 
     /**
@@ -44,10 +45,15 @@ public class ImageInversion implements ImageOperation, java.io.Serializable {
      * @return The resulting inverted image.
      */
     public BufferedImage apply(BufferedImage input) {
-  
-        for (int y = 0; y < input.getHeight(); ++y) {
+        if(rect == null) rect = new Rectangle(input.getWidth(),input.getHeight());//If no selected rectangle apply to whole image
+        int l = rect.x;
+        int o = rect.width + l;
+        int m = rect.y;
+        int n = rect.height + m;
+        
+        for (int y = m; y < n; ++y) {
 
-            for (int x = 0; x < input.getWidth(); ++x) {
+            for (int x = l; x < o; ++x) {
 
                 int argb = input.getRGB(x, y);
                 int a = (argb & 0xFF000000) >>> 24;

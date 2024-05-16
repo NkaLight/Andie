@@ -37,7 +37,7 @@ public class SelectionActions{
      * @return The Select menu UI element.
      */
     public JCheckBox creatJCheckBox(){
-        JCheckBox selectBox = new JCheckBox(new SelectAction("Select", null, "Select_desc", Integer.valueOf(KeyEvent.VK_W)));
+        JCheckBox selectBox = new JCheckBox(new SelectAction(lan.getString("select"), null, lan.getString("select_desc"), Integer.valueOf(KeyEvent.VK_W)));
         return selectBox;
     }
 
@@ -96,9 +96,11 @@ public class SelectionActions{
     private class SelectionArea extends ImagePanel{
         private ImagePanel panel;
         private boolean hasImage;
+        private double scale;
 
         SelectionArea(ImagePanel panel){
             this.panel=panel;
+            this.scale = panel.getZoom()/100;
             hasImage = panel.image.hasImage();
 
             MyListener myListener = new MyListener();
@@ -117,11 +119,16 @@ public class SelectionActions{
             private int y0;
             private int width = panel.image.getCurrentImage().getWidth();
             private int height = panel.image.getCurrentImage().getHeight();
+            private boolean outside = false;
 
             public void mousePressed(MouseEvent e){
                 if(listening&&hasImage){
-                    x0 = e.getX();
-                    y0 = e.getY();
+                    scale=panel.getZoom()/100;
+                    x0 = (int)(e.getX()/scale);
+                    y0 = (int)(e.getY()/scale);
+                    
+                    if(x0>width||y0>height) outside = true;
+
                     panel.selected = null;
                     panel.draw.setRectangle(null);
                     panel.repaint();
@@ -133,9 +140,9 @@ public class SelectionActions{
 
             public void mouseDragged(MouseEvent e) {
                 if(listening&&hasImage){
-                    int x1 = e.getX();
-                    int y1 = e.getY();
-
+                    System.out.println(outside);
+                    int x1 = (int)(e.getX()/scale);
+                    int y1 = (int)(e.getY()/scale);
                     if(x1>width) x1=width;
                     if(y1>height) y1=height;
                     if(x1<0) x1=0;
@@ -150,6 +157,7 @@ public class SelectionActions{
                     }else{
                         panel.selected = new Rectangle(x1,y0,x0-x1,y1-y0);
                     }
+                    if(outside) panel.selected=null;
                     panel.repaint();
                     panel.getParent().revalidate();
                 }
