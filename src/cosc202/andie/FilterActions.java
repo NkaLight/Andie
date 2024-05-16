@@ -123,7 +123,7 @@ public class FilterActions {
 
             }
             // Create and apply the filter
-            target.getImage().apply(new MeanFilter(radius, target.selected));
+            target.getImage().apply(new MeanFilter(radius));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -167,7 +167,7 @@ public class FilterActions {
          */
         public void actionPerformed(ActionEvent e) {
             // Create and apply the filter
-            target.getImage().apply(new SharpenFilter(target.selected));
+            target.getImage().apply(new SharpenFilter());
             target.repaint();
             target.getParent().revalidate();
         }
@@ -222,7 +222,7 @@ public class FilterActions {
 
             }
             // Create and apply the filter
-            target.getImage().apply(new GaussianBlurFilter(radius, target.selected));
+            target.getImage().apply(new GaussianBlurFilter(radius));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -278,7 +278,7 @@ public class FilterActions {
             }
 
             // Create and apply the filter
-            target.getImage().apply(new MedianFilter(radius, target.selected));
+            target.getImage().apply(new MedianFilter(radius));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -334,7 +334,7 @@ public class FilterActions {
                 
             }
             // Create and apply the filter
-            target.getImage().apply(new EmbossFilter(negOffSet, option, target.selected));
+            target.getImage().apply(new EmbossFilter(negOffSet, option));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -390,7 +390,7 @@ public class FilterActions {
                 
             }
             // Create and apply the filter
-            target.getImage().apply(new SobelFilter(negOffSet, option, target.selected));
+            target.getImage().apply(new SobelFilter(negOffSet, option));
             target.repaint();
             target.getParent().revalidate();
         }
@@ -468,7 +468,7 @@ public class FilterActions {
             }
 
             // Create and apply the filter
-            target.getImage().apply(new RandomScattering(r, target.selected));
+            target.getImage().apply(new RandomScattering(r));
             target.repaint();
             target.getParent().revalidate();
         }

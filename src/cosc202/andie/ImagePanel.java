@@ -61,7 +61,7 @@ public class ImagePanel extends JPanel {
         scale = 1.0;
         try{
             //Default image when the app initially loads.
-            image.open("src\\assets\\UOA_Default_Image.jpg");
+            image.open("src\\assets\\Default_Image.png");
 
         }catch(Exception e){
             System.out.println("default image does not exists");
