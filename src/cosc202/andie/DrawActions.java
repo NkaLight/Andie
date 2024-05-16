@@ -202,13 +202,13 @@ public class DrawActions {
                 lan.getString("green") + ":");
                 JLabel bLabel = new JLabel(lan.getString("choose") + " " +
                 lan.getString("blue") + ":");
-                JLabel colourLabel = new JLabel(lan.getString("colour") + ":");
+                JLabel colourLabel = new JLabel(lan.getString("colour_preview") + ":");
                 JPanel colourPanel = new JPanel();
-                JPanel panel1 = new JPanel();
+                JLabel label1 = new JLabel(".");
                 colourPanel.setBackground(new Color(r,g,b,a));
-                panel1.setBackground(new Color(0,0,0,0));
+                label1.setForeground(new Color(0,0,0,0));
                 colourPanel.setBorder(BorderFactory.createBevelBorder(BevelBorder.RAISED,Color.gray,Color.black));
-                colourPanel.add(panel1);
+                colourPanel.add(label1);
 
                 //note the background colour by default is (238,238,238,255)
                 aSpinner.addChangeListener(new ChangeListener() {
