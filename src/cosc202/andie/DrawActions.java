@@ -4,8 +4,17 @@ import java.awt.event.*;
 import java.util.ResourceBundle;
 
 import javax.swing.*;
+import javax.swing.colorchooser.ColorChooserComponentFactory;
+import javax.swing.colorchooser.ColorSelectionModel;
+
 import java.awt.*;
+
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 import javax.swing.event.MouseInputAdapter;
+
+import cosc202.andie.DrawActions.DrawFillAction;
+import cosc202.andie.DrawActions.DrawShapeAction;
 
 public class DrawActions {
 
@@ -166,53 +175,98 @@ public class DrawActions {
         public void actionPerformed(ActionEvent e) {
 
             if (name.equals(lan.getString("custom"))) {
-                JColorChooser colorPicker = new JColorChooser();
+                /*JColorChooser colorPicker = new JColorChooser();
                 colour = JColorChooser.showDialog(colorPicker, "Pick Custom Color", Color.white);
                 if (colour == null)
                     return;
-                /*
-                 * int a = 255;
-                 * int r = 255;
-                 * int g = 255;
-                 * int b = 255;
-                 * SpinnerNumberModel aColourModel = new SpinnerNumberModel(255, 0, 255, 1);
-                 * SpinnerNumberModel rColourModel = new SpinnerNumberModel(255, 0, 255, 1);
-                 * SpinnerNumberModel gColourModel = new SpinnerNumberModel(255, 0, 255, 1);
-                 * SpinnerNumberModel bColourModel = new SpinnerNumberModel(255, 0, 255, 1);
-                 * JSpinner aSpinner = new JSpinner(aColourModel);
-                 * JSpinner rSpinner = new JSpinner(rColourModel);
-                 * JSpinner gSpinner = new JSpinner(gColourModel);
-                 * JSpinner bSpinner = new JSpinner(bColourModel);
-                 * JLabel aLabel = new JLabel(lan.getString("choose") + " Alpha:");
-                 * JLabel rLabel = new JLabel(lan.getString("choose") + " " +
-                 * lan.getString("red") + ":");
-                 * JLabel gLabel = new JLabel(lan.getString("choose") + " " +
-                 * lan.getString("green") + ":");
-                 * JLabel bLabel = new JLabel(lan.getString("choose") + " " +
-                 * lan.getString("blue") + ":");
-                 * Object[] options = {lan.getString("ok"), lan.getString("cancel")};
-                 * Object[] spinnersAndLabels ={aLabel, aSpinner, rLabel, rSpinner, gLabel,
-                 * gSpinner, bLabel, bSpinner};
-                 * int option = JOptionPane.showOptionDialog(null, spinnersAndLabels,
-                 * lan.getString("custom_title"), JOptionPane.OK_CANCEL_OPTION,
-                 * JOptionPane.QUESTION_MESSAGE, null, options, null);
-                 * 
-                 * // Check the return value from the dialog boxes.
-                 * if (option == JOptionPane.CANCEL_OPTION) {
-                 * 
-                 * return;
-                 * 
-                 * } else if (option == JOptionPane.OK_OPTION) {
-                 * 
-                 * a = aColourModel.getNumber().intValue();
-                 * r = rColourModel.getNumber().intValue();
-                 * g = gColourModel.getNumber().intValue();
-                 * b = bColourModel.getNumber().intValue();
-                 * 
-                 * }
-                 */
+                */
+                int a = 255;
+                int r = 255;
+                int g = 255;
+                int b = 255;
+                
+                SpinnerNumberModel aColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+                SpinnerNumberModel rColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+                SpinnerNumberModel gColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+                SpinnerNumberModel bColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+                JSpinner aSpinner = new JSpinner(aColourModel);
+                JSpinner rSpinner = new JSpinner(rColourModel);
+                JSpinner gSpinner = new JSpinner(gColourModel);
+                JSpinner bSpinner = new JSpinner(bColourModel);
+                JLabel aLabel = new JLabel(lan.getString("choose") + " Alpha:");
+                JLabel rLabel = new JLabel(lan.getString("choose") + " " +
+                lan.getString("red") + ":");
+                JLabel gLabel = new JLabel(lan.getString("choose") + " " +
+                lan.getString("green") + ":");
+                JLabel bLabel = new JLabel(lan.getString("choose") + " " +
+                lan.getString("blue") + ":");
 
-                // colour = new Color(r,g,b,a);
+                JPanel panel = new JPanel();
+                panel.setBackground(new Color(r,g,b,a));
+
+                aSpinner.addChangeListener(new ChangeListener() {
+                    @Override
+                    public void stateChanged(ChangeEvent e) {
+                        int a = aColourModel.getNumber().intValue();
+                        int r = rColourModel.getNumber().intValue();
+                        int g = gColourModel.getNumber().intValue();
+                        int b = bColourModel.getNumber().intValue();
+                        panel.setBackground(new Color(r,g,b,a)); // Update colour with current values
+                }
+                });
+                rSpinner.addChangeListener(new ChangeListener() {
+                    @Override
+                    public void stateChanged(ChangeEvent e) {
+                        int a = aColourModel.getNumber().intValue();
+                        int r = rColourModel.getNumber().intValue();
+                        int g = gColourModel.getNumber().intValue();
+                        int b = bColourModel.getNumber().intValue();
+                        panel.setBackground(new Color(r,g,b,a)); // Update colour with current values
+                }
+                });
+                gSpinner.addChangeListener(new ChangeListener() {
+                    @Override
+                    public void stateChanged(ChangeEvent e) {
+                        int a = aColourModel.getNumber().intValue();
+                        int r = rColourModel.getNumber().intValue();
+                        int g = gColourModel.getNumber().intValue();
+                        int b = bColourModel.getNumber().intValue();
+                        panel.setBackground(new Color(r,g,b,a)); // Update colour with current values
+                }
+                });
+                bSpinner.addChangeListener(new ChangeListener() {
+                    @Override
+                    public void stateChanged(ChangeEvent e) {
+                        int a = aColourModel.getNumber().intValue();
+                        int r = rColourModel.getNumber().intValue();
+                        int g = gColourModel.getNumber().intValue();
+                        int b = bColourModel.getNumber().intValue();
+                        panel.setBackground(new Color(r,g,b,a)); // Update colour with current values
+                }
+                });
+
+                Object[] options = {lan.getString("ok"), lan.getString("cancel")};
+                Object[] spinnersAndLabels ={panel, aLabel, aSpinner, rLabel, rSpinner, gLabel,
+                gSpinner, bLabel, bSpinner};
+                int option = JOptionPane.showOptionDialog(null, spinnersAndLabels,
+                lan.getString("custom_title"), JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.QUESTION_MESSAGE, null, options, null);
+                
+                
+                if (option == JOptionPane.CANCEL_OPTION) {
+                
+                    return;
+                    
+                    } else if (option == JOptionPane.OK_OPTION) {
+                    
+                    a = aColourModel.getNumber().intValue();
+                    r = rColourModel.getNumber().intValue();
+                    g = gColourModel.getNumber().intValue();
+                    b = bColourModel.getNumber().intValue();
+                    
+                    }
+
+                colour = new Color(r,g,b,a);
             }
 
             // colour = colorPicker.getColor();
