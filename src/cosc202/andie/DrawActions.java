@@ -84,7 +84,7 @@ public class DrawActions {
         JRadioButtonMenuItem line = new JRadioButtonMenuItem(
                 new DrawShapeAction(lan.getString("line"), null, lan.getString("line"), null, "Line"));
         JRadioButtonMenuItem pencil = new JRadioButtonMenuItem(
-                new DrawShapeAction(lan.getString("pencil"), null, lan.getString("pencil"), null, lan.getString("pencil")));
+                new DrawShapeAction(lan.getString("pencil"), null, lan.getString("pencil"), null, "Pencil"));
         s.add(rect);
         s.add(oval);
         s.add(line);
@@ -410,6 +410,7 @@ public class DrawActions {
                         panel.draw.setLine(false);
                     }
                     panel.draw.setRectangle(r);
+                    System.out.println(panel.draw.getShape());
 
                     if(panel.draw.getShape().equals("Pencil")){
                         Point p = new Point(x1,y1);
