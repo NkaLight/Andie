@@ -424,13 +424,12 @@ public class ColourActions {
                 options,
                 50);
 
-            if(option == 1) return;
-
-            c = slider.getValue();
-
-            target.getImage().apply(new ContrastAdjustment(c,target.selected));
-            target.repaint();
-            target.getParent().revalidate();
+            if(option == 0){ //apply the operation to the image only if the "okay" button is clicked.
+                c = slider.getValue();
+                target.getImage().apply(new BrightnessAdjustment(c,target.selected));
+                target.repaint();
+                target.getParent().revalidate();
+            };
         }
     }
 }
