@@ -89,6 +89,7 @@ public class Andie {
 
         // Add in menus for various types of action the user may perform.
         JMenuBar menuBar = new JMenuBar();
+        ToolbarActions toolbarActions = new ToolbarActions();
 
         // File menus are pretty standard, so things that usually go in File menus go here.
         FileActions fileActions = new FileActions();
@@ -107,7 +108,7 @@ public class Andie {
         menuBar.add(filterActions.createMenu());
 
         // Actions that affect the representation of colour in the image
-        ColourActions colourActions = new ColourActions();
+        ColourActions colourActions = new ColourActions(/*toolbarActions*/);
         menuBar.add(colourActions.createMenu());
 
         //Testing menu items, UI logic
@@ -119,8 +120,8 @@ public class Andie {
         menuBar.add(transActions.createJMenu());
 
         //Toolbar Actions: any of the listed actions that are frequently used.
-        //ToolbarActions toolbarActions = new ToolbarActions();
-        //frame.add(toolbarActions.createJToolBar());
+        
+        
 
         //Adds drawing panel to menubar
         DrawActions drawActions = new DrawActions();
@@ -133,7 +134,9 @@ public class Andie {
         MacrosActions macrosActions = new MacrosActions();
         menuBar.add(macrosActions.createMenu());
 
+        
         frame.setJMenuBar(menuBar);
+        frame.add(toolbarActions.createJToolBar());
         frame.pack();
         frame.setSize(new Dimension(500, 600));
         frame.setVisible(true);
