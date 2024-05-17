@@ -1,5 +1,7 @@
 package cosc202.andie;
 import java.awt.*;
+import java.util.ArrayList;
+
 import javax.swing.*;
 
 /**
@@ -163,7 +165,6 @@ public class ImagePanel extends JPanel {
                 int y = (int)(draw.getRectangle().getY());
                 int width = (int)(draw.getRectangle().getWidth());
                 int height = (int)(draw.getRectangle().getHeight());
-                //System.out.println(x + " " + y + "\t" +  x + width + " " + y + height);
                 g2.setColor(draw.getColour());
                 if(draw.getShape().equals("Rectangle")){
                     if(draw.getFill()) g2.fillRect(x,y,width,height);
@@ -174,6 +175,12 @@ public class ImagePanel extends JPanel {
                 }else if(draw.getShape().equals("Line")){
                     if(draw.getLine()) g2.drawLine(x,y,x+width,y+height);
                     else if(!draw.getLine()) g2.drawLine(x+width,y,x,y+height);
+                }else if(draw.getShape().equals("Pencil")){
+                    for(int i = 1; i < draw.getDrawn().size(); i++){
+                        Point a = draw.getDrawn().get(i-1);
+                        Point b = draw.getDrawn().get(i);
+                        g2.drawLine((int)a.getX(),(int)a.getY(),(int)(b.getX()),(int)(b.getY()));
+                    }
                 }
             }
             g2.dispose();
@@ -192,6 +199,7 @@ public class ImagePanel extends JPanel {
         private String shape;
         private boolean fill = false;
         private boolean line;
+        public ArrayList<Point> drawn = new ArrayList<Point>();
 
         public Rectangle getRectangle(){
             return this.rectangle;
@@ -207,6 +215,12 @@ public class ImagePanel extends JPanel {
         }
         public boolean getLine(){
             return this.line;
+        }
+        public ArrayList<Point> getDrawn(){
+            return this.drawn;
+        }
+        public void addPoint(Point a){
+            drawn.add(a);
         }
 
         public void setRectangle(Rectangle rectangle){

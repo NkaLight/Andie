@@ -83,12 +83,16 @@ public class DrawActions {
                 new DrawShapeAction(lan.getString("oval"), null, lan.getString("oval"), null, "Oval"));
         JRadioButtonMenuItem line = new JRadioButtonMenuItem(
                 new DrawShapeAction(lan.getString("line"), null, lan.getString("line"), null, "Line"));
+        JRadioButtonMenuItem pencil = new JRadioButtonMenuItem(
+                new DrawShapeAction("pencil", null, "pencil", null, "Pencil"));
         s.add(rect);
         s.add(oval);
         s.add(line);
+        s.add(pencil);
         shapes.add(rect);
         shapes.add(oval);
         shapes.add(line);
+        shapes.add(pencil);
         JCheckBoxMenuItem fill = new JCheckBoxMenuItem(
                 new DrawFillAction(lan.getString("fill"), null, lan.getString("fill"), null));
         shapes.add(fill);
@@ -374,13 +378,15 @@ public class DrawActions {
          */
         private class MyListener extends MouseInputAdapter {
             private int x0;
-            private int y0;
+            private int y0;            
 
             public void mousePressed(MouseEvent e) {
                 if (drawing && hasImage) {
                     scale = panel.getZoom() / 100;
                     x0 = (int) (e.getX() / scale);
                     y0 = (int) (e.getY() / scale);
+                    
+                    panel.draw.getDrawn().clear();
                 }
             }
 
@@ -404,6 +410,12 @@ public class DrawActions {
                         panel.draw.setLine(false);
                     }
                     panel.draw.setRectangle(r);
+
+                    if(panel.draw.getShape().equals("Pencil")){
+                        Point p = new Point(x1,y1);
+                        panel.draw.addPoint(p);
+                    }
+
                     panel.repaint();
                     panel.getParent().revalidate();
                 }
@@ -412,7 +424,9 @@ public class DrawActions {
             public void mouseReleased(MouseEvent e) {
                 if (drawing && hasImage && panel.selected == null) {
                     panel.getImage().apply(new Draw2(panel.draw.getRectangle(), panel.draw.getColour(),
-                            panel.draw.getShape(), panel.draw.getFill(), panel.draw.getLine()));
+                            panel.draw.getShape(), panel.draw.getFill(), panel.draw.getLine(), panel.draw.getDrawn()));
+                            
+                    panel.draw.getDrawn().clear();
                     panel.draw.setRectangle(null);
                     panel.repaint();
                     panel.getParent().revalidate();

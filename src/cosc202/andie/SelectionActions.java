@@ -140,7 +140,6 @@ public class SelectionActions{
 
             public void mouseDragged(MouseEvent e) {
                 if(listening&&hasImage){
-                    System.out.println(outside);
                     int x1 = (int)(e.getX()/scale);
                     int y1 = (int)(e.getY()/scale);
                     if(x1>width) x1=width;
