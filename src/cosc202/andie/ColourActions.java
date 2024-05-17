@@ -207,7 +207,7 @@ public class ColourActions {
             String[] directions = {"r->g->b->r","r<-g<-b<-r",lan.getString("swap") + " " + lan.getString("green") + " " + lan.getString("and") + " " + lan.getString("blue"),lan.getString("swap") + " " + lan.getString("red") + " " + lan.getString("and") + " " + lan.getString("green"),lan.getString("swap") + " " + lan.getString("red") + " " + lan.getString("and") + " " + lan.getString("blue"), lan.getString("cancel")};
             int option = JOptionPane.showOptionDialog(null, lan.getString("color_chanel_cycle_message"), lan.getString("color_chanel_cycle_title"), JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, directions, null);
             System.out.println(option);
-            if (option == 5) {
+            if (option == 5 || option == -1) {
                 return;
             }
             target.getImage().apply(new ColorChannelCycle(option,target.selected));
