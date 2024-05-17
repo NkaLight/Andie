@@ -35,7 +35,9 @@ The main use of this program is to give you the ability to non-destructively edi
    - Resize
       - Default, for a given scalefactor, rescales the entire image to a new specified width and height.
       - Selection, scales from top left corner
-   - Rotation
+   - Rotation, rotates the image by 90 degrees left or right, or 180 degrees, about its centre
+   - Flip, flips the image over its x axis or y axis
+   - Crop to selection, if a region is selection, crops image to only the selected region
 ### <br>7. Draw:
  - Note, select overides draw, you CANNOT DRAW while the select tool is activated.
  - This has 3 selections
@@ -59,7 +61,7 @@ The main use of this program is to give you the ability to non-destructively edi
 ## Contributions
 Ryan- Sharpen Filter, Median Filter, Gaussian Blur Fliter, Emboss Filter, Sobel Filer, Custom Colour Picker, Unit Test Implementation, Multilingual Support.
 
-Harrison - Image Resize, Image Rotation, Image Flip
+Harrison - Transformations, Selection, Filter Selection Implementation, Transformation Selection Implementation, Drawing Functionalities
 
 Owethu - Multilingual Support, Image Export
 
