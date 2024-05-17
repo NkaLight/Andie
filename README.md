@@ -31,7 +31,17 @@ The main use of this program is to give you the ability to non-destructively edi
 ### <br>6. Transformations:
  - Please include buttons and high-level description of what each button does here. 
 ### <br>7. Draw:
- - Please provide a high-level description of what this feature does here.
+ - This has 3 selections
+ - Draw: Toggles the ability to draw.
+ - Colours:
+    - Has a 8 different default colours, Red, Green, Blue, Yellow, Magenta, Orange, Black, White.
+    - Custom, a colour choser pop-up appears, where you may choose a colour by picking it's argb values.
+ - Shapes:
+    - Rectangle, sets the draw tool to be a rectangle.
+    - Oval, sets the draw tool to be an oval.
+    - Line, sets the draw tool to be a line.
+    - Pencil, sets the draw tool to draw free hand following the mouse. (Hold click to start, release to end.)
+    - Fill, makes the draw tool fill the rectange and oval shapes with the colour picked. 
 ### <br>8. Select:
  - Please provide a high-level description of what this feature does here.
  ### <br>8. Macros:
