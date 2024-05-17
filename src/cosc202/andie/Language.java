@@ -34,10 +34,21 @@ public class Language {
      * Tries to set the language of the program to the one chosen by the
      * user in the language menu.
      * @param langauge The language the user wishes to set as their default.
+     * @return true if the language was changed succesfully.
      */
     // Note the main issue is here? They may be an issue with the logic of my if statements.
-    public void setLanguage(String langauge){
+    public Boolean setLanguage(String langauge){
         
+
+        //Getting the current language preferences
+        String curreLan = getCurrentLanguage();
+        System.out.println(curreLan);
+        
+        //If trying to change to a language which is already set, just make a pop-up panel for users and return false.
+        if(curreLan.equalsIgnoreCase(langauge)){
+            Andie.createPopupPanel(bundle.getString("error"), bundle.getString("setLanMessageErr") , "information");
+            return false;
+        }
         //Setting the language preferences based on String language
         
         try{
@@ -53,6 +64,7 @@ public class Language {
         }catch(NoSuchElementException ea){
             System.out.println("Languages preferences couldn't be updated.\n" + ea.toString());
         }
+        return true;
     }
 
     /**Method that returns the current language 
