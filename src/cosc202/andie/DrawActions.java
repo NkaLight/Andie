@@ -35,11 +35,11 @@ public class DrawActions {
      * </p>
      */
     public JMenu createJMenu() {
-        JMenu colours = new JMenu(lan.getString("colours"));
-        ButtonGroup c = new ButtonGroup();
+        //JMenu colours = new JMenu(lan.getString("colours"));
+        //ButtonGroup c = new ButtonGroup();
 
         /** Colour selection related menu items **/
-        JRadioButtonMenuItem red = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("red"), null,
+        /*JRadioButtonMenuItem red = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("red"), null,
                 lan.getString("red"), Integer.valueOf(KeyEvent.VK_1), Color.red));
         JRadioButtonMenuItem green = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("green"), null,
                 lan.getString("green"), Integer.valueOf(KeyEvent.VK_2), Color.green));
@@ -55,10 +55,12 @@ public class DrawActions {
                 lan.getString("black"), Integer.valueOf(KeyEvent.VK_7), Color.black));
         JRadioButtonMenuItem white = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("white"), null,
                 lan.getString("white"), Integer.valueOf(KeyEvent.VK_8), Color.white));
-        JRadioButtonMenuItem custom = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("custom"), null,
-                lan.getString("custom_desc"), Integer.valueOf(KeyEvent.VK_9), null));
+        */
+        JMenuItem custom = new JMenuItem(new DrawColourAction(lan.getString("choose") + " " +lan.getString("colour"), null,
+                lan.getString("custom_desc"), Integer.valueOf(KeyEvent.VK_C), null));
         
         /** perhaps do a for loop to tidy this **/
+        /*
         c.add(red);
         c.add(green);
         c.add(blue);
@@ -67,7 +69,9 @@ public class DrawActions {
         c.add(orange);
         c.add(black);
         c.add(white);
+        
         c.add(custom);
+    
         colours.add(red);
         colours.add(green);
         colours.add(blue);
@@ -77,7 +81,7 @@ public class DrawActions {
         colours.add(black);
         colours.add(white);
         colours.add(custom);
-
+        */
         /** Shape-drawing related menu items **/
         JMenu shapes = new JMenu(lan.getString("shapes"));
         ButtonGroup s = new ButtonGroup();
@@ -107,7 +111,8 @@ public class DrawActions {
         JMenu drawMenu = new JMenu(lan.getString("draw"));
         drawMenu.add(new JCheckBoxMenuItem(new DrawAction(lan.getString("draw_on"), null, lan.getString("draw_on"),
                 Integer.valueOf(KeyEvent.VK_D))));
-        drawMenu.add(colours);
+        //drawMenu.add(colours);
+        drawMenu.add(custom);
         drawMenu.add(shapes);
 
         return drawMenu;
@@ -187,7 +192,7 @@ public class DrawActions {
          */
         public void actionPerformed(ActionEvent e) {
 
-            if (name.equals(lan.getString("custom"))) {
+            if (name.equals(lan.getString("choose") + " " +lan.getString("colour"))) {
                 // This wasn't used for lack of Maori Support.
                 /*JColorChooser colorPicker = new JColorChooser();
                 colour = JColorChooser.showDialog(colorPicker, "Pick Custom Color", Color.white);
@@ -514,6 +519,7 @@ public class DrawActions {
 
             public void mouseReleased(MouseEvent e) {
                 if (drawing && hasImage && panel.selected == null) {
+                    if (panel.draw.getColour() == null) panel.draw.setColour(Color.WHITE);
                     panel.getImage().apply(new Draw2(panel.draw.getRectangle(), panel.draw.getColour(),
                             panel.draw.getShape(), panel.draw.getFill(), panel.draw.getLine(), panel.draw.getDrawn()));
                             
