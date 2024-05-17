@@ -194,10 +194,11 @@ public class DrawActions {
                 if (colour == null)
                     return;
                 */
+                //Note, the image STARTS AT PURE WHITE as there are problems with adjusting the values otherwise
                 int a = 255;
-                int r = 0;
-                int g = 0;
-                int b = 0;
+                int r = 255;
+                int g = 255;
+                int b = 255;
                 /** Declaring all spinners and their corresponding default value, min and max values, and the increment size **/
                 SpinnerNumberModel aColourModel = new SpinnerNumberModel(255, 0, 255, 1);
                 SpinnerNumberModel rColourModel = new SpinnerNumberModel(255, 0, 255, 1);
@@ -228,8 +229,8 @@ public class DrawActions {
                 colourPanel.setBorder(BorderFactory.createBevelBorder(BevelBorder.RAISED,Color.gray,Color.black));
                 colourPanel.add(label1);
 
-                JSlider[] sliders = {new JSlider(0,255, 255 ), new JSlider(0, 255, 0), new JSlider(0, 255, 0), new JSlider(0, 255, 0)}; //initialised an array of sliders, which will represent the argb chanels.
-                JLabel[] sliLabels = {new JLabel("Alpha:" + sliders[0].getValue()), new JLabel(lan.getString("red") + ": " + sliders[1].getValue()), new JLabel(lan.getString("green") + ":" + sliders[2].getValue()), new JLabel(lan.getString("blue") + ":" + sliders[3].getValue()) };// label the sliders array
+                JSlider[] sliders = {new JSlider(0,255, a ), new JSlider(0, 255, r), new JSlider(0, 255, g), new JSlider(0, 255, b)}; //initialised an array of sliders, which will represent the argb chanels.
+                JLabel[] sliLabels = {new JLabel(lan.getString("choose") + " " + "Alpha:" ), new JLabel(lan.getString("choose") + " " + lan.getString("red") + ":"), new JLabel(lan.getString("choose") + " " + lan.getString("green") + ":" ), new JLabel(lan.getString("choose") + " " + lan.getString("blue") + ":") };// label the sliders array
 
                 //note the background colour by default is (238,238,238,255)
                 sliders[0].addChangeListener(new ChangeListener() {
@@ -240,7 +241,7 @@ public class DrawActions {
                         int g = sliders[2].getValue();
                         int b = sliders[3].getValue();
                         colourPanel.setBackground(new Color(a*r/255 + (255-a)*238/255,a*g/255 + (255-a)*238/255,a*b/255 + (255-a)*238/255,255)); // Update colour with current values
-                        sliLabels[0].setText("Alpha:" + sliders[0].getValue());
+                        aSpinner.setValue(a);
                 }
                 });
                 sliders[1].addChangeListener(new ChangeListener() {
@@ -251,7 +252,7 @@ public class DrawActions {
                         int g = sliders[2].getValue();
                         int b = sliders[3].getValue();
                         colourPanel.setBackground(new Color(a*r/255 + (255-a)*238/255,a*g/255 + (255-a)*238/255,a*b/255 + (255-a)*238/255,255)); // Update colour with current values
-                        sliLabels[1].setText("Red:" + sliders[1].getValue());
+                        rSpinner.setValue(r);
                 }
                 });
                 sliders[2].addChangeListener(new ChangeListener() {
@@ -262,7 +263,7 @@ public class DrawActions {
                         int g = sliders[2].getValue();
                         int b = sliders[3].getValue();
                         colourPanel.setBackground(new Color(a*r/255 + (255-a)*238/255,a*g/255 + (255-a)*238/255,a*b/255 + (255-a)*238/255,255)); // Update colour with current values
-                        sliLabels[2].setText("Green:" + sliders[2].getValue());
+                        gSpinner.setValue(g);
                 }
                 });
                 sliders[3].addChangeListener(new ChangeListener() {
@@ -273,14 +274,75 @@ public class DrawActions {
                         int g = sliders[2].getValue();
                         int b = sliders[3].getValue();
                         colourPanel.setBackground(new Color(a*r/255 + (255-a)*238/255,a*g/255 + (255-a)*238/255,a*b/255 + (255-a)*238/255,255)); // Update colour with current values
-                        sliLabels[3].setText("Blue:" + sliders[3].getValue());
+                        bSpinner.setValue(b);
                 }
                 });
+                aSpinner.addChangeListener(new ChangeListener() {
+                    @Override
+                    public void stateChanged(ChangeEvent e) {
+                        int a = aColourModel.getNumber().intValue();
+                        int r = rColourModel.getNumber().intValue();
+                        int g = gColourModel.getNumber().intValue();
+                        int b = bColourModel.getNumber().intValue();
+                        colourPanel.setBackground(new Color(a*r/255 + (255-a)*238/255,a*g/255 + (255-a)*238/255,a*b/255 + (255-a)*238/255,255)); // Update colour with current values
+                        sliders[0].setValue(a);
+                }
+                });
+                rSpinner.addChangeListener(new ChangeListener() {
+                    @Override
+                    public void stateChanged(ChangeEvent e) {
+                        int a = aColourModel.getNumber().intValue();
+                        int r = rColourModel.getNumber().intValue();
+                        int g = gColourModel.getNumber().intValue();
+                        int b = bColourModel.getNumber().intValue();
+                        colourPanel.setBackground(new Color(a*r/255 + (255-a)*238/255,a*g/255 + (255-a)*238/255,a*b/255 + (255-a)*238/255,255)); // Update colour with current values
+                        sliders[1].setValue(r);
+                }
+                });
+                gSpinner.addChangeListener(new ChangeListener() {
+                    @Override
+                    public void stateChanged(ChangeEvent e) {
+                        int a = aColourModel.getNumber().intValue();
+                        int r = rColourModel.getNumber().intValue();
+                        int g = gColourModel.getNumber().intValue();
+                        int b = bColourModel.getNumber().intValue();
+                        colourPanel.setBackground(new Color(a*r/255 + (255-a)*238/255,a*g/255 + (255-a)*238/255,a*b/255 + (255-a)*238/255,255)); // Update colour with current values
+                        sliders[2].setValue(g);
+                }
+                });
+                bSpinner.addChangeListener(new ChangeListener() {
+                    @Override
+                    public void stateChanged(ChangeEvent e) {
+                        int a = aColourModel.getNumber().intValue();
+                        int r = rColourModel.getNumber().intValue();
+                        int g = gColourModel.getNumber().intValue();
+                        int b = bColourModel.getNumber().intValue();
+                        colourPanel.setBackground(new Color(a*r/255 + (255-a)*238/255,a*g/255 + (255-a)*238/255,a*b/255 + (255-a)*238/255,255)); // Update colour with current values
+                        sliders[3].setValue(b);
+                }
+                });
+
                 
+                JPanel aPanel = new JPanel();
+                aPanel.setBackground(new Color(0,0,0,0));
+                aPanel.add(sliders[0]);
+                aPanel.add(aSpinner);
+                JPanel rPanel = new JPanel();
+                rPanel.setBackground(new Color(0,0,0,0));
+                rPanel.add(sliders[1]);
+                rPanel.add(rSpinner);
+                JPanel gPanel = new JPanel();
+                gPanel.setBackground(new Color(0,0,0,0));
+                gPanel.add(sliders[2]);
+                gPanel.add(gSpinner);
+                JPanel bPanel = new JPanel();
+                bPanel.setBackground(new Color(0,0,0,0));
+                bPanel.add(sliders[3]);
+                bPanel.add(bSpinner);
 
                 Object[] options = {lan.getString("ok"), lan.getString("cancel")};
-                Object[] spinnersAndLabels ={colourLabel,colourPanel, sliLabels[0], sliders[0], sliLabels[1], sliders[1], sliLabels[2],
-                    sliders[2], sliLabels[3], sliders[3]};
+                Object[] spinnersAndLabels ={colourLabel,colourPanel, sliLabels[0], aPanel, sliLabels[1], rPanel, sliLabels[2],
+                    gPanel, sliLabels[3], bPanel};
                 
                 int option = JOptionPane.showOptionDialog(null, spinnersAndLabels,
                 lan.getString("custom_title"), JOptionPane.OK_CANCEL_OPTION,
