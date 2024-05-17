@@ -42,7 +42,6 @@ public class Language {
 
         //Getting the current language preferences
         String curreLan = getCurrentLanguage();
-        System.out.println(curreLan);
         
         //If trying to change to a language which is already set, just make a pop-up panel for users and return false.
         if(curreLan.equalsIgnoreCase(langauge)){

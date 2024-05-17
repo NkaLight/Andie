@@ -343,11 +343,13 @@ public class ColourActions {
                 null,
                 options,
                 50);
-            if(option == 1) return;
-            cb = slider.getValue();
-            target.getImage().apply(new BrightnessAdjustment(cb,target.selected));
-            target.repaint();
-            target.getParent().revalidate();
+
+            if(option == 0){ //apply the operation to the image only if the "okay" button is clicked.
+                cb = slider.getValue();
+                target.getImage().apply(new BrightnessAdjustment(cb,target.selected));
+                target.repaint();
+                target.getParent().revalidate();
+            }
         }
     }
     /**
