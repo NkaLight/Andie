@@ -10,7 +10,7 @@ The main use of this program is to give you the ability to non-destructively edi
 ###  <br>2. Edit:
 ### <br>3. View:
 ### <br>4. Filter:
- - All filters apply to all pixels in the image.
+ - All filters apply to selected pixels in the image. (All if no selection)
  - Mean Filter
     - Takes the mean of pixel values in a square area defined by the radius which the user is asked for.
  - Sharpen Filter
@@ -23,6 +23,8 @@ The main use of this program is to give you the ability to non-destructively edi
     - A choice between 8 are given for the user to chose, the name is the location for where the filter takes the postive value, the direct opposite side is where the negative value it take. The output is the sum of these two pixel values. It is recomended to use the Negative adjustment to see the full difference.
  - Sobel Filter
     - A choice between 2 are given for the user to chose, vertical and horizontal. This finds the difference between oposing pixels and half of the pixels to either side. It is recomended to use the Negative adjustment to see the full difference.
+ - Random Scattering
+    - Replaces each pixel in the output image with a random pixel from within some radius of the original location.
 
 ### <br>4. Colour:
 -  Please include buttons and a high-level description of the Color buttons here.
@@ -31,6 +33,7 @@ The main use of this program is to give you the ability to non-destructively edi
 ### <br>6. Transformations:
  - Please include buttons and high-level description of what each button does here. 
 ### <br>7. Draw:
+ - Note, select overides draw, you CANNOT DRAW while the select tool is activated.
  - This has 3 selections
  - Draw: Toggles the ability to draw.
  - Colours:
@@ -43,22 +46,14 @@ The main use of this program is to give you the ability to non-destructively edi
     - Pencil, sets the draw tool to draw free hand following the mouse. (Hold click to start, release to end.)
     - Fill, makes the draw tool fill the rectange and oval shapes with the colour picked. 
 ### <br>8. Select:
- - Please provide a high-level description of what this feature does here.
+ - Note, select overides draw, you CANNOT DRAW while the select tool is activated.
+ - Select toggles the ability to select an area, this area makes Filters, Colour Adjustments and Transformations only apply to inside the area selected.
  ### <br>8. Macros:
  - Please provide a high-level description of what this feature does here.
 
 
-
-
-
-
-
-
-
-
-
 ## Contributions
-Ryan- Sharpen Filter, Median Filter, Gaussoan Blur Fliter, Unit Test Implementation.
+Ryan- Sharpen Filter, Median Filter, Gaussian Blur Fliter, Emboss Filter, Sobel Filer, Custom Colour Picker, Unit Test Implementation, Multilingual Support.
 
 Harrison - Image Resize, Image Rotation, Image Flip
 
@@ -83,16 +78,3 @@ Errors were identified after manually testing each feature with actions normal o
 4) Export image - Currently the program crashes when attempting to save in another directory other than the home directory.(Major)
 
 5) Open Image - When opening another image while currently editing an image, does not save any changes made to the image. (Minor)
-
-
-## Future Change Ideas
-- Create a custom __JFileChooser__ so it can support multilingual support since currently there are default values for the labels in English **Look in**, **File Name:**, **Files of Type:**, **Open** button, **Cancel** button and all other labels to have multilingual support. 
-- Make all menu buttons apart from 'File' and 'Language' either have an error message display when no image is in the ImagePanel, or make
-the buttons unclickable until the user has selected an image to edit.
-- Ask the user to save changes when exiting using the 'X' exit button as well as the 'File, Exit' button.
-  
-- A colour picker to choose a colour from the image to draw with.
-- The ability to choose any possible colour to draw with.
-- A generic Draw tool, to draw with mouse.
-- Slider on Filters, that update the image constantly until canceled or confirmed (Ryan's opinion: this is gonna lag too much)
-- Undo ALL
