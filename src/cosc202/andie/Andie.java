@@ -128,7 +128,6 @@ public class Andie {
         menuBar.add(transActions.createJMenu());
 
         //Toolbar Actions: any of the listed actions that are frequently used.
-        ToolbarActions toolbarButtonAction = new ToolbarActions();
         menuBar.add(toolbarActions.createToolbarButton());
 
         //Adds drawing panel to menubar
