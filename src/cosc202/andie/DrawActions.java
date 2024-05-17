@@ -84,7 +84,7 @@ public class DrawActions {
         JRadioButtonMenuItem line = new JRadioButtonMenuItem(
                 new DrawShapeAction(lan.getString("line"), null, lan.getString("line"), null, "Line"));
         JRadioButtonMenuItem pencil = new JRadioButtonMenuItem(
-                new DrawShapeAction("pencil", null, "pencil", null, "Pencil"));
+                new DrawShapeAction(lan.getString("pencil"), null, lan.getString("pencil"), null, lan.getString("pencil")));
         s.add(rect);
         s.add(oval);
         s.add(line);
