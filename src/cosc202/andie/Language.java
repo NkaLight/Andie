@@ -45,7 +45,7 @@ public class Language {
         
         //If trying to change to a language which is already set, just make a pop-up panel for users and return false.
         if(curreLan.equalsIgnoreCase(langauge)){
-            Andie.createPopupPanel(bundle.getString("error"), bundle.getString("setLanMessageErr") , "information");
+            Andie.createPopupPanel(bundle.getString("alert") + "!", bundle.getString("setLanMessageErr") , "information");
             return false;
         }
         //Setting the language preferences based on String language

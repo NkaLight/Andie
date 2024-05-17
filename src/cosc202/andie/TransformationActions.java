@@ -183,7 +183,8 @@ public class TransformationActions{
             Object[] options = {lan.getString("rotate_90_r"), lan.getString("rotate_90_l"), lan.getString("rotate_180"), lan.getString("cancel")};
             int n = JOptionPane.showOptionDialog(null, null, lan.getString("select"), JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[3]);
 
-            if (n == 3) {
+            System.out.println(options);
+            if (n == 3 || n == -1) {
                 return;
             }
 
@@ -264,7 +265,8 @@ public class TransformationActions{
             Object[] options = {lan.getString("flip_hori"), lan.getString("flip_vert"), lan.getString("cancel")};
             int n = JOptionPane.showOptionDialog(null, null, lan.getString("select"),JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[2]);
 
-            if (n == JOptionPane.CANCEL_OPTION) {
+            System.out.println(n);
+            if (n == JOptionPane.CANCEL_OPTION || n == -1) {
                 return;
             } else if (n == JOptionPane.YES_OPTION) {
                 flipX = true;
