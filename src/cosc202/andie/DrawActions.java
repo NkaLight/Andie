@@ -471,6 +471,7 @@ public class DrawActions {
             private int y0;            
 
             public void mousePressed(MouseEvent e) {
+                if (panel.draw.getColour() == null) panel.draw.setColour(Color.WHITE);
                 if (drawing && hasImage) {
                     scale = panel.getZoom() / 100;
                     x0 = (int) (e.getX() / scale);
@@ -519,7 +520,6 @@ public class DrawActions {
 
             public void mouseReleased(MouseEvent e) {
                 if (drawing && hasImage && panel.selected == null) {
-                    if (panel.draw.getColour() == null) panel.draw.setColour(Color.WHITE);
                     panel.getImage().apply(new Draw2(panel.draw.getRectangle(), panel.draw.getColour(),
                             panel.draw.getShape(), panel.draw.getFill(), panel.draw.getLine(), panel.draw.getDrawn()));
                             
