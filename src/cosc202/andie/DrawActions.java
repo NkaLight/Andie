@@ -216,15 +216,6 @@ public class DrawActions {
                 JSpinner gSpinner = new JSpinner(gColourModel);
                 JSpinner bSpinner = new JSpinner(bColourModel);
 
-                /** Labels for each spinner in the appropriate language format **/
-                JLabel aLabel = new JLabel(lan.getString("choose") + " Alpha:");
-                JLabel rLabel = new JLabel(lan.getString("choose") + " " +
-                lan.getString("red") + ":");
-                JLabel gLabel = new JLabel(lan.getString("choose") + " " +
-                lan.getString("green") + ":");
-                JLabel bLabel = new JLabel(lan.getString("choose") + " " +
-                lan.getString("blue") + ":");
-
                 /** Creation of the custom colour choice pop up, and its formatting/aesthetics **/
                 JLabel colourLabel = new JLabel(lan.getString("colour_preview") + ":");
                 JPanel colourPanel = new JPanel();
