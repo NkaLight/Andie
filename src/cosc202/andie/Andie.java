@@ -84,13 +84,14 @@ public class Andie {
         // The main content area is an ImagePanel
         imagePanel = new ImagePanel();
         ImageAction.setTarget(imagePanel);
-        JScrollPane scrollPane = new JScrollPane(imagePanel);
         ToolbarActions toolbarActions = new ToolbarActions();
+        JScrollPane scrollPane = new JScrollPane(imagePanel);
         frame.add(scrollPane, BorderLayout.CENTER);
         imagePanel.add(toolbarActions.createJToolBar());
 
         // Add in menu and toolbar for various types of action the user may perform.
         JMenuBar menuBar = new JMenuBar();
+        //ToolbarActions toolbarActions = new ToolbarActions();
 
         // File menus are pretty standard, so things that usually go in File menus go here.
         FileActions fileActions = new FileActions();
@@ -109,7 +110,7 @@ public class Andie {
         menuBar.add(filterActions.createMenu());
 
         // Actions that affect the representation of colour in the image
-        ColourActions colourActions = new ColourActions();
+        ColourActions colourActions = new ColourActions(/*toolbarActions*/);
         menuBar.add(colourActions.createMenu());
 
         //Testing menu items, UI logic
@@ -133,7 +134,9 @@ public class Andie {
         MacrosActions macrosActions = new MacrosActions();
         menuBar.add(macrosActions.createMenu());
 
+        
         frame.setJMenuBar(menuBar);
+        //frame.add(toolbarActions.createJToolBar());
         frame.pack();
         frame.setSize(new Dimension(500, 600));
         frame.setVisible(true);

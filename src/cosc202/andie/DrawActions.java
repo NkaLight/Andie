@@ -40,23 +40,23 @@ public class DrawActions {
 
         /** Colour selection related menu items **/
         JRadioButtonMenuItem red = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("red"), null,
-                lan.getString("red"), Integer.valueOf(KeyEvent.VK_R), Color.red));
+                lan.getString("red"), Integer.valueOf(KeyEvent.VK_1), Color.red));
         JRadioButtonMenuItem green = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("green"), null,
-                lan.getString("green"), Integer.valueOf(KeyEvent.VK_G), Color.green));
+                lan.getString("green"), Integer.valueOf(KeyEvent.VK_2), Color.green));
         JRadioButtonMenuItem blue = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("blue"), null,
-                lan.getString("blue"), Integer.valueOf(KeyEvent.VK_B), Color.blue));
+                lan.getString("blue"), Integer.valueOf(KeyEvent.VK_3), Color.blue));
         JRadioButtonMenuItem yellow = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("yellow"), null,
-                lan.getString("yellow"), Integer.valueOf(KeyEvent.VK_Y), Color.yellow));
+                lan.getString("yellow"), Integer.valueOf(KeyEvent.VK_4), Color.yellow));
         JRadioButtonMenuItem magenta = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("magenta"), null,
-                lan.getString("magenta"), Integer.valueOf(KeyEvent.VK_M), Color.magenta));
+                lan.getString("magenta"), Integer.valueOf(KeyEvent.VK_5), Color.magenta));
         JRadioButtonMenuItem orange = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("orange"), null,
-                lan.getString("orange"), Integer.valueOf(KeyEvent.VK_O), Color.orange));
+                lan.getString("orange"), Integer.valueOf(KeyEvent.VK_6), Color.orange));
         JRadioButtonMenuItem black = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("black"), null,
-                lan.getString("black"), Integer.valueOf(KeyEvent.VK_L), Color.black));
+                lan.getString("black"), Integer.valueOf(KeyEvent.VK_7), Color.black));
         JRadioButtonMenuItem white = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("white"), null,
-                lan.getString("white"), Integer.valueOf(KeyEvent.VK_W), Color.white));
+                lan.getString("white"), Integer.valueOf(KeyEvent.VK_8), Color.white));
         JRadioButtonMenuItem custom = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("custom"), null,
-                lan.getString("custom_desc"), Integer.valueOf(KeyEvent.VK_C), null));
+                lan.getString("custom_desc"), Integer.valueOf(KeyEvent.VK_9), null));
         
         /** perhaps do a for loop to tidy this **/
         c.add(red);
@@ -88,7 +88,7 @@ public class DrawActions {
         JRadioButtonMenuItem line = new JRadioButtonMenuItem(
                 new DrawShapeAction(lan.getString("line"), null, lan.getString("line"), null, "Line"));
         JRadioButtonMenuItem pencil = new JRadioButtonMenuItem(
-                new DrawShapeAction("pencil", null, "pencil", null, "Pencil"));
+                new DrawShapeAction(lan.getString("pencil"), null, lan.getString("pencil"), null, "Pencil"));
         s.add(rect);
         s.add(oval);
         s.add(line);
@@ -195,10 +195,9 @@ public class DrawActions {
                     return;
                 */
                 int a = 255;
-                int r = 255;
-                int g = 255;
-                int b = 255;
-
+                int r = 0;
+                int g = 0;
+                int b = 0;
                 /** Declaring all spinners and their corresponding default value, min and max values, and the increment size **/
                 SpinnerNumberModel aColourModel = new SpinnerNumberModel(255, 0, 255, 1);
                 SpinnerNumberModel rColourModel = new SpinnerNumberModel(255, 0, 255, 1);
@@ -229,51 +228,60 @@ public class DrawActions {
                 colourPanel.setBorder(BorderFactory.createBevelBorder(BevelBorder.RAISED,Color.gray,Color.black));
                 colourPanel.add(label1);
 
+                JSlider[] sliders = {new JSlider(0,255, 255 ), new JSlider(0, 255, 0), new JSlider(0, 255, 0), new JSlider(0, 255, 0)}; //initialised an array of sliders, which will represent the argb chanels.
+                JLabel[] sliLabels = {new JLabel("Alpha:" + sliders[0].getValue()), new JLabel(lan.getString("red") + ": " + sliders[1].getValue()), new JLabel(lan.getString("green") + ":" + sliders[2].getValue()), new JLabel(lan.getString("blue") + ":" + sliders[3].getValue()) };// label the sliders array
+
                 //note the background colour by default is (238,238,238,255)
-                aSpinner.addChangeListener(new ChangeListener() {
+                sliders[0].addChangeListener(new ChangeListener() {
                     @Override
                     public void stateChanged(ChangeEvent e) {
-                        int a = aColourModel.getNumber().intValue();
-                        int r = rColourModel.getNumber().intValue();
-                        int g = gColourModel.getNumber().intValue();
-                        int b = bColourModel.getNumber().intValue();
+                        int a = sliders[0].getValue();
+                        int r = sliders[1].getValue();
+                        int g = sliders[2].getValue();
+                        int b = sliders[3].getValue();
                         colourPanel.setBackground(new Color(a*r/255 + (255-a)*238/255,a*g/255 + (255-a)*238/255,a*b/255 + (255-a)*238/255,255)); // Update colour with current values
+                        sliLabels[0].setText("Alpha:" + sliders[0].getValue());
                 }
                 });
-                rSpinner.addChangeListener(new ChangeListener() {
+                sliders[1].addChangeListener(new ChangeListener() {
                     @Override
                     public void stateChanged(ChangeEvent e) {
-                        int a = aColourModel.getNumber().intValue();
-                        int r = rColourModel.getNumber().intValue();
-                        int g = gColourModel.getNumber().intValue();
-                        int b = bColourModel.getNumber().intValue();
+                        int a = sliders[0].getValue();
+                        int r = sliders[1].getValue();
+                        int g = sliders[2].getValue();
+                        int b = sliders[3].getValue();
                         colourPanel.setBackground(new Color(a*r/255 + (255-a)*238/255,a*g/255 + (255-a)*238/255,a*b/255 + (255-a)*238/255,255)); // Update colour with current values
+                        sliLabels[1].setText("Red:" + sliders[1].getValue());
                 }
                 });
-                gSpinner.addChangeListener(new ChangeListener() {
+                sliders[2].addChangeListener(new ChangeListener() {
                     @Override
                     public void stateChanged(ChangeEvent e) {
-                        int a = aColourModel.getNumber().intValue();
-                        int r = rColourModel.getNumber().intValue();
-                        int g = gColourModel.getNumber().intValue();
-                        int b = bColourModel.getNumber().intValue();
+                        int a = sliders[0].getValue();
+                        int r = sliders[1].getValue();
+                        int g = sliders[2].getValue();
+                        int b = sliders[3].getValue();
                         colourPanel.setBackground(new Color(a*r/255 + (255-a)*238/255,a*g/255 + (255-a)*238/255,a*b/255 + (255-a)*238/255,255)); // Update colour with current values
+                        sliLabels[2].setText("Green:" + sliders[2].getValue());
                 }
                 });
-                bSpinner.addChangeListener(new ChangeListener() {
+                sliders[3].addChangeListener(new ChangeListener() {
                     @Override
                     public void stateChanged(ChangeEvent e) {
-                        int a = aColourModel.getNumber().intValue();
-                        int r = rColourModel.getNumber().intValue();
-                        int g = gColourModel.getNumber().intValue();
-                        int b = bColourModel.getNumber().intValue();
+                        int a = sliders[0].getValue();
+                        int r = sliders[1].getValue();
+                        int g = sliders[2].getValue();
+                        int b = sliders[3].getValue();
                         colourPanel.setBackground(new Color(a*r/255 + (255-a)*238/255,a*g/255 + (255-a)*238/255,a*b/255 + (255-a)*238/255,255)); // Update colour with current values
+                        sliLabels[3].setText("Blue:" + sliders[3].getValue());
                 }
                 });
+                
 
                 Object[] options = {lan.getString("ok"), lan.getString("cancel")};
-                Object[] spinnersAndLabels ={colourLabel,colourPanel, aLabel, aSpinner, rLabel, rSpinner, gLabel,
-                gSpinner, bLabel, bSpinner};
+                Object[] spinnersAndLabels ={colourLabel,colourPanel, sliLabels[0], sliders[0], sliLabels[1], sliders[1], sliLabels[2],
+                    sliders[2], sliLabels[3], sliders[3]};
+                
                 int option = JOptionPane.showOptionDialog(null, spinnersAndLabels,
                 lan.getString("custom_title"), JOptionPane.OK_CANCEL_OPTION,
                 JOptionPane.QUESTION_MESSAGE, null, options, null);
@@ -285,10 +293,10 @@ public class DrawActions {
                     
                     } else if (option == JOptionPane.OK_OPTION) {
                     
-                    a = aColourModel.getNumber().intValue();
-                    r = rColourModel.getNumber().intValue();
-                    g = gColourModel.getNumber().intValue();
-                    b = bColourModel.getNumber().intValue();
+                         a = sliders[0].getValue();
+                         r = sliders[1].getValue();
+                         g = sliders[2].getValue();
+                         b = sliders[3].getValue();
                     
                     }
 
@@ -401,7 +409,7 @@ public class DrawActions {
                     x0 = (int) (e.getX() / scale);
                     y0 = (int) (e.getY() / scale);
                     
-                    panel.draw.getDrawn().clear();
+                    panel.draw.resetDrawn();
                 }
             }
 
@@ -427,6 +435,12 @@ public class DrawActions {
                     panel.draw.setRectangle(r);
 
                     if(panel.draw.getShape().equals("Pencil")){
+                        int width = panel.image.getCurrentImage().getWidth();
+                        int height = panel.image.getCurrentImage().getHeight();
+                        if(x1<0)x1=0;
+                        if(y1<0)y1=0;
+                        if(x1>width)x1=width;
+                        if(y1>height)y1=height;
                         Point p = new Point(x1,y1);
                         panel.draw.addPoint(p);
                     }
@@ -441,7 +455,6 @@ public class DrawActions {
                     panel.getImage().apply(new Draw2(panel.draw.getRectangle(), panel.draw.getColour(),
                             panel.draw.getShape(), panel.draw.getFill(), panel.draw.getLine(), panel.draw.getDrawn()));
                             
-                    panel.draw.getDrawn().clear();
                     panel.draw.setRectangle(null);
                     panel.repaint();
                     panel.getParent().revalidate();

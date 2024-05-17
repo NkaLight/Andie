@@ -4,6 +4,9 @@ import java.awt.event.ActionEvent;
 
 import java.util.*;
 import javax.swing.*;
+
+import cosc202.andie.ColourActions.ColorChannelCycleAction;
+
 import java.awt.*;
 
 public class ToolbarActions{
@@ -12,9 +15,11 @@ public class ToolbarActions{
 
     // public createToolbarButton(){
 
-    //     JButton toolbarButton = new JButton("Toolbar");
+    // JButton toolbarButton = new JButton("Toolbar");
 
     // }
+    public ArrayList<Action> actions;// = new ArrayList<Actions>();
+    //ArrayList<JButton> buttons = new ArrayList<>();
 
 protected ArrayList actions = new ArrayList<>();
 
@@ -102,42 +107,41 @@ protected ArrayList actions = new ArrayList<>();
 
     // }
 
+    // JButton quickRotateLeft = new JButton(t.new FlipAction(lan.getString("flip"), null, lan.getString("flip_desc"), null));
 
-
-        /**
+    /**
      * <p>
      * Action when click Toolbar Menu Button
      * </p>
      */
     // public class ToolbarAction extends ImageAction{
-    //     /**
-    //      * <p>
-    //      * 
-    //      * </p>
-    //      * 
-    //      * @param name The name of the action (ignored if null).
-    //      * @param icon An icon to use to represent the action (ignored if null).
-    //      * @param desc A brief description of the action  (ignored if null).
-    //      * @param mnemonic A mnemonic key to use as a shortcut  (ignored if null).
-    //      */
-    //     ToolbarAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+    // /**
+    // * <p>
+    // *
+    // * </p>
+    // *
+    // * @param name The name of the action (ignored if null).
+    // * @param icon An icon to use to represent the action (ignored if null).
+    // * @param desc A brief description of the action (ignored if null).
+    // * @param mnemonic A mnemonic key to use as a shortcut (ignored if null).
+    // */
+    // ToolbarAction(String name, ImageIcon icon, String desc, Integer mnemonic){
 
-    //         super(name, icon, desc, mnemonic);
-    //         putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, 3));
+    // super(name, icon, desc, mnemonic);
+    // putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, 3));
 
-    //     }
-        
-        /**
-         * <p>
-         * 
-         * </p>
-         */
-        // public void actionPerformed(ActionEvent e){
+    // }
 
-        //     JMenuBar toolbarMenuBar = new JMenuBar();
-        //     Andie.createAndShowGUI.frame.add(toolbaMenuBar);
+    /**
+     * <p>
+     * 
+     * </p>
+     */
+    // public void actionPerformed(ActionEvent e){
 
-        // }
+    // JMenuBar toolbarMenuBar = new JMenuBar();
+    // Andie.createAndShowGUI.frame.add(toolbaMenuBar);
+
+    // }
 
 }
-    
