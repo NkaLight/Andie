@@ -410,7 +410,6 @@ public class DrawActions {
                         panel.draw.setLine(false);
                     }
                     panel.draw.setRectangle(r);
-                    System.out.println(panel.draw.getShape());
 
                     if(panel.draw.getShape().equals("Pencil")){
                         int width = panel.image.getCurrentImage().getWidth();
@@ -418,7 +417,7 @@ public class DrawActions {
                         if(x1<0)x1=0;
                         if(y1<0)y1=0;
                         if(x1>width)x1=width;
-                        if(y1>width)y1=height;
+                        if(y1>height)y1=height;
                         Point p = new Point(x1,y1);
                         panel.draw.addPoint(p);
                     }

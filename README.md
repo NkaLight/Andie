@@ -29,7 +29,11 @@ The main use of this program is to give you the ability to non-destructively edi
 ### <br>5. Language:
  - Please include buttons and high-level description of what each button does here. 
 ### <br>6. Transformations:
- - Please include buttons and high-level description of what each button does here. 
+   - Transformations include Resize, Rotate, Flip and Crop. By default these will apply to the entire image unless a subimage is selected via the selection tool.
+   - Resize
+      - Default, for a given scalefactor, rescales the entire image to a new specified width and height.
+      - Selection, scales from top left corner
+   - Rotation
 ### <br>7. Draw:
  - Please provide a high-level description of what this feature does here.
 ### <br>8. Select:
