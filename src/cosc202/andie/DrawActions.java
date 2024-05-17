@@ -37,7 +37,8 @@ public class DrawActions {
     public JMenu createJMenu() {
         JMenu colours = new JMenu(lan.getString("colours"));
         ButtonGroup c = new ButtonGroup();
-        /** Check with group to see if a shorcut for this is even wanted/needed **/
+
+        /** Colour selection related menu items **/
         JRadioButtonMenuItem red = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("red"), null,
                 lan.getString("red"), Integer.valueOf(KeyEvent.VK_R), Color.red));
         JRadioButtonMenuItem green = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("green"), null,
@@ -56,6 +57,8 @@ public class DrawActions {
                 lan.getString("white"), Integer.valueOf(KeyEvent.VK_W), Color.white));
         JRadioButtonMenuItem custom = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("custom"), null,
                 lan.getString("custom_desc"), Integer.valueOf(KeyEvent.VK_C), null));
+        
+        /** perhaps do a for loop to tidy this **/
         c.add(red);
         c.add(green);
         c.add(blue);
@@ -75,6 +78,7 @@ public class DrawActions {
         colours.add(white);
         colours.add(custom);
 
+        /** Shape-drawing related menu items **/
         JMenu shapes = new JMenu(lan.getString("shapes"));
         ButtonGroup s = new ButtonGroup();
         JRadioButtonMenuItem rect = new JRadioButtonMenuItem(
@@ -93,10 +97,13 @@ public class DrawActions {
         shapes.add(oval);
         shapes.add(line);
         shapes.add(pencil);
+
+        /** Filled-drawing related menu item **/
         JCheckBoxMenuItem fill = new JCheckBoxMenuItem(
                 new DrawFillAction(lan.getString("fill"), null, lan.getString("fill"), null));
         shapes.add(fill);
 
+         /** Draw menu button, and subsequent menu items **/
         JMenu drawMenu = new JMenu(lan.getString("draw"));
         drawMenu.add(new JCheckBoxMenuItem(new DrawAction(lan.getString("draw_on"), null, lan.getString("draw_on"),
                 Integer.valueOf(KeyEvent.VK_D))));
@@ -104,6 +111,7 @@ public class DrawActions {
         drawMenu.add(shapes);
 
         return drawMenu;
+
     }
 
     /**
@@ -190,15 +198,20 @@ public class DrawActions {
                 int r = 255;
                 int g = 255;
                 int b = 255;
-                
+
+                /** Declaring all spinners and their corresponding default value, min and max values, and the increment size **/
                 SpinnerNumberModel aColourModel = new SpinnerNumberModel(255, 0, 255, 1);
                 SpinnerNumberModel rColourModel = new SpinnerNumberModel(255, 0, 255, 1);
                 SpinnerNumberModel gColourModel = new SpinnerNumberModel(255, 0, 255, 1);
                 SpinnerNumberModel bColourModel = new SpinnerNumberModel(255, 0, 255, 1);
+
+                /** Creation of all Spinner objects for the custom colour selection **/
                 JSpinner aSpinner = new JSpinner(aColourModel);
                 JSpinner rSpinner = new JSpinner(rColourModel);
                 JSpinner gSpinner = new JSpinner(gColourModel);
                 JSpinner bSpinner = new JSpinner(bColourModel);
+
+                /** Labels for each spinner in the appropriate language format **/
                 JLabel aLabel = new JLabel(lan.getString("choose") + " Alpha:");
                 JLabel rLabel = new JLabel(lan.getString("choose") + " " +
                 lan.getString("red") + ":");
@@ -206,6 +219,8 @@ public class DrawActions {
                 lan.getString("green") + ":");
                 JLabel bLabel = new JLabel(lan.getString("choose") + " " +
                 lan.getString("blue") + ":");
+
+                /** Creation of the custom colour choice pop up, and its formatting/aesthetics **/
                 JLabel colourLabel = new JLabel(lan.getString("colour_preview") + ":");
                 JPanel colourPanel = new JPanel();
                 JLabel label1 = new JLabel(".");

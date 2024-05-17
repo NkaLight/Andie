@@ -7,7 +7,7 @@ import javax.swing.JOptionPane;
 public class ErrorHandling{
 
 /*********************************************************************/
-/**                        badSaveTypeError method                      **/
+/**                        badSaveTypeError method                  **/
 /*********************************************************************/ 
     /**<p>
      * Method for catching runtime errors where a user attempts to save 

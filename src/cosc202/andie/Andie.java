@@ -85,9 +85,11 @@ public class Andie {
         imagePanel = new ImagePanel();
         ImageAction.setTarget(imagePanel);
         JScrollPane scrollPane = new JScrollPane(imagePanel);
+        ToolbarActions toolbarActions = new ToolbarActions();
         frame.add(scrollPane, BorderLayout.CENTER);
+        imagePanel.add(toolbarActions.createJToolBar());
 
-        // Add in menus for various types of action the user may perform.
+        // Add in menu and toolbar for various types of action the user may perform.
         JMenuBar menuBar = new JMenuBar();
 
         // File menus are pretty standard, so things that usually go in File menus go here.
@@ -119,8 +121,6 @@ public class Andie {
         menuBar.add(transActions.createJMenu());
 
         //Toolbar Actions: any of the listed actions that are frequently used.
-        //ToolbarActions toolbarActions = new ToolbarActions();
-        //frame.add(toolbarActions.createJToolBar());
 
         //Adds drawing panel to menubar
         DrawActions drawActions = new DrawActions();

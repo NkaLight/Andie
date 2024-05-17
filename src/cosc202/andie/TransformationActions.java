@@ -81,7 +81,12 @@ public class TransformationActions{
         ResizeAction(String name, ImageIcon icon, String desc, Integer mnemonic){
 
             super(name, icon, desc, mnemonic);
-            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
+            if(mnemonic != null){
+
+                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
+            }
 
         }
         
@@ -153,7 +158,12 @@ public class TransformationActions{
         RotateAction(String name, ImageIcon icon, String desc, Integer mnemonic){
 
             super(name, icon, desc, mnemonic);
-            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+            
+            if(mnemonic != null){
+
+                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+                
+            }
 
         }
         
@@ -228,7 +238,12 @@ public class TransformationActions{
         FlipAction(String name, ImageIcon icon, String desc, Integer mnemonic){
 
             super(name, icon, desc, mnemonic);
-            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
+            if(mnemonic != null){
+
+                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+                
+            }
 
         }
         
@@ -278,7 +293,12 @@ public class TransformationActions{
         CropAction(String name, ImageIcon icon, String desc, Integer mnemonic){
 
             super(name, icon, desc, mnemonic);
-            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, 3));
+
+            if(mnemonic != null){
+
+                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+                
+            }
 
         }
 
