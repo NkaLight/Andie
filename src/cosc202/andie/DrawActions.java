@@ -386,7 +386,7 @@ public class DrawActions {
                     x0 = (int) (e.getX() / scale);
                     y0 = (int) (e.getY() / scale);
                     
-                    panel.draw.getDrawn().clear();
+                    panel.draw.resetDrawn();
                 }
             }
 
@@ -412,6 +412,12 @@ public class DrawActions {
                     panel.draw.setRectangle(r);
 
                     if(panel.draw.getShape().equals("Pencil")){
+                        int width = panel.image.getCurrentImage().getWidth();
+                        int height = panel.image.getCurrentImage().getHeight();
+                        if(x1<0)x1=0;
+                        if(y1<0)y1=0;
+                        if(x1>width)x1=width;
+                        if(y1>width)y1=height;
                         Point p = new Point(x1,y1);
                         panel.draw.addPoint(p);
                     }
@@ -426,7 +432,6 @@ public class DrawActions {
                     panel.getImage().apply(new Draw2(panel.draw.getRectangle(), panel.draw.getColour(),
                             panel.draw.getShape(), panel.draw.getFill(), panel.draw.getLine(), panel.draw.getDrawn()));
                             
-                    panel.draw.getDrawn().clear();
                     panel.draw.setRectangle(null);
                     panel.repaint();
                     panel.getParent().revalidate();
