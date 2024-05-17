@@ -27,9 +27,14 @@ The main use of this program is to give you the ability to non-destructively edi
 ### <br>4. Colour:
 -  Please include buttons and a high-level description of the Color buttons here.
 ### <br>5. Language:
+ - Please include buttons and high-level description of what each button does here. 
 ### <br>6. Transformations:
  - Please include buttons and high-level description of what each button does here. 
-### <br>7. Select:
+### <br>7. Draw:
+ - Please provide a high-level description of what this feature does here.
+### <br>8. Select:
+ - Please provide a high-level description of what this feature does here.
+ ### <br>8. Macros:
  - Please provide a high-level description of what this feature does here.
 
 
