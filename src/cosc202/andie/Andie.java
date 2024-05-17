@@ -8,6 +8,9 @@ import java.util.ResourceBundle;
 
 import javax.imageio.ImageIO;
 import javax.swing.event.ChangeListener;
+
+import cosc202.andie.ToolbarActions.ToolbarButtonAction;
+
 import javax.swing.*;
 import javax.swing.event.ChangeEvent;
 
@@ -87,7 +90,10 @@ public class Andie {
         ToolbarActions toolbarActions = new ToolbarActions();
         JScrollPane scrollPane = new JScrollPane(imagePanel);
         frame.add(scrollPane, BorderLayout.CENTER);
-        imagePanel.add(toolbarActions.createJToolBar());
+        JToolBar toolbar = toolbarActions.createJToolBar();
+        toolbar.setVisible(false);
+        imagePanel.add(toolbar);
+        
 
         // Add in menu and toolbar for various types of action the user may perform.
         JMenuBar menuBar = new JMenuBar();
@@ -122,6 +128,8 @@ public class Andie {
         menuBar.add(transActions.createJMenu());
 
         //Toolbar Actions: any of the listed actions that are frequently used.
+        ToolbarActions toolbarButtonAction = new ToolbarActions();
+        menuBar.add(toolbarActions.createToolbarButton());
 
         //Adds drawing panel to menubar
         DrawActions drawActions = new DrawActions();
