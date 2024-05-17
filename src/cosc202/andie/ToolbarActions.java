@@ -136,13 +136,18 @@ public class ToolbarActions{
       /** If the toolbar is visible **/
       if(toolbar.isVisible()){
 
+      /** On press of the toolbar button when the toolbar is visible, 
+        * the toolbar will become invisible, and the text for the toolbar 
+        * label will change accordingly. **/
         putValue(NAME, "Show Toolbar");
         toolbar.setVisible(false);
 
       }
 
       else{
-
+      /** On press of the toolbar button when the toolbar is invisible, 
+        * the toolbar will become visible, and the text for the toolbar 
+        * label will change accordingly. **/
         putValue(NAME, "Hide Toolbar");
         toolbar.setVisible(true);
 
