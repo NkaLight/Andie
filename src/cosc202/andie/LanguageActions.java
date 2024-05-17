@@ -64,9 +64,9 @@ public class LanguageActions {
                      * setLanguage(String preferredLanguage) method.
                       </p>
                     */
-                    Andie.getLanguage().setLanguage(language);
-                    //close the program 
-                    System.exit(0);
+                    boolean lanChanged = Andie.getLanguage().setLanguage(language);
+                    //Close the program if the language is changed succesfully.
+                    if(lanChanged) System.exit(0);
                 }
             });
             langMenu.add(item);
