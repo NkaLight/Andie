@@ -222,6 +222,9 @@ public class ImagePanel extends JPanel {
         public void addPoint(Point a){
             drawn.add(a);
         }
+        public void resetDrawn(){
+            this.drawn = new ArrayList<Point>();
+        }
 
         public void setRectangle(Rectangle rectangle){
             this.rectangle=rectangle;

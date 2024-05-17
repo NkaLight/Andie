@@ -39,23 +39,23 @@ public class DrawActions {
         ButtonGroup c = new ButtonGroup();
         /** Check with group to see if a shorcut for this is even wanted/needed **/
         JRadioButtonMenuItem red = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("red"), null,
-                lan.getString("red"), Integer.valueOf(KeyEvent.VK_R), Color.red));
+                lan.getString("red"), Integer.valueOf(KeyEvent.VK_1), Color.red));
         JRadioButtonMenuItem green = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("green"), null,
-                lan.getString("green"), Integer.valueOf(KeyEvent.VK_G), Color.green));
+                lan.getString("green"), Integer.valueOf(KeyEvent.VK_2), Color.green));
         JRadioButtonMenuItem blue = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("blue"), null,
-                lan.getString("blue"), Integer.valueOf(KeyEvent.VK_B), Color.blue));
+                lan.getString("blue"), Integer.valueOf(KeyEvent.VK_3), Color.blue));
         JRadioButtonMenuItem yellow = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("yellow"), null,
-                lan.getString("yellow"), Integer.valueOf(KeyEvent.VK_Y), Color.yellow));
+                lan.getString("yellow"), Integer.valueOf(KeyEvent.VK_4), Color.yellow));
         JRadioButtonMenuItem magenta = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("magenta"), null,
-                lan.getString("magenta"), Integer.valueOf(KeyEvent.VK_M), Color.magenta));
+                lan.getString("magenta"), Integer.valueOf(KeyEvent.VK_5), Color.magenta));
         JRadioButtonMenuItem orange = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("orange"), null,
-                lan.getString("orange"), Integer.valueOf(KeyEvent.VK_O), Color.orange));
+                lan.getString("orange"), Integer.valueOf(KeyEvent.VK_6), Color.orange));
         JRadioButtonMenuItem black = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("black"), null,
-                lan.getString("black"), Integer.valueOf(KeyEvent.VK_L), Color.black));
+                lan.getString("black"), Integer.valueOf(KeyEvent.VK_7), Color.black));
         JRadioButtonMenuItem white = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("white"), null,
-                lan.getString("white"), Integer.valueOf(KeyEvent.VK_W), Color.white));
+                lan.getString("white"), Integer.valueOf(KeyEvent.VK_8), Color.white));
         JRadioButtonMenuItem custom = new JRadioButtonMenuItem(new DrawColourAction(lan.getString("custom"), null,
-                lan.getString("custom_desc"), Integer.valueOf(KeyEvent.VK_C), null));
+                lan.getString("custom_desc"), Integer.valueOf(KeyEvent.VK_9), null));
         c.add(red);
         c.add(green);
         c.add(blue);
@@ -84,7 +84,7 @@ public class DrawActions {
         JRadioButtonMenuItem line = new JRadioButtonMenuItem(
                 new DrawShapeAction(lan.getString("line"), null, lan.getString("line"), null, "Line"));
         JRadioButtonMenuItem pencil = new JRadioButtonMenuItem(
-                new DrawShapeAction(lan.getString("pencil"), null, lan.getString("pencil"), null, lan.getString("pencil")));
+                new DrawShapeAction(lan.getString("pencil"), null, lan.getString("pencil"), null, "Pencil"));
         s.add(rect);
         s.add(oval);
         s.add(line);
@@ -380,7 +380,7 @@ public class DrawActions {
                     x0 = (int) (e.getX() / scale);
                     y0 = (int) (e.getY() / scale);
                     
-                    panel.draw.getDrawn().clear();
+                    panel.draw.resetDrawn();
                 }
             }
 
@@ -405,7 +405,13 @@ public class DrawActions {
                     }
                     panel.draw.setRectangle(r);
 
-                    if(panel.draw.getShape().equals(lan.getString("pencil"))){
+                    if(panel.draw.getShape().equals("Pencil")){
+                        int width = panel.image.getCurrentImage().getWidth();
+                        int height = panel.image.getCurrentImage().getHeight();
+                        if(x1<0)x1=0;
+                        if(y1<0)y1=0;
+                        if(x1>width)x1=width;
+                        if(y1>height)y1=height;
                         Point p = new Point(x1,y1);
                         panel.draw.addPoint(p);
                     }
@@ -420,7 +426,6 @@ public class DrawActions {
                     panel.getImage().apply(new Draw2(panel.draw.getRectangle(), panel.draw.getColour(),
                             panel.draw.getShape(), panel.draw.getFill(), panel.draw.getLine(), panel.draw.getDrawn()));
                             
-                    panel.draw.getDrawn().clear();
                     panel.draw.setRectangle(null);
                     panel.repaint();
                     panel.getParent().revalidate();
