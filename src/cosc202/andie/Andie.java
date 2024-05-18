@@ -94,7 +94,7 @@ public class Andie {
         frame.add(scrollPane, BorderLayout.CENTER);
         JToolBar toolbar = toolbarActions.createJToolBar();
         toolbar.setVisible(false);
-        imagePanel.add(toolbar);
+        frame.add(toolbar, BorderLayout.NORTH);
         
 
         // Add in menu and toolbar for various types of action the user may perform.
