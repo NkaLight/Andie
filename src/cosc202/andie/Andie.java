@@ -40,6 +40,10 @@ public class Andie {
 
     /**Declare and intialise the ResourceBundle lan so it is accessible from other classes. */
     public static ResourceBundle lan = language.getLanBundle();
+
+    /**The imagePanel where the image will be displayed while the user is editing it*/
+    public static ImagePanel imagePanel;
+
     /**
      * <p>
      * Made the JFrame frame accessible throught this class, for the functionality of the createPopupPanel so 
@@ -48,8 +52,6 @@ public class Andie {
      * */
     private static JFrame frame;
 
-    /**The imagePanel where the image will be displayed while the user is editing it*/
-    public static ImagePanel imagePanel;
 
     /**
      * 
@@ -147,6 +149,7 @@ public class Andie {
         frame.pack();
         frame.setSize(new Dimension(500, 600));
         frame.setVisible(true);
+        frame.setLocationRelativeTo(null);
     }
     /**
      * <p>
@@ -164,8 +167,9 @@ public class Andie {
     public static void createPopupPanel(String title, String message, String category){
         /**
          * <p>
-         * Dynamically insert optionType based on the string category, and also the button text based on the language
+         * Dynamically insert optionType based on the string category, and also the button text based on the language.
          * </p>
+         * @return JPanel which will be used 
          */
         switch (category) {
             case "information":

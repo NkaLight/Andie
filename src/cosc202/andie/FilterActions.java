@@ -113,7 +113,7 @@ public class FilterActions {
             Object[] options = {lan.getString("ok"), lan.getString("cancel")};
             int option = JOptionPane.showOptionDialog(null, radiusSpinner, lan.getString("mean_filter_title"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
             // Check the return value from the dialog boxes.
-            if (option == JOptionPane.CANCEL_OPTION) {
+            if (option == JOptionPane.CANCEL_OPTION || option == -1) {
 
                 return;
                 

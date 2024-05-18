@@ -265,7 +265,6 @@ public class TransformationActions{
             Object[] options = {lan.getString("flip_hori"), lan.getString("flip_vert"), lan.getString("cancel")};
             int n = JOptionPane.showOptionDialog(null, null, lan.getString("select"),JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[2]);
 
-            System.out.println(n);
             if (n == JOptionPane.CANCEL_OPTION || n == -1) {
                 return;
             } else if (n == JOptionPane.YES_OPTION) {
