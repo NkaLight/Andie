@@ -48,6 +48,11 @@ public class Language {
             Andie.createPopupPanel(bundle.getString("alert") + "!", bundle.getString("setLanMessageErr") , "information");
             return false;
         }
+        //If the image has been edited pop up an alert the user that their Edited image may be lost.
+        if(Andie.imagePanel.image.hasChanged()){
+            int n = Andie.createPopupPanel(bundle.getString("alert") + "!", bundle.getString("setLanMessageOptionDialog"), "option");
+            if(n == 1 || n == -1) return false;
+        }
         //Setting the language preferences based on String language
         
         try{

@@ -175,7 +175,7 @@ public class Andie {
      * @param message 
      * @param category 
     */
-    public static void createPopupPanel(String title, String message, String category){
+    public static int createPopupPanel(String title, String message, String category){
         /**
          * <p>
          * Dynamically insert optionType based on the string category, and also the button text based on the language.
@@ -184,17 +184,21 @@ public class Andie {
          */
         switch (category) {
             case "information":
-                JOptionPane.showOptionDialog(frame, message, title, JOptionPane.DEFAULT_OPTION, 
+                return JOptionPane.showOptionDialog(frame, message, title, JOptionPane.DEFAULT_OPTION, 
                                             JOptionPane.INFORMATION_MESSAGE, null,
                                             new Object[]{lan.getString("ok")}, null);
-                
-                break;
+                                            
             case "error":
-            JOptionPane.showOptionDialog(frame, message, title, JOptionPane.DEFAULT_OPTION, 
+            return JOptionPane.showOptionDialog(frame, message, title, JOptionPane.DEFAULT_OPTION, 
                 JOptionPane.WARNING_MESSAGE, null,
                 new Object[]{lan.getString("ok")}, null); 
             default:
-                break;
+            
+
+            case "option":
+                return JOptionPane.showOptionDialog(frame, message, title, JOptionPane.OK_CANCEL_OPTION, 
+                JOptionPane.WARNING_MESSAGE, null,
+                new Object[]{lan.getString("ok"), lan.getString("cancel")}, null);
         }
     }
     /**

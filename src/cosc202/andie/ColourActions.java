@@ -263,7 +263,7 @@ public class ColourActions {
             Object[] options = {lan.getString("ok"), lan.getString("cancel")};
             //String[] directions = {"r->g->b->r","r<-g<-b<-r","Swap green and blue","Swap red and green","Swap red and blue", lan.getString("cancel")};
             int option = JOptionPane.showOptionDialog(null, choosers, lan.getString("height_and_width_title"), JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, null);
-            if (option == 1) {
+            if (option == 1 || option == -1) {
                 return;
             }
             int chosenHeight = height.getNumber().intValue();
