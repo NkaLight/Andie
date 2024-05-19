@@ -6,13 +6,11 @@ import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
-import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.ImageIcon;
 import javax.swing.JFileChooser;
 import javax.swing.JMenu;
 import javax.swing.JMenuItem;
-import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
@@ -72,7 +70,7 @@ public class MacrosActions {
      * @return The File menu UI element.
      */
     public JMenu createMenu() {
-        JMenu fileMenu = new JMenu("Macros"/* lan.getString("macros") */);
+        JMenu fileMenu = new JMenu(lan.getString("macros"));
 
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));
@@ -121,7 +119,7 @@ public class MacrosActions {
             JFileChooser fileChooser = new JFileChooser();
             FileNameExtensionFilter opsFilter = new FileNameExtensionFilter("OPS image operations files", "ops");
             fileChooser.setFileFilter(opsFilter);
-            fileChooser.setDialogTitle("Apply Macros"/* lan.getString("open") */); // found this method at
+            fileChooser.setDialogTitle(lan.getString("open")); // found this method at
                                                                                    // https://docs.oracle.com/javase%2F7%2Fdocs%2Fapi%2F%2F/javax/swing/JFileChooser.html#showOpenDialog(java.awt.Component)
             int result = fileChooser.showOpenDialog(target);
             // See if you can make it say Apply Macros on the button
@@ -222,11 +220,11 @@ public class MacrosActions {
         public void actionPerformed(ActionEvent e) {
             active = !active;
             if (active) {//If you want to, one can try and add play/pause icons to these things.
-                putValue(NAME, "Stop Recording");
+                putValue(NAME, lan.getString("stop_recording"));
                 //Figure out how to dynamically change name <- Done!
                 
             } else{
-                putValue(NAME, "Resume Recoding");
+                putValue(NAME, lan.getString("resume_recording"));
             }
             target.getImage().startStopMacros();
         }
@@ -252,7 +250,7 @@ public class MacrosActions {
 
         public void actionPerformed(ActionEvent e) {
             if (!active) {
-                startStop.putValue(NAME, "Start Recording");
+                startStop.putValue(NAME, lan.getString("start_recording"));
                 //If recording is stopped then cleared, no "Resuming", you're starting anew.
             } else{
                 //If recording while clearing, bring up a warning

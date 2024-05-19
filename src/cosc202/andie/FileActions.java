@@ -490,9 +490,7 @@ public class FileActions {
                             ErrorHandling.badSaveTypeError();
         
                         }
-        
                     }
-        
                 }
                 
                 /* If the user presses no (doesn't want to save) */
