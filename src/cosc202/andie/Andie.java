@@ -99,6 +99,8 @@ public class Andie {
         toolbar.setVisible(false);
         frame.add(toolbar, BorderLayout.PAGE_START);
         // frame.add(toolbar, BorderLayout.LINE_START);
+        frame.add(toolbar, BorderLayout.NORTH);
+        
 
         // Add in menu and toolbar for various types of action the user may perform.
         JMenuBar menuBar = new JMenuBar();
