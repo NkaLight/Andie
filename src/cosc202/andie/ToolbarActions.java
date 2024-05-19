@@ -82,24 +82,25 @@ public class ToolbarActions{
     /** View actions that are used most often **/
     ViewActions v = new ViewActions();
 
-    actions.add(v.new ZoomInAction(lan.getString("zoom_in"), null, lan.getString("zoom_in"), null));
-    actions.add(v.new ZoomOutAction(lan.getString("zoom_out"), null, lan.getString("zoom_out"), null));
+    actions.add(v.new ZoomInAction(null, createButtonIcon("Zoom_In_Icon.png"), lan.getString("zoom_in"), null));
+    actions.add(v.new ZoomOutAction(null, createButtonIcon("Zoom_Out_Icon.png"), lan.getString("zoom_out"), null));
 
     /** Colour actions that are used most often **/
     ColourActions c = new ColourActions();
 
-    actions.add(c.new BrightnessAdjustmentAction(lan.getString("brightness_adjustment"), null, lan.getString("brightness_adjustment_desc"), null));
-    actions.add(c.new ContrastAdjustmentAction(lan.getString("contrast_adjustment"), null,lan.getString("contrast_adjustment_desc"), null));
+    actions.add(c.new BrightnessAdjustmentAction(null, createButtonIcon("Brightness_Icon.png"), lan.getString("brightness_adjustment_desc"), null));
+    actions.add(c.new ContrastAdjustmentAction(null, createButtonIcon("Contrast_Icon.png"), lan.getString("contrast_adjustment_desc"), null));
 
     /** Transformation actions that are used most often **/
     TransformationActions t = new TransformationActions();
 
-    actions.add(t.new FlipAction(lan.getString("flip"), null, lan.getString("flip_desc"), null));
+    actions.add(t.new FlipAction(lan.getString("flip_hori"), null, null, null));
+    actions.add(t.new FlipAction(lan.getString("flip_vert"), null, null, null));
     actions.add(t.new RotateAction(lan.getString("rotate_90_l"), null, lan.getString("flip_desc"), null));
     actions.add(t.new RotateAction(lan.getString("rotate_90_r"), null, lan.getString("flip_desc"), null));
 
     // /** Draw actions that are used most often **/
-    // DrawActions d = new DrawActions();
+    DrawActions d = new DrawActions();
     // /** Draw shape selection toolbar items **/
     // actions.add(d.new DrawShapeAction(lan.getString("rectangle"), null, lan.getString("rectangle"), null, "Rectangle"));
     // actions.add(d.new DrawShapeAction(lan.getString("oval"), null, lan.getString("oval"), null, "Oval"));
@@ -110,13 +111,13 @@ public class ToolbarActions{
     // /** Fill drawing selection toolbar item **/
     // actions.add(d.new DrawFillAction(lan.getString("fill"), null, lan.getString("fill"), null));
 
-    // /** Draw colour selection toolbar items **/
-    // actions.add(d.new DrawColourAction(lan.getString("rotate_90_r"), null, lan.getString("flip_desc"), null));
+    /** Draw colour selection toolbar items **/
+    actions.add(d.new DrawColourAction(null, createButtonIcon("Color_Wheel_Icon.png"), lan.getString("custom_desc"), null, null));
 
     /** Selection area actions that are used most often **/
     SelectionActions s = new SelectionActions();
 
-    actions.add(s.new SelectAction(lan.getString("select"), null, lan.getString("select_desc"), null));
+    actions.add(s.new SelectAction(null, createButtonIcon("Select_Icon.png"), lan.getString("select_desc"), null));
 
   /** For every action added to the Arraylist of actions for the toolbar **/
     for(Action a:actions){

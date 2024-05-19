@@ -164,7 +164,8 @@ public class DrawActions {
      */
     public class DrawColourAction extends ImageAction {
         private Color colour;
-        private String name;
+        // private String name;
+        private String desc;
 
         /**
          * <p>
@@ -180,8 +181,13 @@ public class DrawActions {
         DrawColourAction(String name, ImageIcon icon, String desc, Integer mnemonic, Color colour) {
             super(name, icon, desc, mnemonic);
             this.colour = colour;
-            this.name = name;
-            putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, 3));
+            this.desc = desc;
+            if(mnemonic != null){
+
+                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, 3));
+
+            }
+            
         }
 
         /**
@@ -192,7 +198,7 @@ public class DrawActions {
          */
         public void actionPerformed(ActionEvent e) {
 
-            if (name.equals(lan.getString("choose") + " " +lan.getString("colour"))) {
+            if (desc.equals(lan.getString("custom_desc"))) {
                 // This wasn't used for lack of Maori Support.
                 /*JColorChooser colorPicker = new JColorChooser();
                 colour = JColorChooser.showDialog(colorPicker, "Pick Custom Color", Color.white);
