@@ -4,6 +4,7 @@ import java.awt.event.*;
 import java.util.*;
 import javax.swing.*;
 import java.awt.*;
+import javax.imageio.*;
 
 
 
@@ -21,7 +22,7 @@ public class ToolbarActions{
 
   public ToolbarActions(){
 
-    toolbarAction = new ToolbarButtonAction("Show Toolbar", null, "Open Toolbar", Integer.valueOf(KeyEvent.VK_T));
+    toolbarAction = new ToolbarButtonAction("Show Toolbar", null, "Toggle Toolbar", Integer.valueOf(KeyEvent.VK_T));
 
   }
 
@@ -34,6 +35,28 @@ public class ToolbarActions{
 
   }
 
+  public ImageIcon createButtonIcon(String imageName){
+
+    ImageIcon imageIcon = null;
+
+    try {
+
+      Image image = ImageIO.read(Andie.class.getClassLoader().getResource(imageName));
+      imageIcon = new ImageIcon(image);
+      return imageIcon;
+
+    } 
+  
+    catch (Exception ex) {
+
+      /** If the image is corrupted or doesn't exist in the assets of the program **/
+      ex.printStackTrace();
+      return imageIcon;
+
+    }
+
+  }
+
   public JToolBar createJToolBar(){
 
     toolbar = new JToolBar("Useful Tools");
@@ -43,17 +66,18 @@ public class ToolbarActions{
     Insets toolbarInsets = new Insets(10, 20, 10, 20);
     toolbar.setMargin(toolbarInsets);
     toolbar.setOrientation(SwingConstants.HORIZONTAL);
+    //toolbar.setOrientation(SwingConstants.VERTICAL);
 
     /** File actions that are used most often **/
     FileActions f = new FileActions();
-
-    actions.add(f.new FileSaveAction(lan.getString("save"), null, lan.getString("save_desc"), null));
+    
+    actions.add(f.new FileSaveAction(null, createButtonIcon("Save_Icon.png"), lan.getString("save_desc"), null));
 
     /** Edit actions that are used most often **/
     EditActions e = new EditActions();
 
-    actions.add(e.new UndoAction(lan.getString("undo"), null, lan.getString("undo"), null));
-    actions.add(e.new RedoAction(lan.getString("redo"), null, lan.getString("redo"), null));
+    actions.add(e.new UndoAction(null, createButtonIcon("Undo_Icon.png"), lan.getString("undo"), null));
+    actions.add(e.new RedoAction(null, createButtonIcon("Redo_Icon.png"), lan.getString("redo"), null));
 
     /** View actions that are used most often **/
     ViewActions v = new ViewActions();
@@ -111,7 +135,7 @@ public class ToolbarActions{
   public class ToolbarButtonAction extends ImageAction{
   /**
   * <p>
-  *
+  * Creates an action for the toolbar button in the menu 
   * </p>
   *
   * @param name The name of the action (ignored if null).

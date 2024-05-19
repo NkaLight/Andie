@@ -1,7 +1,4 @@
 package cosc202.andie;
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.Image;
 import java.awt.*;
 import javax.swing.*;
 import java.util.ResourceBundle;
@@ -9,9 +6,6 @@ import java.util.ResourceBundle;
 import javax.imageio.ImageIO;
 import javax.swing.event.ChangeListener;
 
-import cosc202.andie.ToolbarActions.ToolbarButtonAction;
-
-import javax.swing.*;
 import javax.swing.event.ChangeEvent;
 
 /**
@@ -89,17 +83,29 @@ public class Andie {
         // The main content area is an ImagePanel
         imagePanel = new ImagePanel();
         ImageAction.setTarget(imagePanel);
-        ToolbarActions toolbarActions = new ToolbarActions();
         JScrollPane scrollPane = new JScrollPane(imagePanel);
         frame.add(scrollPane, BorderLayout.CENTER);
+
+        /** Colour theme for Panel and frame mucking around **/
+        // Color frameBackgroundColour = new Color(35, 35, 35, 255);
+        // Color frameBackgroundColour2 = new Color(35, 35, 35, 230);
+        // imagePanel.setBackground(frameBackgroundColour);
+        // imagePanel.setBorder(BorderFactory.createLineBorder(frameBackgroundColour2, 1, true));
+        // scrollPane.setBorder(BorderFactory.createLineBorder(frameBackgroundColour, 1, true));
+
+        /** Creates a toolbar, the action associated with toolbar, and adds it to the frame **/
+        ToolbarActions toolbarActions = new ToolbarActions();
         JToolBar toolbar = toolbarActions.createJToolBar();
         toolbar.setVisible(false);
-        imagePanel.add(toolbar);
-        
+        frame.add(toolbar, BorderLayout.PAGE_START);
+        // frame.add(toolbar, BorderLayout.LINE_START);
 
         // Add in menu and toolbar for various types of action the user may perform.
         JMenuBar menuBar = new JMenuBar();
-        //ToolbarActions toolbarActions = new ToolbarActions();
+
+        /** Change menubar colour **/
+        // menuBar.setBackground(frameBackgroundColour);
+        // menuBar.setBorder(BorderFactory.createLineBorder(frameBackgroundColour2, 3, true));
 
         // File menus are pretty standard, so things that usually go in File menus go here.
         FileActions fileActions = new FileActions();
@@ -132,6 +138,10 @@ public class Andie {
         //Toolbar Actions: any of the listed actions that are frequently used.
         menuBar.add(toolbarActions.createToolbarButton());
 
+        /** changing toolbar colours **/
+        // toolbar.setBackground(frameBackgroundColour);
+        // toolbar.setBorder(BorderFactory.createLineBorder(frameBackgroundColour, 1, true));
+
         //Adds drawing panel to menubar
         DrawActions drawActions = new DrawActions();
         menuBar.add(drawActions.createJMenu());
@@ -150,6 +160,7 @@ public class Andie {
         frame.setSize(new Dimension(500, 600));
         frame.setVisible(true);
         frame.setLocationRelativeTo(null);
+
     }
     /**
      * <p>
