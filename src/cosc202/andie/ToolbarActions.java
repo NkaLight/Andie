@@ -22,13 +22,13 @@ public class ToolbarActions{
 
   public ToolbarActions(){
 
-    toolbarAction = new ToolbarButtonAction("Show Toolbar", null, "Toggle Toolbar", Integer.valueOf(KeyEvent.VK_T));
+    toolbarAction = new ToolbarButtonAction(lan.getString("show_toolbar"), null, lan.getString("toolbar_btn_desc"), Integer.valueOf(KeyEvent.VK_T));
 
   }
 
   public JMenu createToolbarButton(){
     
-    JMenu toolbarButton = new JMenu("ToolBar");
+    JMenu toolbarButton = new JMenu(lan.getString("toolbar"));
     toolbarButton.add(new JMenuItem(toolbarAction));
  
     return toolbarButton;
@@ -164,7 +164,7 @@ public class ToolbarActions{
       /** On press of the toolbar button when the toolbar is visible, 
         * the toolbar will become invisible, and the text for the toolbar 
         * label will change accordingly. **/
-        putValue(NAME, "Show Toolbar");
+        putValue(NAME, lan.getString("show_toolbar"));
         toolbar.setVisible(false);
 
       }
@@ -173,7 +173,7 @@ public class ToolbarActions{
       /** On press of the toolbar button when the toolbar is invisible, 
         * the toolbar will become visible, and the text for the toolbar 
         * label will change accordingly. **/
-        putValue(NAME, "Hide Toolbar");
+        putValue(NAME, lan.getString("hide_toolbar"));
         toolbar.setVisible(true);
 
       }
