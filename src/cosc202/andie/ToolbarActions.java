@@ -65,7 +65,7 @@ public class ToolbarActions{
     // actions.add(d.new DrawShapeAction("pencil", null, "pencil", null, "Pencil"));
 
     // /** Fill drawing selection toolbar item **/
-    // actions.add(d.new DrawFillAction(lan.getString("fill"), null, lan.getString("fill"), null));
+    actions.add(d.new DrawFillAction(null, createButtonIcon("fill.png"), lan.getString("fill"), null));
 
     /** Draw colour selection toolbar items **/
     actions.add(d.new DrawColourAction(null, createButtonIcon("Color_Wheel_Icon.png"), lan.getString("custom_desc"), null, null));
