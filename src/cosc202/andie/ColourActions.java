@@ -47,7 +47,7 @@ public class ColourActions {
         actions.add(new ConvertToGreyAction(lan.getString("greyscale"), null, lan.getString("greyscale_description"), Integer.valueOf(KeyEvent.VK_G)));
         actions.add(new ImageInversionAction(lan.getString("image_inversion"), null, lan.getString("image_inversion_desc"), Integer.valueOf(KeyEvent.VK_I)));
         actions.add(new ColorChannelCycleAction(lan.getString("color_chanel_cycle"), null, lan.getString("color_chanel_cycle_desc"), Integer.valueOf(KeyEvent.VK_C)));
-        actions.add(new BlockAveragingAction(lan.getString("block_average"), null, lan.getString("block_average_desc"), null));
+        actions.add(new BlockAveragingAction(lan.getString("block_average"), null, lan.getString("block_average_desc"), Integer.valueOf(KeyEvent.VK_M)));
         actions.add(new BrightnessAdjustmentAction(lan.getString("brightness_adjustment"), null,lan.getString("brightness_adjustment_desc"), Integer.valueOf(KeyEvent.VK_B)));
         actions.add(new ContrastAdjustmentAction(lan.getString("contrast_adjustment"), null,lan.getString("contrast_adjustment_desc"),Integer.valueOf(KeyEvent.VK_R)));
         //toolbarActions.actions.add(new ConvertToGreyAction("qwertyuiop", null, lan.getString("greyscale_description"), null));
@@ -240,6 +240,11 @@ public class ColourActions {
          */
         BlockAveragingAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
+            if(mnemonic != null){
+
+                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
+            }
         }
 
         /**

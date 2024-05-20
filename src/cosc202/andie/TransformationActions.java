@@ -145,6 +145,7 @@ public class TransformationActions{
      * @see Rotate
      */
     public class RotateAction extends ImageAction{
+        private String name;
         /**
          * <p>
          * Create a new rotate action.
@@ -158,6 +159,7 @@ public class TransformationActions{
         RotateAction(String name, ImageIcon icon, String desc, Integer mnemonic){
 
             super(name, icon, desc, mnemonic);
+            this.name = name;
             
             if(mnemonic != null){
 
@@ -181,9 +183,14 @@ public class TransformationActions{
          */
         public void actionPerformed(ActionEvent e){
             Object[] options = {lan.getString("rotate_90_r"), lan.getString("rotate_90_l"), lan.getString("rotate_180"), lan.getString("cancel")};
-            int n = JOptionPane.showOptionDialog(null, null, lan.getString("select"), JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[3]);
-
-            System.out.println(options);
+            int n;
+            if (name.equals(lan.getString("rotate_90_l"))){
+                n = 1;
+            }else if (name.equals(lan.getString("rotate_90_r"))){
+                n = 0;
+            } else {
+                n = JOptionPane.showOptionDialog(null, null, lan.getString("select"), JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[3]);
+            }
             if (n == 3 || n == -1) {
                 return;
             }
@@ -192,22 +199,25 @@ public class TransformationActions{
 
             if(n==0||n==1){
                 Rectangle s = target.selected;
-                int d = (s.width-s.height)/2;
-                int x0=s.x+d;
-                int y0=s.y-d;
+                if (s == null){
+                }else {
+                    int d = (s.width-s.height)/2;
+                    int x0=s.x+d;
+                    int y0=s.y-d;
 
-                int W = target.image.getCurrentImage().getWidth();
-                int H = target.image.getCurrentImage().getHeight();
+                    int W = target.image.getCurrentImage().getWidth();
+                    int H = target.image.getCurrentImage().getHeight();
 
-                int w = s.height;
-                int h = s.width;
+                    int w = s.height;
+                    int h = s.width;
 
-                if(x0<0) x0=0;
-                if(y0<0) y0=0;
-                if(x0+s.height>W) w = W - x0;
-                if(y0+s.width>H) H = H - y0;
+                    if(x0<0) x0=0;
+                    if(y0<0) y0=0;
+                    if(x0+s.height>W) w = W - x0;
+                    if(y0+s.width>H) H = H - y0;
                 
-                target.selected = new Rectangle(x0,y0,w,h);
+                    target.selected = new Rectangle(x0,y0,w,h);
+                }
 
             }
 
@@ -226,6 +236,7 @@ public class TransformationActions{
      * @see Flip
      */
     public class FlipAction extends ImageAction{
+        private String name;
         /**
          * <p>
          * Create a new flip action.
@@ -239,6 +250,7 @@ public class TransformationActions{
         FlipAction(String name, ImageIcon icon, String desc, Integer mnemonic){
 
             super(name, icon, desc, mnemonic);
+            this.name = name;
 
             if(mnemonic != null){
 
@@ -263,8 +275,14 @@ public class TransformationActions{
         public void actionPerformed(ActionEvent e){
             boolean flipX = true;
             Object[] options = {lan.getString("flip_hori"), lan.getString("flip_vert"), lan.getString("cancel")};
-            int n = JOptionPane.showOptionDialog(null, null, lan.getString("select"),JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[2]);
-
+            int n;
+            if (name.equals(lan.getString("flip_hori"))){
+                n = 0;
+            } else if (name.equals(lan.getString("flip_vert"))){
+                n = 1;
+            } else {
+                n = JOptionPane.showOptionDialog(null, null, lan.getString("select"),JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[2]);
+            }
             if (n == JOptionPane.CANCEL_OPTION || n == -1) {
                 return;
             } else if (n == JOptionPane.YES_OPTION) {

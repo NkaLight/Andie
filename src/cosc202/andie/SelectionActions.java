@@ -37,7 +37,7 @@ public class SelectionActions{
      * @return The Select menu UI element.
      */
     public JCheckBox creatJCheckBox(){
-        JCheckBox selectBox = new JCheckBox(new SelectAction(lan.getString("select"), null, lan.getString("select_desc"), Integer.valueOf(KeyEvent.VK_W)));
+        JCheckBox selectBox = new JCheckBox(new SelectAction(lan.getString("select"), null, lan.getString("select_desc"), Integer.valueOf(KeyEvent.VK_S)));
         return selectBox;
     }
 
@@ -62,7 +62,7 @@ public class SelectionActions{
             super(name, icon, desc, mnemonic);
             if(mnemonic != null){
 
-                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, 10));
 
             }
         }
