@@ -199,22 +199,25 @@ public class TransformationActions{
 
             if(n==0||n==1){
                 Rectangle s = target.selected;
-                int d = (s.width-s.height)/2;
-                int x0=s.x+d;
-                int y0=s.y-d;
+                if (s == null){
+                }else {
+                    int d = (s.width-s.height)/2;
+                    int x0=s.x+d;
+                    int y0=s.y-d;
 
-                int W = target.image.getCurrentImage().getWidth();
-                int H = target.image.getCurrentImage().getHeight();
+                    int W = target.image.getCurrentImage().getWidth();
+                    int H = target.image.getCurrentImage().getHeight();
 
-                int w = s.height;
-                int h = s.width;
+                    int w = s.height;
+                    int h = s.width;
 
-                if(x0<0) x0=0;
-                if(y0<0) y0=0;
-                if(x0+s.height>W) w = W - x0;
-                if(y0+s.width>H) H = H - y0;
+                    if(x0<0) x0=0;
+                    if(y0<0) y0=0;
+                    if(x0+s.height>W) w = W - x0;
+                    if(y0+s.width>H) H = H - y0;
                 
-                target.selected = new Rectangle(x0,y0,w,h);
+                    target.selected = new Rectangle(x0,y0,w,h);
+                }
 
             }
 
