@@ -13,6 +13,11 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
+import java.awt.event.*;
+import javax.swing.*;
+import java.util.*;
+import java.awt.Rectangle;
+
 /**
  * <p>
  * Actions provided by the File menu.
@@ -100,6 +105,12 @@ public class MacrosActions {
          */
         MacrosOpenAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
+
+            if(mnemonic != null){
+
+                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
+            }
         }
 
         /**
@@ -165,6 +176,12 @@ public class MacrosActions {
          */
         MacrosSaveAsAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
+
+            if(mnemonic != null){
+
+                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
+            }
         }
 
         /**
@@ -215,6 +232,12 @@ public class MacrosActions {
          */
         MacrosStartStopAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
+
+            if(mnemonic != null){
+
+                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
+            }
         }
 
         public void actionPerformed(ActionEvent e) {
@@ -245,6 +268,12 @@ public class MacrosActions {
          */
         MacrosClearAction(String name, ImageIcon icon, String desc, Integer mnemonic, Action startStop) {
             super(name, icon, desc, mnemonic);
+
+            if(mnemonic != null){
+
+                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+
+            }
             this.startStop = startStop;//If there's a better way to do this please let Calan know
         }
 
