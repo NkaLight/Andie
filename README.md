@@ -69,7 +69,31 @@ The main use of this program is to give you the ability to non-destructively edi
    - Rotation, rotates the image by 90 degrees left or right, or 180 degrees, about its centre
    - Flip, flips the image over its x axis or y axis
    - Crop to selection, if a region is selection, crops image to only the selected region
-### <br>7. Draw:
+### <br>7. Toolbar
+ - Show toolbar.
+    - Shows the toolbar, this has buttons the apply different actions avaliable from this list.
+    - This toolbar contains:
+       - Save
+       - Undo
+       - Redo
+       - Zoom In
+       - Zoom Out
+       - Brightness Adjustment
+       - Contrast Adjustment
+       - Flip Horizontal
+       - Filp Vertical
+       - Rotate 90 degrees left
+       - Rotate 90 degrees right
+       - Draw Rectangle
+       - Draw Oval
+       - Draw Line
+       - Draw Pencil
+       - Draw Fill
+       - Colour Chooser
+       - Select
+
+
+### <br>8. Draw:
  - Note, select overides draw, you CANNOT DRAW while the select tool is activated.
  - This has 3 selections
  - Draw: Toggles the ability to draw.
@@ -82,10 +106,10 @@ The main use of this program is to give you the ability to non-destructively edi
     - Line, sets the draw tool to be a line.
     - Pencil, sets the draw tool to draw free hand following the mouse. (Hold click to start, release to end.)
     - Fill, makes the draw tool fill the rectange and oval shapes with the colour picked. 
-### <br>8. Select:
+### <br>9. Select:
  - Note, select overides draw, you CANNOT DRAW while the select tool is activated.
  - Select toggles the ability to select an area, this area makes Filters, Colour Adjustments and Transformations only apply to inside the area selected.
- ### <br>8. Macros:
+ ### <br>10. Macros:
  - Open Marco
     - Opens menu to find a macro
  - Save Marco
