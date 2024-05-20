@@ -57,9 +57,9 @@ public class ToolbarActions{
     DrawActions d = new DrawActions();
     // /** Draw shape selection toolbar items **/
     actions.add(d.new DrawShapeAction(null, createButtonIcon("Draw_Rectangle_Icon.png"), lan.getString("rectangle"), null, "Rectangle"));
-    actions.add(d.new DrawShapeAction(null, createButtonIcon("Draw_Oval_Icon.png"), lan.getString("rectangle"), null, "Oval"));
-    actions.add(d.new DrawShapeAction(null, createButtonIcon("Draw_Line_Icon.png"), lan.getString("rectangle"), null, "Line"));
-    actions.add(d.new DrawShapeAction(null, createButtonIcon("Pencil_Icon.png"), lan.getString("rectangle"), null, "Pencil"));
+    actions.add(d.new DrawShapeAction(null, createButtonIcon("Draw_Oval_Icon.png"), lan.getString("oval"), null, "Oval"));
+    actions.add(d.new DrawShapeAction(null, createButtonIcon("Draw_Line_Icon.png"), lan.getString("line"), null, "Line"));
+    actions.add(d.new DrawShapeAction(null, createButtonIcon("Pencil_Icon.png"), lan.getString("pencil"), null, "Pencil"));
 
     //     /** Needs language update **/
     // actions.add(d.new DrawShapeAction("pencil", null, "pencil", null, "Pencil"));
