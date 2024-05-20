@@ -37,7 +37,8 @@ public class SelectionActions{
      * @return The Select menu UI element.
      */
     public JCheckBox creatJCheckBox(){
-        JCheckBox selectBox = new JCheckBox(new SelectAction(lan.getString("select"), null, lan.getString("select_desc"), Integer.valueOf(KeyEvent.VK_S)));
+        JCheckBox selectBox = new JCheckBox(new SelectAction(lan.getString("select"), null, lan.getString("select_desc"), null/*Integer.valueOf(KeyEvent.VK_S)*/));
+        selectBox.setFocusable(false);//Try to get keyboard shortcuts to work
         return selectBox;
     }
 
@@ -60,6 +61,7 @@ public class SelectionActions{
         SelectAction(String name, ImageIcon icon, String desc, Integer mnemonic){
 
             super(name, icon, desc, mnemonic);
+            //Component.setFocusable(false);
             if(mnemonic != null){
 
                 putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, 10));
@@ -81,6 +83,7 @@ public class SelectionActions{
          */
         public void actionPerformed(ActionEvent e){
             listening = !listening;
+            System.out.println(e);
             if(listening&&s==null){
                 s = new SelectionArea(target);
             }else if(!listening){

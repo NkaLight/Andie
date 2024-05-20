@@ -108,7 +108,7 @@ public class MacrosActions {
 
             if(mnemonic != null){
 
-                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.ALT_MASK));
 
             }
         }
@@ -179,7 +179,7 @@ public class MacrosActions {
 
             if(mnemonic != null){
 
-                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.ALT_MASK));
 
             }
         }
@@ -235,7 +235,7 @@ public class MacrosActions {
 
             if(mnemonic != null){
 
-                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.ALT_MASK));
 
             }
         }
@@ -271,7 +271,7 @@ public class MacrosActions {
 
             if(mnemonic != null){
 
-                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.CTRL_MASK));
+                putValue(ACCELERATOR_KEY, KeyStroke.getKeyStroke(mnemonic, ActionEvent.ALT_MASK));
 
             }
             this.startStop = startStop;//If there's a better way to do this please let Calan know

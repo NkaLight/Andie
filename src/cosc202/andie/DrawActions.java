@@ -149,6 +149,8 @@ public class DrawActions {
          * </p>
          */
         public void actionPerformed(ActionEvent e) {
+            System.out.println(e);
+            
             if (!created) {
                 DrawingArea d = new DrawingArea(target);
                 created = true;
