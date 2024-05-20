@@ -6,9 +6,28 @@ The main use of this program is to give you the ability to non-destructively edi
 
 **NB**: When you hover over buttons a brief description of what the button does will pop-up.
 ### <br> 1. File:
- - will include button of the JMenuBar under File here.
+ - Open
+    - Opens a menu to pick a file from your computer
+ - Save
+    - Saves the edits in a .ops file.
+ - Save as
+    - Saves the .ops file as a custom name.
+ - Export
+    - Exports the image as a png with the edits applied.
+ - Exit
+    - Closes the application
 ###  <br>2. Edit:
+ - Undo
+    - Undos the most recent change.
+ - Redo
+    - Redos the most recent undo, cannot redo if another edit has been done over the previous.
 ### <br>3. View:
+ - Zoom in
+    - Zooms into the image
+ - Zoom out
+    - Zooms out of the image
+ - Zoom Full
+    - Sets zero to 100% (default)
 ### <br>4. Filter:
  - All filters apply to selected pixels in the image. (All if no selection)
  - Mean Filter
@@ -27,9 +46,21 @@ The main use of this program is to give you the ability to non-destructively edi
     - Replaces each pixel in the output image with a random pixel from within some radius of the original location.
 
 ### <br>4. Colour:
--  Please include buttons and a high-level description of the Color buttons here.
+ - GreyScale
+    - Turns all pixels grey.
+ - Image Inversion
+    - Inverts the colour of pixels
+ - Colour Cycle Channel
+    - Swaps 2 or more colours of a channel with another.
+ - Block Average
+    - Makes rectangle and finds the mean of the pixels in each rectangle and sets the rectangle to that mean.
+ - Brightness Adjustment
+    - Adjusts the Brightness of the image from -50% to +50%
+ - Contrast Adjustment
+    - Adjusts the Contrast of the image from -50% to +50%
+
 ### <br>5. Language:
- - Please include buttons and high-level description of what each button does here. 
+ - You can pick between 2 languages, English and Maori, the program will close to change language, open it again and it will have the new language.
 ### <br>6. Transformations:
    - Transformations include Resize, Rotate, Flip and Crop. By default these will apply to the entire image unless a subimage is selected via the selection tool.
    - Resize
@@ -55,7 +86,14 @@ The main use of this program is to give you the ability to non-destructively edi
  - Note, select overides draw, you CANNOT DRAW while the select tool is activated.
  - Select toggles the ability to select an area, this area makes Filters, Colour Adjustments and Transformations only apply to inside the area selected.
  ### <br>8. Macros:
- - Please provide a high-level description of what this feature does here.
+ - Open Marco
+    - Opens menu to find a macro
+ - Save Marco
+    - Saves a macros recorded
+ - Start/Stop Recording
+    - Starts/Stops recording a Macro, Marcos are orders of edits done to the image, and when run, will preform those edits.
+ - Clear Macros
+    - Clears the macros
 
 
 ## Contributions
@@ -67,7 +105,7 @@ Owethu - Multilingual Support, Image Export
 
 Emanuel - Exception Handling, Other Usability Error Avoidance/Prevention
 
-Calan - Image Inversion, Colour Channel Cycling
+Calan - Image Inversion, Colour Channel Cycling, Macros
 
 ## How code was tested
 Unit tests were made for the Gaussian Blur Filter
