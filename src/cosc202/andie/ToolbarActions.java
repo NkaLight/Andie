@@ -73,7 +73,7 @@ public class ToolbarActions{
     /** Selection area actions that are used most often **/
     SelectionActions s = new SelectionActions();
 
-    actions.add(s.new SelectAction(null, createButtonIcon("Select_Icon.png"), lan.getString("select_desc"), null));
+    actions.add(s.new SelectAction(null, createButtonIcon("select.png"), lan.getString("select_desc"), null));
     
   }
 
