@@ -125,7 +125,7 @@ Ryan- Sharpen Filter, Median Filter, Gaussian Blur Fliter, Emboss Filter, Sobel 
 
 Harrison - Transformations, Selection, Filter Selection Implementation, Transformation Selection Implementation, Drawing Functionalities
 
-Owethu - Multilingual Support, Image Export
+Owethu - Multilingual Support, Image Export, Random Scattering, Brightness Adjustment, and Contrast Adjustment.
 
 Emanuel - Exception Handling, Other Usability Error Avoidance/Prevention
 
@@ -143,6 +143,4 @@ Errors were identified after manually testing each feature with actions normal o
 
 3) Multilingual support - The program does not update the JMenuBar with updated preferences, but user has to restart the program to get the updated JMenuBar (minor).
 
-4) Export image - Currently the program crashes when attempting to save in another directory other than the home directory.(Major)
-
-5) Open Image - When opening another image while currently editing an image, does not save any changes made to the image. (Minor)
+4) Open Image - When opening another image while currently editing an image, does not save any changes made to the image. (Minor)
