@@ -199,9 +199,6 @@ public class TransformationActions{
 
             if(n==0||n==1){
                 Rectangle s = target.selected;
-                if (s == null){
-                    s = new Rectangle(0,0,target.image.getCurrentImage().getWidth(),target.image.getCurrentImage().getHeight());
-                }
                 int d = (s.width-s.height)/2;
                 int x0=s.x+d;
                 int y0=s.y-d;
